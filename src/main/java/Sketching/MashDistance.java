@@ -16,6 +16,10 @@ package Sketching;
  * That would be biased, see the handout: Figure 14.2 gives 0.33 instead of 0.5.
  */
 public final class MashDistance {
+    /** Mash's defaults */
+    public static final int DEFAULT_K = 21;
+    public static final int DEFAULT_S = 1000;
+
     private MashDistance() {
     }
 
@@ -64,6 +68,20 @@ public final class MashDistance {
             merged = Math.min(s, merged + (a.size() - i) + (b.size() - j));
 
         return new Comparison(shared, merged, a.getK());
+    }
+
+    /**
+     * compare two sequences, one from each genome: sketch both, then compare the sketches.
+     * Use distance() of the result for the Mash distance, jaccard() for the Jaccard estimate.
+     */
+    public static Comparison compare(String sequenceA, String sequenceB, int k, int s) {
+        return compare(SketchBuilder.fromSequence("A", sequenceA, k, s),
+                SketchBuilder.fromSequence("B", sequenceB, k, s));
+    }
+
+    /** compare two sequences with Mash's defaults k = 21, s = 1000 */
+    public static Comparison compare(String sequenceA, String sequenceB) {
+        return compare(sequenceA, sequenceB, DEFAULT_K, DEFAULT_S);
     }
 
     /** Jaccard estimate J^(A,B) */

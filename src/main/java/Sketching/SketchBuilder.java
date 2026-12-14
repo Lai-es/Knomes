@@ -1,5 +1,9 @@
 package Sketching;
 
+import Input.FastaRecord;
+import Kmers.Kmers;
+
+import java.util.List;
 import java.util.TreeSet;
 
 /**
@@ -57,6 +61,32 @@ public final class SketchBuilder {
                 q.pollLast(); // remove the largest value
             maxInQ = q.last();
         }
+    }
+
+    /**
+     * add all canonical k-mers of one sequence, using Part 1 (Kmers.forEachCanonicalKmer).
+     * Call it once per sequence: k-mers never span two sequences.
+     */
+    public void addSequence(String sequence) {
+        Kmers.forEachCanonicalKmer(sequence, hasher.getK(), this::addKmer);
+    }
+
+    /** the sketch of one sequence */
+    public static Sketch fromSequence(String name, String sequence, int k, int s) {
+        var builder = new SketchBuilder(name, k, s);
+        builder.addSequence(sequence);
+        return builder.build();
+    }
+
+    /**
+     * the sketch of one genome given as several FASTA records (e.g. chromosome and plasmids):
+     * one sketch over all records, as Mash does for a multi-record file
+     */
+    public static Sketch fromRecords(String name, List<FastaRecord> records, int k, int s) {
+        var builder = new SketchBuilder(name, k, s);
+        for (var record : records)
+            builder.addSequence(record.getSequence());
+        return builder.build();
     }
 
     /** number of hash values currently held (at most s) */
