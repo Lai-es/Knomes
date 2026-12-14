@@ -1,0 +1,339 @@
+>>>>>>>>>>>>>>>>>>
+Reference = [/Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000005845.2_ASM584v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000006945.2_ASM694v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000008865.2_ASM886v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000011745.1_ASM1174v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000018045.1_ASM1804v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000093065.1_ASM9306v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000164865.1_ASM16486v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000185985.2_ASM18598v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000224675.1_ASM22467v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000240185.1_ASM24018v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000252995.1_ASM25299v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000262305.1_ASM26230v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000287335.1_ASM28733v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000287355.1_ASM28735v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000300455.3_ASM30045v4_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000364725.1_ASM36472v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000828515.1_ASM82851v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000828815.1_ASM82881v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000973505.1_ASM97350v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000973545.1_ASM97354v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001022135.1_ASM102213v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001242845.1_Wobs_v01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277175.1_ASM127717v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277195.1_ASM127719v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277215.2_ASM127721v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277235.1_ASM127723v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277255.1_ASM127725v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001729805.1_ASM172980v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001984825.2_ASM198482v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_002393445.1_ASM239344v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_002950395.1_ASM295039v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003019925.1_ASM301992v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003261575.2_ASM326157v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003935895.2_ASM393589v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_004684345.1_ASM468434v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_005671395.1_ASM567139v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_006711645.1_ASM671164v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_007035805.1_ASM703580v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008330085.1_ASM833008v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008364625.2_ASM836462v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008693645.1_ASM869364v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009036245.1_ASM903624v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009176645.1_ASM917664v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009363135.1_ASM936313v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009648935.1_ASM964893v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009649915.1_ASM964991v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009827135.1_ASM982713v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012029655.1_ASM1202965v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012562765.1_ASM1256276v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012571345.1_ASM1257134v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_014857065.1_ASM1485706v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_015167415.1_ASM1516741v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_016027855.1_ASM1602785v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019047785.1_ASM1904778v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019048125.1_ASM1904812v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019048245.1_ASM1904824v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019923565.1_ASM1992356v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020099335.1_ASM2009933v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020526085.1_ASM2052608v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020541245.1_ASM2054124v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020541265.1_ASM2054126v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_021172065.1_ASM2117206v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_022014715.1_ASM2201471v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023023125.1_ASM2302312v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023374935.1_ASM2337493v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585685.1_ASM2358568v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585725.1_ASM2358572v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585785.1_ASM2358578v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585865.1_ASM2358586v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_024224615.1_ASM2422461v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_025758125.1_ASM2575812v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_027886705.1_ASM2788670v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_028622335.1_ASM2862233v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_029962465.1_ASM2996246v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030053895.1_ASM3005389v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030505655.1_ASM3050565v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030704225.1_ASM3070422v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_031432975.1_ASM3143297v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_035835995.1_ASM3583599v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_037482245.1_ASM3748224v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_038449125.1_ASM3844912v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_039718975.1_ASM3971897v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_040834095.1_ASM4083409v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_041320245.1_ASM4132024v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_041464075.1_Sian_SB4e_Nov012A_05_Novo_LR_0_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_043972695.1_ASM4397269v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_044095835.1_ASM4409583v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_048568405.1_ASM4856840v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_051307045.1_ASM5130704v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_053570825.1_ASM5357082v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_054165705.1_ASM5416570v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_059935335.1_ASM5993533v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900048045.1_MEPMAR_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900090215.1_TRABTM_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900635955.1_36672_A01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900636985.1_45889_C01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_904848675.1_Pt_Alt_01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964019775.1_ihTubSali1.Hamiltonella_sp_1.1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964020115.1_ihTubSali1.Regiella_sp_1.1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964275155.1_icCurGlan1.Curculioniphilus_sp_1.1_genomic.fna]
+Query = [/Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000005845.2_ASM584v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000006945.2_ASM694v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000008865.2_ASM886v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000011745.1_ASM1174v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000018045.1_ASM1804v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000093065.1_ASM9306v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000164865.1_ASM16486v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000185985.2_ASM18598v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000224675.1_ASM22467v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000240185.1_ASM24018v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000252995.1_ASM25299v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000262305.1_ASM26230v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000287335.1_ASM28733v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000287355.1_ASM28735v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000300455.3_ASM30045v4_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000364725.1_ASM36472v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000828515.1_ASM82851v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000828815.1_ASM82881v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000973505.1_ASM97350v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_000973545.1_ASM97354v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001022135.1_ASM102213v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001242845.1_Wobs_v01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277175.1_ASM127717v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277195.1_ASM127719v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277215.2_ASM127721v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277235.1_ASM127723v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001277255.1_ASM127725v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001729805.1_ASM172980v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_001984825.2_ASM198482v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_002393445.1_ASM239344v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_002950395.1_ASM295039v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003019925.1_ASM301992v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003261575.2_ASM326157v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_003935895.2_ASM393589v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_004684345.1_ASM468434v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_005671395.1_ASM567139v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_006711645.1_ASM671164v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_007035805.1_ASM703580v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008330085.1_ASM833008v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008364625.2_ASM836462v2_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_008693645.1_ASM869364v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009036245.1_ASM903624v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009176645.1_ASM917664v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009363135.1_ASM936313v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009648935.1_ASM964893v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009649915.1_ASM964991v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_009827135.1_ASM982713v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012029655.1_ASM1202965v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012562765.1_ASM1256276v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_012571345.1_ASM1257134v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_014857065.1_ASM1485706v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_015167415.1_ASM1516741v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_016027855.1_ASM1602785v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019047785.1_ASM1904778v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019048125.1_ASM1904812v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019048245.1_ASM1904824v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_019923565.1_ASM1992356v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020099335.1_ASM2009933v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020526085.1_ASM2052608v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020541245.1_ASM2054124v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_020541265.1_ASM2054126v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_021172065.1_ASM2117206v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_022014715.1_ASM2201471v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023023125.1_ASM2302312v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023374935.1_ASM2337493v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585685.1_ASM2358568v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585725.1_ASM2358572v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585785.1_ASM2358578v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_023585865.1_ASM2358586v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_024224615.1_ASM2422461v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_025758125.1_ASM2575812v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_027886705.1_ASM2788670v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_028622335.1_ASM2862233v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_029962465.1_ASM2996246v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030053895.1_ASM3005389v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030505655.1_ASM3050565v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_030704225.1_ASM3070422v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_031432975.1_ASM3143297v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_035835995.1_ASM3583599v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_037482245.1_ASM3748224v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_038449125.1_ASM3844912v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_039718975.1_ASM3971897v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_040834095.1_ASM4083409v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_041320245.1_ASM4132024v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_041464075.1_Sian_SB4e_Nov012A_05_Novo_LR_0_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_043972695.1_ASM4397269v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_044095835.1_ASM4409583v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_048568405.1_ASM4856840v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_051307045.1_ASM5130704v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_053570825.1_ASM5357082v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_054165705.1_ASM5416570v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_059935335.1_ASM5993533v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900048045.1_MEPMAR_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900090215.1_TRABTM_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900635955.1_36672_A01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_900636985.1_45889_C01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_904848675.1_Pt_Alt_01_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964019775.1_ihTubSali1.Hamiltonella_sp_1.1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964020115.1_ihTubSali1.Regiella_sp_1.1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/selected_100_genomes/fasta/GCF_964275155.1_icCurGlan1.Curculioniphilus_sp_1.1_genomic.fna]
+Kmer size = 16
+Fragment length = 3000
+Threads = 4
+ANI output file = results/fastani/similar_raw.txt
+Sanity Check  = 0
+>>>>>>>>>>>>>>>>>>
+INFO [thread 0], skch::main, Count of threads executing parallel_for : 4
+INFO [thread 0], skch::Sketch::build, window size for minimizer sampling  = 24
+INFO [thread 0], skch::Sketch::build, minimizers picked from reference = 7364060
+INFO [thread 0], skch::Sketch::index, unique minimizers = 5920318
+INFO [thread 0], skch::Sketch::computeFreqHist, Frequency histogram of minimizers = (1, 5097968) ... (403, 1)
+INFO [thread 0], skch::Sketch::computeFreqHist, consider all minimizers during lookup.
+INFO [thread 0], skch::main, Time spent sketching the reference : 14.299 sec
+INFO [thread 0], skch::main, Start Map 1
+INFO [thread 0], skch::main, Time spent mapping fragments in query #1 : 9.73307 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0109602 sec
+INFO [thread 0], skch::main, Start Map 2
+INFO [thread 0], skch::main, Time spent mapping fragments in query #2 : 8.08203 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00322439 sec
+INFO [thread 0], skch::main, Start Map 3
+INFO [thread 0], skch::main, Time spent mapping fragments in query #3 : 8.77119 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00393129 sec
+INFO [thread 0], skch::main, Start Map 4
+INFO [thread 0], skch::main, Time spent mapping fragments in query #4 : 0.398297 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000126049 sec
+INFO [thread 0], skch::main, Start Map 5
+INFO [thread 0], skch::main, Time spent mapping fragments in query #5 : 10.3859 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00379312 sec
+INFO [thread 0], skch::main, Start Map 6
+INFO [thread 0], skch::main, Time spent mapping fragments in query #6 : 0.351029 sec
+INFO [thread 0], skch::main, Time spent post mapping : 9.1774e-05 sec
+INFO [thread 0], skch::main, Start Map 7
+INFO [thread 0], skch::main, Time spent mapping fragments in query #7 : 8.31582 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00344115 sec
+INFO [thread 0], skch::main, Start Map 8
+INFO [thread 0], skch::main, Time spent mapping fragments in query #8 : 0.347203 sec
+INFO [thread 0], skch::main, Time spent post mapping : 8.8061e-05 sec
+INFO [thread 0], skch::main, Start Map 9
+INFO [thread 0], skch::main, Time spent mapping fragments in query #9 : 8.9371 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00358162 sec
+INFO [thread 0], skch::main, Start Map 10
+INFO [thread 0], skch::main, Time spent mapping fragments in query #10 : 8.32719 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00351535 sec
+INFO [thread 0], skch::main, Start Map 11
+INFO [thread 0], skch::main, Time spent mapping fragments in query #11 : 7.11594 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00288322 sec
+INFO [thread 0], skch::main, Start Map 12
+INFO [thread 0], skch::main, Time spent mapping fragments in query #12 : 5.91406 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00230919 sec
+INFO [thread 0], skch::main, Start Map 13
+INFO [thread 0], skch::main, Time spent mapping fragments in query #13 : 0.759076 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000212678 sec
+INFO [thread 0], skch::main, Start Map 14
+INFO [thread 0], skch::main, Time spent mapping fragments in query #14 : 0.517886 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000135911 sec
+INFO [thread 0], skch::main, Start Map 15
+INFO [thread 0], skch::main, Time spent mapping fragments in query #15 : 7.43702 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00382984 sec
+INFO [thread 0], skch::main, Start Map 16
+INFO [thread 0], skch::main, Time spent mapping fragments in query #16 : 0.516534 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000195979 sec
+INFO [thread 0], skch::main, Start Map 17
+INFO [thread 0], skch::main, Time spent mapping fragments in query #17 : 0.606261 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00018699 sec
+INFO [thread 0], skch::main, Start Map 18
+INFO [thread 0], skch::main, Time spent mapping fragments in query #18 : 0.722826 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000205009 sec
+INFO [thread 0], skch::main, Start Map 19
+INFO [thread 0], skch::main, Time spent mapping fragments in query #19 : 0.307655 sec
+INFO [thread 0], skch::main, Time spent post mapping : 7.9239e-05 sec
+INFO [thread 0], skch::main, Start Map 20
+INFO [thread 0], skch::main, Time spent mapping fragments in query #20 : 0.350792 sec
+INFO [thread 0], skch::main, Time spent post mapping : 9.5969e-05 sec
+INFO [thread 0], skch::main, Start Map 21
+INFO [thread 0], skch::main, Time spent mapping fragments in query #21 : 9.13758 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00431287 sec
+INFO [thread 0], skch::main, Start Map 22
+INFO [thread 0], skch::main, Time spent mapping fragments in query #22 : 0.309245 sec
+INFO [thread 0], skch::main, Time spent post mapping : 9.2764e-05 sec
+INFO [thread 0], skch::main, Start Map 23
+INFO [thread 0], skch::main, Time spent mapping fragments in query #23 : 7.39394 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00299782 sec
+INFO [thread 0], skch::main, Start Map 24
+INFO [thread 0], skch::main, Time spent mapping fragments in query #24 : 6.80912 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00313216 sec
+INFO [thread 0], skch::main, Start Map 25
+INFO [thread 0], skch::main, Time spent mapping fragments in query #25 : 7.23035 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00346409 sec
+INFO [thread 0], skch::main, Start Map 26
+INFO [thread 0], skch::main, Time spent mapping fragments in query #26 : 7.11427 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00338165 sec
+INFO [thread 0], skch::main, Start Map 27
+INFO [thread 0], skch::main, Time spent mapping fragments in query #27 : 6.49492 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00434805 sec
+INFO [thread 0], skch::main, Start Map 28
+INFO [thread 0], skch::main, Time spent mapping fragments in query #28 : 8.87956 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0035739 sec
+INFO [thread 0], skch::main, Start Map 29
+INFO [thread 0], skch::main, Time spent mapping fragments in query #29 : 9.3187 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0038603 sec
+INFO [thread 0], skch::main, Start Map 30
+INFO [thread 0], skch::main, Time spent mapping fragments in query #30 : 6.60493 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00326656 sec
+INFO [thread 0], skch::main, Start Map 31
+INFO [thread 0], skch::main, Time spent mapping fragments in query #31 : 10.8554 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00480765 sec
+INFO [thread 0], skch::main, Start Map 32
+INFO [thread 0], skch::main, Time spent mapping fragments in query #32 : 7.07443 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00309596 sec
+INFO [thread 0], skch::main, Start Map 33
+INFO [thread 0], skch::main, Time spent mapping fragments in query #33 : 9.78886 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00401833 sec
+INFO [thread 0], skch::main, Start Map 34
+INFO [thread 0], skch::main, Time spent mapping fragments in query #34 : 7.54124 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00435157 sec
+INFO [thread 0], skch::main, Start Map 35
+INFO [thread 0], skch::main, Time spent mapping fragments in query #35 : 8.62905 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00368109 sec
+INFO [thread 0], skch::main, Start Map 36
+INFO [thread 0], skch::main, Time spent mapping fragments in query #36 : 5.6454 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00274423 sec
+INFO [thread 0], skch::main, Start Map 37
+INFO [thread 0], skch::main, Time spent mapping fragments in query #37 : 8.76647 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00368791 sec
+INFO [thread 0], skch::main, Start Map 38
+INFO [thread 0], skch::main, Time spent mapping fragments in query #38 : 8.68245 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00361738 sec
+INFO [thread 0], skch::main, Start Map 39
+INFO [thread 0], skch::main, Time spent mapping fragments in query #39 : 7.86488 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00333181 sec
+INFO [thread 0], skch::main, Start Map 40
+INFO [thread 0], skch::main, Time spent mapping fragments in query #40 : 8.15511 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00403367 sec
+INFO [thread 0], skch::main, Start Map 41
+INFO [thread 0], skch::main, Time spent mapping fragments in query #41 : 9.07049 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00383152 sec
+INFO [thread 0], skch::main, Start Map 42
+INFO [thread 0], skch::main, Time spent mapping fragments in query #42 : 9.53323 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00368041 sec
+INFO [thread 0], skch::main, Start Map 43
+INFO [thread 0], skch::main, Time spent mapping fragments in query #43 : 8.63553 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00361755 sec
+INFO [thread 0], skch::main, Start Map 44
+INFO [thread 0], skch::main, Time spent mapping fragments in query #44 : 7.16202 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00313505 sec
+INFO [thread 0], skch::main, Start Map 45
+INFO [thread 0], skch::main, Time spent mapping fragments in query #45 : 8.47551 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00363772 sec
+INFO [thread 0], skch::main, Start Map 46
+INFO [thread 0], skch::main, Time spent mapping fragments in query #46 : 7.73374 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0031519 sec
+INFO [thread 0], skch::main, Start Map 47
+INFO [thread 0], skch::main, Time spent mapping fragments in query #47 : 0.406533 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000127532 sec
+INFO [thread 0], skch::main, Start Map 48
+INFO [thread 0], skch::main, Time spent mapping fragments in query #48 : 7.9468 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00384228 sec
+INFO [thread 0], skch::main, Start Map 49
+INFO [thread 0], skch::main, Time spent mapping fragments in query #49 : 0.623294 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000198069 sec
+INFO [thread 0], skch::main, Start Map 50
+INFO [thread 0], skch::main, Time spent mapping fragments in query #50 : 0.42086 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000124208 sec
+INFO [thread 0], skch::main, Start Map 51
+INFO [thread 0], skch::main, Time spent mapping fragments in query #51 : 0.329831 sec
+INFO [thread 0], skch::main, Time spent post mapping : 8.4006e-05 sec
+INFO [thread 0], skch::main, Start Map 52
+INFO [thread 0], skch::main, Time spent mapping fragments in query #52 : 7.69057 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00335561 sec
+INFO [thread 0], skch::main, Start Map 53
+INFO [thread 0], skch::main, Time spent mapping fragments in query #53 : 7.05469 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00298061 sec
+INFO [thread 0], skch::main, Start Map 54
+INFO [thread 0], skch::main, Time spent mapping fragments in query #54 : 8.40897 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0038935 sec
+INFO [thread 0], skch::main, Start Map 55
+INFO [thread 0], skch::main, Time spent mapping fragments in query #55 : 7.97238 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00343205 sec
+INFO [thread 0], skch::main, Start Map 56
+INFO [thread 0], skch::main, Time spent mapping fragments in query #56 : 8.54205 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0036068 sec
+INFO [thread 0], skch::main, Start Map 57
+INFO [thread 0], skch::main, Time spent mapping fragments in query #57 : 0.348872 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000105461 sec
+INFO [thread 0], skch::main, Start Map 58
+INFO [thread 0], skch::main, Time spent mapping fragments in query #58 : 8.30351 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00358203 sec
+INFO [thread 0], skch::main, Start Map 59
+INFO [thread 0], skch::main, Time spent mapping fragments in query #59 : 7.93078 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00334816 sec
+INFO [thread 0], skch::main, Start Map 60
+INFO [thread 0], skch::main, Time spent mapping fragments in query #60 : 0.496551 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00015739 sec
+INFO [thread 0], skch::main, Start Map 61
+INFO [thread 0], skch::main, Time spent mapping fragments in query #61 : 1.26885 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000365573 sec
+INFO [thread 0], skch::main, Start Map 62
+INFO [thread 0], skch::main, Time spent mapping fragments in query #62 : 10.0472 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0040095 sec
+INFO [thread 0], skch::main, Start Map 63
+INFO [thread 0], skch::main, Time spent mapping fragments in query #63 : 8.99076 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00353521 sec
+INFO [thread 0], skch::main, Start Map 64
+INFO [thread 0], skch::main, Time spent mapping fragments in query #64 : 8.41502 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00347413 sec
+INFO [thread 0], skch::main, Start Map 65
+INFO [thread 0], skch::main, Time spent mapping fragments in query #65 : 9.93234 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00386951 sec
+INFO [thread 0], skch::main, Start Map 66
+INFO [thread 0], skch::main, Time spent mapping fragments in query #66 : 0.471676 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000126387 sec
+INFO [thread 0], skch::main, Start Map 67
+INFO [thread 0], skch::main, Time spent mapping fragments in query #67 : 0.39096 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000112027 sec
+INFO [thread 0], skch::main, Start Map 68
+INFO [thread 0], skch::main, Time spent mapping fragments in query #68 : 0.419089 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000129446 sec
+INFO [thread 0], skch::main, Start Map 69
+INFO [thread 0], skch::main, Time spent mapping fragments in query #69 : 0.400881 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000110369 sec
+INFO [thread 0], skch::main, Start Map 70
+INFO [thread 0], skch::main, Time spent mapping fragments in query #70 : 7.03889 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00331107 sec
+INFO [thread 0], skch::main, Start Map 71
+INFO [thread 0], skch::main, Time spent mapping fragments in query #71 : 9.35206 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00361363 sec
+INFO [thread 0], skch::main, Start Map 72
+INFO [thread 0], skch::main, Time spent mapping fragments in query #72 : 7.37539 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00314403 sec
+INFO [thread 0], skch::main, Start Map 73
+INFO [thread 0], skch::main, Time spent mapping fragments in query #73 : 9.07442 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00334316 sec
+INFO [thread 0], skch::main, Start Map 74
+INFO [thread 0], skch::main, Time spent mapping fragments in query #74 : 9.09887 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00330596 sec
+INFO [thread 0], skch::main, Start Map 75
+INFO [thread 0], skch::main, Time spent mapping fragments in query #75 : 7.91235 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00326968 sec
+INFO [thread 0], skch::main, Start Map 76
+INFO [thread 0], skch::main, Time spent mapping fragments in query #76 : 8.57957 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00383611 sec
+INFO [thread 0], skch::main, Start Map 77
+INFO [thread 0], skch::main, Time spent mapping fragments in query #77 : 7.60721 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00317006 sec
+INFO [thread 0], skch::main, Start Map 78
+INFO [thread 0], skch::main, Time spent mapping fragments in query #78 : 6.17307 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00279469 sec
+INFO [thread 0], skch::main, Start Map 79
+INFO [thread 0], skch::main, Time spent mapping fragments in query #79 : 8.79106 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00407261 sec
+INFO [thread 0], skch::main, Start Map 80
+INFO [thread 0], skch::main, Time spent mapping fragments in query #80 : 9.43278 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00369845 sec
+INFO [thread 0], skch::main, Start Map 81
+INFO [thread 0], skch::main, Time spent mapping fragments in query #81 : 9.10549 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0035672 sec
+INFO [thread 0], skch::main, Start Map 82
+INFO [thread 0], skch::main, Time spent mapping fragments in query #82 : 9.16041 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00373074 sec
+INFO [thread 0], skch::main, Start Map 83
+INFO [thread 0], skch::main, Time spent mapping fragments in query #83 : 8.16757 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0038544 sec
+INFO [thread 0], skch::main, Start Map 84
+INFO [thread 0], skch::main, Time spent mapping fragments in query #84 : 8.80619 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00371911 sec
+INFO [thread 0], skch::main, Start Map 85
+INFO [thread 0], skch::main, Time spent mapping fragments in query #85 : 7.92196 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00366836 sec
+INFO [thread 0], skch::main, Start Map 86
+INFO [thread 0], skch::main, Time spent mapping fragments in query #86 : 8.85227 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00364244 sec
+INFO [thread 0], skch::main, Start Map 87
+INFO [thread 0], skch::main, Time spent mapping fragments in query #87 : 6.58536 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00313956 sec
+INFO [thread 0], skch::main, Start Map 88
+INFO [thread 0], skch::main, Time spent mapping fragments in query #88 : 9.46199 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00375674 sec
+INFO [thread 0], skch::main, Start Map 89
+INFO [thread 0], skch::main, Time spent mapping fragments in query #89 : 6.55767 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00279732 sec
+INFO [thread 0], skch::main, Start Map 90
+INFO [thread 0], skch::main, Time spent mapping fragments in query #90 : 6.69996 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00286047 sec
+INFO [thread 0], skch::main, Start Map 91
+INFO [thread 0], skch::main, Time spent mapping fragments in query #91 : 7.13417 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00304039 sec
+INFO [thread 0], skch::main, Start Map 92
+INFO [thread 0], skch::main, Time spent mapping fragments in query #92 : 0.419334 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000126563 sec
+INFO [thread 0], skch::main, Start Map 93
+INFO [thread 0], skch::main, Time spent mapping fragments in query #93 : 0.336156 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000102592 sec
+INFO [thread 0], skch::main, Start Map 94
+INFO [thread 0], skch::main, Time spent mapping fragments in query #94 : 0.324295 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00010265 sec
+INFO [thread 0], skch::main, Start Map 95
+INFO [thread 3], skch::main, ready to exit the loop
+INFO [thread 0], skch::main, Time spent mapping fragments in query #95 : 6.51753 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00318338 sec
+INFO [thread 0], skch::main, Start Map 96
+INFO [thread 1], skch::main, ready to exit the loop
+INFO [thread 0], skch::main, Time spent mapping fragments in query #96 : 6.60848 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00279169 sec
+INFO [thread 0], skch::main, Start Map 97
+INFO [thread 0], skch::main, Time spent mapping fragments in query #97 : 0.495886 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000147588 sec
+INFO [thread 0], skch::main, Start Map 98
+INFO [thread 0], skch::main, Time spent mapping fragments in query #98 : 0.480681 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00013865 sec
+INFO [thread 0], skch::main, Start Map 99
+INFO [thread 0], skch::main, Time spent mapping fragments in query #99 : 0.803053 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000233872 sec
+INFO [thread 0], skch::main, Start Map 100
+INFO [thread 0], skch::main, Time spent mapping fragments in query #100 : 0.341206 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000100242 sec
+INFO [thread 0], skch::main, ready to exit the loop
+INFO [thread 2], skch::main, ready to exit the loop
+INFO, skch::main, parallel_for execution finished
+      677.69 real      2398.60 user         9.53 sys
+          2260893696  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1494785  page reclaims
+                  91  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 741  voluntary context switches
+              452796  involuntary context switches
+       6880290532050  instructions retired
+       8175602906405  cycles elapsed
+          2153193472  peak memory footprint
