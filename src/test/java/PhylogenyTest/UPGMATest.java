@@ -1,14 +1,15 @@
 package PhylogenyTest;
 
+import Input.FastaRecord;
 import Phylogeny.Node;
 import Phylogeny.UPGMA;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,8 +24,9 @@ class UPGMATest {
 
     // ---------- helpers ----------
 
-    private static ArrayList<String> taxa(String... names) {
-        return new ArrayList<>(List.of(names));
+    /** Wraps names in FastaRecords; the sequence is a dummy, only the name matters here. */
+    private static List<FastaRecord> taxa(String... names) {
+        return Arrays.stream(names).map(n -> new FastaRecord(n, "")).toList();
     }
 
     /** Walks the tree from the root and records every labeled node (= leaf) and its distance from the root. */
@@ -181,11 +183,11 @@ class UPGMATest {
                 {6, 6, 6, 0, 2},
                 {6, 6, 6, 2, 0}
         };
-        ArrayList<String> names = taxa("a", "b", "c", "d", "e");
+        List<FastaRecord> records = taxa("a", "b", "c", "d", "e");
 
-        Node root = upgma.buildTree(m, names);
+        Node root = upgma.buildTree(m, records);
 
-        assertEquals(new java.util.HashSet<>(names), leavesOf(root).keySet());
+        assertEquals(Set.of("a", "b", "c", "d", "e"), leavesOf(root).keySet());
         assertEquals(5, depthsOf(root).size());
     }
 

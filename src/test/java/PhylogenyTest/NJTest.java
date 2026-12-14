@@ -1,5 +1,6 @@
 package PhylogenyTest;
 
+import Input.FastaRecord;
 import Phylogeny.NJ;
 import Phylogeny.Node;
 import Phylogeny.AgglomerativeTreeBuilder;
@@ -43,11 +44,15 @@ class NJTest {
 
     // ---------- helpers ----------
 
-    private static ArrayList<String> taxa(String... names) {
-        return new ArrayList<>(List.of(names));
+    private static List<FastaRecord> taxa(String... names) {
+        var list = new ArrayList<FastaRecord>();
+        for (String name : names) {
+            list.add(new FastaRecord(name, ""));
+        }
+        return list;
     }
 
-    private static Node build(boolean rooted, double[][] m, ArrayList<String> names) {
+    private static Node build(boolean rooted, double[][] m, List<FastaRecord> names) {
         return new NJ(rooted).buildTree(m, names);
     }
 
@@ -82,7 +87,8 @@ class NJTest {
     }
 
     /** Every pairwise leaf-to-leaf path length must equal the input matrix entry. */
-    private static void assertDistancesMatch(Node root, double[][] m, List<String> names) {
+    private static void assertDistancesMatch(Node root, double[][] m, List<FastaRecord> records) {
+        List<String> names = records.stream().map(FastaRecord::getName).toList();
         Map<String, Node> leaves = leavesOf(root);
         assertEquals(new HashSet<>(names), leaves.keySet());
         for (int i = 0; i < names.size(); i++) {
@@ -283,9 +289,9 @@ class NJTest {
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void fiveTaxaReproduceTheDistances(boolean rooted) {
-        List<String> names = taxa("a", "b", "c", "d", "e");
+        List<FastaRecord> records = taxa("a", "b", "c", "d", "e");
 
-        assertDistancesMatch(build(rooted, FIVE, new ArrayList<>(names)), FIVE, names);
+        assertDistancesMatch(build(rooted, FIVE, records), FIVE, records);
     }
 
     @Test
@@ -364,7 +370,8 @@ class NJTest {
     };
 
     /** Leaf-to-leaf path lengths in the order of the given names. */
-    private static double[][] pairwise(Node root, List<String> names) {
+    private static double[][] pairwise(Node root, List<FastaRecord> records) {
+        List<String> names = records.stream().map(FastaRecord::getName).toList();
         Map<String, Node> leaves = leavesOf(root);
         double[][] result = new double[names.size()][names.size()];
         for (int i = 0; i < names.size(); i++) {
@@ -424,8 +431,8 @@ class NJTest {
 
     @Test
     void nonAdditiveFourTaxaUnrootedHasTheExpectedPathLengths() {
-        List<String> names = taxa("a", "b", "c", "d");
-        double[][] actual = pairwise(build(false, NON_ADDITIVE_FOUR, new ArrayList<>(names)), names);
+        List<FastaRecord> records = taxa("a", "b", "c", "d");
+        double[][] actual = pairwise(build(false, NON_ADDITIVE_FOUR, records), records);
 
         double[][] expected = {
                 {0, 1.75, 1, 1.25},
@@ -435,7 +442,7 @@ class NJTest {
         };
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
-                assertEquals(expected[i][j], actual[i][j], EPS, names.get(i) + "-" + names.get(j));
+                assertEquals(expected[i][j], actual[i][j], EPS, records.get(i).getName() + "-" + records.get(j).getName());
             }
         }
     }
@@ -469,14 +476,14 @@ class NJTest {
 
     @Test
     void rootingDoesNotChangeLeafToLeafDistancesOfNonAdditiveTrees() {
-        List<String> names = taxa("a", "b", "c", "d");
+        List<FastaRecord> records = taxa("a", "b", "c", "d");
 
-        double[][] unrooted = pairwise(build(false, NON_ADDITIVE_FOUR, new ArrayList<>(names)), names);
-        double[][] rooted = pairwise(build(true, NON_ADDITIVE_FOUR, new ArrayList<>(names)), names);
+        double[][] unrooted = pairwise(build(false, NON_ADDITIVE_FOUR, records), records);
+        double[][] rooted = pairwise(build(true, NON_ADDITIVE_FOUR, records), records);
 
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
-                assertEquals(unrooted[i][j], rooted[i][j], EPS, names.get(i) + "-" + names.get(j));
+                assertEquals(unrooted[i][j], rooted[i][j], EPS, records.get(i).getName() + "-" + records.get(j).getName());
             }
         }
     }

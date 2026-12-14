@@ -1,5 +1,6 @@
 package Phylogeny;
 
+import Input.FastaRecord;
 import Phylogeny.UPGMA.UPGMANode;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -38,7 +39,7 @@ public class SLC extends AgglomerativeTreeBuilder {
     private final double distanceThreshold;
 
     @Override
-    public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
+    public Node buildTree(double[][] matrix, List<FastaRecord> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
         List<SLCNode> clusters = initializeClusters(taxa, SLCNode::new);
 

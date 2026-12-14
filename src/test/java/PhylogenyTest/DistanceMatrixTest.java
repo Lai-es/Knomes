@@ -1,5 +1,6 @@
 package PhylogenyTest;
 
+import Input.FastaRecord;
 import Phylogeny.DistanceMatrix;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -7,7 +8,6 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -29,8 +29,13 @@ class DistanceMatrixTest {
             {0.5,    0.25,    0.0}
     };
 
-    private final ArrayList<String> taxa = new ArrayList<>(
-            Arrays.asList("Homo_sapiens_neanderthalensis", "Pan_troglodytes", "Gorilla_gorilla"));
+    private final List<FastaRecord> taxa =
+            records("Homo_sapiens_neanderthalensis", "Pan_troglodytes", "Gorilla_gorilla");
+
+    /** Wraps names in FastaRecords; the sequence is a dummy, only the name matters here. */
+    private static List<FastaRecord> records(String... names) {
+        return Arrays.stream(names).map(n -> new FastaRecord(n, "")).toList();
+    }
 
     /** Parses everything after the 10-character name field into doubles. */
     private static double[] parseValues(String line) {
@@ -63,13 +68,13 @@ class DistanceMatrixTest {
     void namesAreTruncatedToTenCharacters() throws IOException {
         List<String> lines = writeAndRead(false);
         for (int i = 0; i < taxa.size(); i++) {
-            assertEquals(taxa.get(i).substring(0, 10), lines.get(i + 1).substring(0, 10));
+            assertEquals(taxa.get(i).getName().substring(0, 10), lines.get(i + 1).substring(0, 10));
         }
     }
 
     @Test
     void shortNamesArePaddedToTenCharacters() throws IOException {
-        ArrayList<String> shortTaxa = new ArrayList<>(Arrays.asList("A", "B", "C"));
+        List<FastaRecord> shortTaxa = records("A", "B", "C");
         Path file = tempDir.resolve("short.phy");
         DistanceMatrix.writePHYLIP(file.toString(), matrix, shortTaxa, false);
 
@@ -102,7 +107,7 @@ class DistanceMatrixTest {
     @Test
     void valuesAreRoundedToFiveSignificantDigits() throws IOException {
         double[][] m = {{0.0, 0.123456789}, {0.123456789, 0.0}};
-        ArrayList<String> t = new ArrayList<>(Arrays.asList("Taxon_one_x", "Taxon_two_x"));
+        List<FastaRecord> t = records("Taxon_one_x", "Taxon_two_x");
         Path file = tempDir.resolve("round.phy");
         DistanceMatrix.writePHYLIP(file.toString(), m, t, false);
 

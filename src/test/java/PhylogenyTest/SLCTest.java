@@ -1,5 +1,6 @@
 package PhylogenyTest;
 
+import Input.FastaRecord;
 import Phylogeny.AgglomerativeTreeBuilder;
 import Phylogeny.SLC;
 import org.junit.jupiter.api.Test;
@@ -22,8 +23,11 @@ class SLCTest {
 
     // ---------- helpers ----------
 
-    private static ArrayList<String> taxa(String... labels) {
-        return new ArrayList<>(Arrays.asList(labels));
+    /** Wraps labels in FastaRecords; the sequence is a dummy, only the name matters here. */
+    private static List<FastaRecord> taxa(String... labels) {
+        return Arrays.stream(labels)
+                .map(label -> new FastaRecord(label, ""))
+                .collect(Collectors.toList());
     }
 
     /** Collects all leaf labels below node, never walking back to the parent. */
@@ -57,7 +61,7 @@ class SLCTest {
     }
 
     /** Builds the full tree, cuts it, and returns the clusters as sets of labels. */
-    private static Set<Set<String>> cluster(double[][] matrix, ArrayList<String> labels) {
+    private static Set<Set<String>> cluster(double[][] matrix, List<FastaRecord> labels) {
         SLC slc = new SLC(0.05);
         SLCNode root = (SLCNode) slc.buildTree(matrix, labels);
         Set<Set<String>> partition = new HashSet<>();
@@ -226,7 +230,7 @@ class SLCTest {
     // ---------- helpers ----------
 
     /** Builds the tree, cuts it (this detaches the clusters) and writes one Newick string per cluster. */
-    private static List<String> newicks(double[][] matrix, ArrayList<String> labels) {
+    private static List<String> newicks(double[][] matrix, List<FastaRecord> labels) {
         SLC slc = new SLC(0.05);
         SLCNode root = (SLCNode) slc.buildTree(matrix, labels);
         List<String> result = new ArrayList<>();

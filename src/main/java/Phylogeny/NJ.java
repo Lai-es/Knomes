@@ -1,5 +1,7 @@
 package Phylogeny;
 
+import Input.FastaRecord;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,8 +34,8 @@ public class NJ extends AgglomerativeTreeBuilder {
     }
 
     @Override
-    public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
-        if (taxa.size() == 1) return new Node(taxa.getFirst()); // TODO real name
+    public Node buildTree(double[][] matrix, List<FastaRecord> taxa) {
+        if (taxa.size() == 1) return new Node(taxa.getFirst().getName());
 
         // Active clusters, same order as the rows/columns of the working matrix
         List<NJNode> clusters = initializeClusters(taxa, NJNode::new);

@@ -1,5 +1,7 @@
 package Phylogeny;
 
+import Input.FastaRecord;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -20,17 +22,17 @@ public abstract class AgglomerativeTreeBuilder {
      * @return       UPGMA and SLC: root node <br>
      *               NJ: root node if specified, else middle node <br>
      */
-    public abstract Node buildTree(double[][] matrix, ArrayList<String> taxa);
+    public abstract Node buildTree(double[][] matrix, List<FastaRecord> taxa);
 
     /** Initializes a list of active clusters, same order as the input list
      * @param taxa List of taxa, which are to initialized
      * @param <N>  NJNode, UPGMANode, SLCNode
      * @return     List of initialized clusters
      */
-    public static <N extends Node> List<N> initializeClusters(ArrayList<String> taxa, Function<String, N> factory) {
+    public static <N extends Node> List<N> initializeClusters(List<FastaRecord> taxa, Function<String, N> factory) {
         List<N> clusters = new LinkedList<>();
-        for (String taxon : taxa) { // TODO correct parsing
-            clusters.add(factory.apply(taxon));
+        for (FastaRecord taxon : taxa) {
+            clusters.add(factory.apply(taxon.getName()));
         }
         return clusters;
     }

@@ -1,11 +1,15 @@
 package Phylogeny;
 
+import Input.FastaRecord;
 import Kmers.Kmers;
+import Sketching.MashDistance;
+
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.text.DecimalFormat;
+import java.util.List;
 
 /** Provides functionality to calculate a distance matrix between taxa, save the result in PHYLIP format,
  * and to search and modify the distance matrix in each UPGMA/NJ/SLC iteration
@@ -19,14 +23,14 @@ public class DistanceMatrix {
      * @param taxa          parsed taxa to get the names
      * @param lowerTriangle if the PHYLIP-matrix should only use a lower triangle
      */
-    public static void writePHYLIP(String location, double[][] matrix, ArrayList<String> taxa, boolean lowerTriangle) {
+    public static void writePHYLIP(String location, double[][] matrix, List<FastaRecord> taxa, boolean lowerTriangle) {
         if (matrix.length != taxa.size()) throw new IllegalArgumentException("Tried supplying a distance matrix and taxa-list of unequal length");
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(location))) {
             writer.write(String.valueOf(matrix.length)); //first line: number taxa, nothing else
             for (int i = 0; i < taxa.size(); i++) {
                 StringBuilder line = new StringBuilder();
-                String name = String.format("%-10s", taxa.get(i)).substring(0, 10); //truncate to the first ten characters and pad to the right
-                line.append(name); //TODO provide real name from taxa
+                String name = String.format("%-10s", taxa.get(i).getName()).substring(0, 10); //truncate to the first ten characters and pad to the right
+                line.append(name);
                 //write distances to other taxa (same row in matrix)
                 for (int j = 0; j < (lowerTriangle ? i : matrix[i].length); j++) { //ternary to check how many columns should be written
                     line.append(" ").append(roundTo5SignificantDigits(matrix[i][j]));
@@ -40,7 +44,7 @@ public class DistanceMatrix {
         }
     }
 
-    public static double[][] calculateDistanceMatrix(ArrayList<String> taxa) {
+    public static double[][] calculateDistanceMatrix(List<FastaRecord> taxa) {
         int numberTaxa = taxa.size();
         double[][] matrix = new double[numberTaxa][numberTaxa];
 
@@ -49,7 +53,7 @@ public class DistanceMatrix {
             for (int col = 0; col < numberTaxa; col++) {
                 if (row == col || matrix[row][col] > 0) continue; //distances between same taxa are 0 or already filled lower triangle
 
-                double distance = Math.random(); // TODO remove Placeholder with real mashDistance calculation
+                double distance = MashDistance.compare(taxa.get(row).getSequence(), taxa.get(col).getSequence()).distance(); //wire it into the mash distance calculation
                 matrix[row][col] = distance;
                 matrix[col][row] = distance;
             }

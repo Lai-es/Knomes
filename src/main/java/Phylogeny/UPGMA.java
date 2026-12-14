@@ -3,6 +3,7 @@ package Phylogeny;
 import java.util.ArrayList;
 import java.util.List;
 
+import Input.FastaRecord;
 import Phylogeny.DistanceMatrix.MinMatrixResult;
 
 import static Phylogeny.DistanceMatrix.reduceMatrix;
@@ -39,7 +40,7 @@ public class UPGMA extends AgglomerativeTreeBuilder {
     }
 
     @Override
-    public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
+    public Node buildTree(double[][] matrix, List<FastaRecord> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
         List<UPGMANode> clusters = initializeClusters(taxa, UPGMANode::new);
 

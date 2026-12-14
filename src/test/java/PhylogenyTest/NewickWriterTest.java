@@ -1,5 +1,6 @@
 package PhylogenyTest;
 
+import Input.FastaRecord;
 import Phylogeny.NJ;
 import Phylogeny.Node;
 import Phylogeny.AgglomerativeTreeBuilder;
@@ -126,12 +127,16 @@ class NewickWriterTest {
 
     // ---------- Neighbor joining (rooted) ----------
 
-    private ArrayList<String> taxa;
+    private ArrayList<FastaRecord> taxa;
     private double[][] matrix;
 
     @BeforeEach
     void setUpNeighborJoining() {
-        taxa = new ArrayList<>(List.of("A", "B", "C", "D"));
+        taxa = new ArrayList<>();
+        taxa.add(new FastaRecord("A", "A"));
+        taxa.add(new FastaRecord("B", "A"));
+        taxa.add(new FastaRecord("C", "A"));
+        taxa.add(new FastaRecord("D", "A"));
         // Additive distances of the tree: A:1, B:2 | middle edge 5 | C:3, D:4
         matrix = new double[][]{
                 { 0,  3,  9, 10},
@@ -157,7 +162,8 @@ class NewickWriterTest {
         assertEquals(count(newick, '('), count(newick, ')'), "unbalanced parentheses");
 
         // every taxon appears exactly once as a leaf label
-        for (String t : taxa) {
+        for (FastaRecord te : taxa) {
+            String t = te.getName();
             Matcher m = Pattern.compile("[(,]" + t + ":").matcher(newick);
             assertTrue(m.find(), "missing leaf " + t);
             assertFalse(m.find(), "leaf " + t + " written more than once");
