@@ -23,3 +23,14 @@ tasks.test {
 application {
     mainClass.set("Main")
 }
+
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = application.mainClass
+    }
+    from(configurations.runtimeClasspath.get()
+        .map { if (it.isDirectory) it else zipTree(it) })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // Avoid conflicts with signed dependency JARs
+    exclude("META-INF/*.RSA", "META-INF/*.SF")
+}
