@@ -1,6 +1,6 @@
 # Knomes
 
-Class diagram/workflow of the genome analysis pipeline:
+Class diagram/workflow of the genome analysis pipeline, built with [mermaid](https://mermaid.js.org/):
 
 ```mermaid
 ---
@@ -13,6 +13,7 @@ classDiagram
 
     class Main
     class Input
+    class Output
     class PhylogenyLauncher
     class DistanceMatrix
     class AgglomerativeTreeBuilder
@@ -28,6 +29,7 @@ classDiagram
 
     <<abstract>> AgglomerativeTreeBuilder
 
+    Main ..> Output : writes computations to folder with
     Main ..> Input : reads FASTA with
     Main ..> PhylogenyLauncher : starts
 
