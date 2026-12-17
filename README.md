@@ -1,5 +1,7 @@
 # Knomes
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 Class diagram/workflow of the genome analysis pipeline, built with [mermaid](https://mermaid.js.org/):
 
 ```mermaid
