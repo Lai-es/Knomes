@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** Draws a horizontally centered ASCII-tree for up to 24 taxa
+/** Draws a horizontally centered tree for up to 24 taxa
  * @author Anthropic Claude Sonnet 5.5
  */
 public class TreeDrawer {
@@ -14,45 +14,58 @@ public class TreeDrawer {
     private static final int HEIGHT = 24;
     private static final int MAX_STEP = 8; // max columns per tree level
 
-    private static char[][] grid;
-    private static int rowStep;   // rows between consecutive leaves (2 = blank row between)
-    private static int colStep;   // columns per depth level
-    private static int nextLeaf;  // index of the next leaf to place
-    private static int maxCol;    // rightmost column that was drawn on
-    private static int leafCol;   // column where every leaf's line ends; labels start one column after it
+    // Connection flags of a grid cell
+    private static final int UP = 1, DOWN = 2, LEFT = 4, RIGHT = 8;
 
-    /** Draws the tree below {@code root} as a centered ASCII-tree and saves it as a string */
+    // Indexed by the UP|DOWN|LEFT|RIGHT bitmask
+    private static final char[] GLYPHS = {
+            ' ', '│', '│', '│',   //  0-3 : none, up, down, up+down
+            '─', '┘', '┐', '┤',   //  4-7 : left, up+left, down+left, up+down+left
+            '─', '└', '┌', '├',   //  8-11: right, up+right, down+right, up+down+right
+            '─', '┴', '┬', '┼'    // 12-15: left+right, up+left+right, down+left+right, all
+    };
+
+    private static int[][] links;    // connection flags per cell
+    private static char[][] labels;  // leaf label characters per cell
+    private static int colStep;      // columns per depth level
+    private static int leafCol;      // column where every leaf's line ends; labels start one column after it
+    private static int nextLeaf;     // index of the next leaf to place
+    private static int maxCol;       // rightmost column that was drawn on
+
     public static String draw(Node root) {
         // Pass 1: leaves, max depth, longest leaf label
         int[] stats = new int[3];
         collectStats(root, null, 0, stats);
         int leaves = stats[0], maxDepth = stats[1], maxLabel = stats[2];
 
-        if (leaves > HEIGHT || leaves <= 1) {//too many or not enough taxa to draw, dont do it
-            return "";
+        if (leaves > HEIGHT) {
+            throw new IllegalArgumentException(
+                    "Tree has " + leaves + " leaves, but only " + HEIGHT + " rows are available.");
         }
 
-        rowStep = (2 * leaves - 1 <= HEIGHT) ? 2 : 1;
         colStep = (maxDepth == 0) ? 1 : Math.clamp((WIDTH - 1 - maxLabel) / maxDepth, 1, MAX_STEP);
         leafCol = maxDepth * colStep;
 
-        int contentHeight = (leaves - 1) * rowStep + 1;
-        grid = new char[contentHeight][WIDTH];
-        for (char[] row : grid) Arrays.fill(row, ' ');
+        links = new int[leaves][WIDTH];
+        labels = new char[leaves][WIDTH];
+        for (char[] row : labels) Arrays.fill(row, ' ');
 
         // Pass 2: draw
         nextLeaf = 0;
         maxCol = 0;
         place(root, null, 0);
 
-        // Horizontal centering only; no vertical padding
+        // Horizontal centering only
         int leftPad = (WIDTH - (maxCol + 1)) / 2;
 
         StringBuilder sb = new StringBuilder();
-        for (int g = 0; g < grid.length; g++) {
-            String line = " ".repeat(leftPad) + new String(grid[g]);
-            sb.append(line.stripTrailing());
-            if (g < grid.length - 1) sb.append('\n');
+        for (int r = 0; r < leaves; r++) {
+            StringBuilder line = new StringBuilder(" ".repeat(leftPad));
+            for (int c = 0; c < WIDTH; c++) {
+                line.append(labels[r][c] != ' ' ? labels[r][c] : GLYPHS[links[r][c]]);
+            }
+            sb.append(line.toString().stripTrailing());
+            if (r < leaves - 1) sb.append('\n');
         }
         return sb.toString();
     }
@@ -63,40 +76,53 @@ public class TreeDrawer {
         List<Node> kids = children(node, parent);
 
         if (kids.isEmpty()) {
-            int row = nextLeaf++ * rowStep;
+            int row = nextLeaf++;
             String label = labelOf(node);
-            int avail = Math.max(0, WIDTH - (leafCol + 1));
+            int start = leafCol + 1;
+            int avail = Math.max(0, WIDTH - start);
             if (label.length() > avail) label = label.substring(0, avail);
             for (int i = 0; i < label.length(); i++) {
-                put(row, leafCol + 1 + i, label.charAt(i));
+                putLabel(row, start + i, label.charAt(i));
             }
             return row;
         }
 
         int[] rows = new int[kids.size()];
-        boolean[] kidIsLeaf = new boolean[kids.size()];
         for (int i = 0; i < kids.size(); i++) {
-            Node kid = kids.get(i);
-            kidIsLeaf[i] = children(kid, node).isEmpty();
-            rows[i] = place(kid, node, depth + 1);
+            rows[i] = place(kids.get(i), node, depth + 1);
         }
 
-        // Horizontal lines first: leaves run out to leafCol, internal nodes to the next level
-        int internalChildCol = col + colStep;
-        for (int i = 0; i < rows.length; i++) {
-            int end = kidIsLeaf[i] ? leafCol : internalChildCol;
-            for (int c = col; c < end; c++) put(rows[i], c, '_');
-        }
-        // ... then the vertical bar, which overwrites '_' at the corner
+        // Vertical bar at this node's column, from the first to the last child row
         int first = rows[0], last = rows[rows.length - 1];
-        for (int r = first + 1; r <= last; r++) put(r, col, '|');
+        for (int r = first; r <= last; r++) {
+            int bits = 0;
+            if (r > first) bits |= UP;
+            if (r < last) bits |= DOWN;
+            link(r, col, bits);
+        }
+
+        // Branch to each child, on the child's own row
+        for (int i = 0; i < kids.size(); i++) {
+            boolean kidIsLeaf = children(kids.get(i), node).isEmpty();
+            int stop = kidIsLeaf ? leafCol : col + colStep; // exclusive end of the line
+            link(rows[i], col, RIGHT);
+            for (int c = col + 1; c < stop; c++) link(rows[i], c, LEFT | RIGHT);
+            if (!kidIsLeaf) link(rows[i], stop, LEFT); // joins the child's own vertical bar
+        }
 
         return (first + last) / 2;
     }
 
-    private static void put(int row, int col, char ch) {
-        if (row < 0 || row >= grid.length || col < 0 || col >= WIDTH) return;
-        grid[row][col] = ch;
+    /** Adds connection flags to a cell (OR, so draw order doesn't matter). */
+    private static void link(int row, int col, int bits) {
+        if (bits == 0 || row < 0 || row >= links.length || col < 0 || col >= WIDTH) return;
+        links[row][col] |= bits;
+        maxCol = Math.max(maxCol, col);
+    }
+
+    private static void putLabel(int row, int col, char ch) {
+        if (row < 0 || row >= labels.length || col < 0 || col >= WIDTH) return;
+        labels[row][col] = ch;
         if (ch != ' ') maxCol = Math.max(maxCol, col);
     }
 
@@ -111,7 +137,7 @@ public class TreeDrawer {
         for (Node k : kids) collectStats(k, node, depth + 1, s);
     }
 
-    /** Neighbors except the one we came from (the edges are undirected). */
+    /** Neighbours except the one we came from (the edges are undirected). */
     private static List<Node> children(Node node, Node parent) {
         List<Node> result = new ArrayList<>();
         for (Node.Edge e : node.getEdges()) {
