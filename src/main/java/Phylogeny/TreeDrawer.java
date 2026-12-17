@@ -32,15 +32,15 @@ public class TreeDrawer {
     private static int nextLeaf;     // index of the next leaf to place
     private static int maxCol;       // rightmost column that was drawn on
 
+    /** Draws the tree below {@code root} as a centered tree and returns it as a string */
     public static String draw(Node root) {
         // Pass 1: leaves, max depth, longest leaf label
         int[] stats = new int[3];
         collectStats(root, null, 0, stats);
         int leaves = stats[0], maxDepth = stats[1], maxLabel = stats[2];
 
-        if (leaves > HEIGHT) {
-            throw new IllegalArgumentException(
-                    "Tree has " + leaves + " leaves, but only " + HEIGHT + " rows are available.");
+        if (leaves > HEIGHT || leaves <= 1) {
+            return "Tree has " + leaves + " leaves, but only " + HEIGHT + " rows are available for drawing";
         }
 
         colStep = (maxDepth == 0) ? 1 : Math.clamp((WIDTH - 1 - maxLabel) / maxDepth, 1, MAX_STEP);
@@ -59,6 +59,7 @@ public class TreeDrawer {
         int leftPad = (WIDTH - (maxCol + 1)) / 2;
 
         StringBuilder sb = new StringBuilder();
+        sb.append("Phylogenetic tree on the ").append(leaves).append(" input sequences:\n\n");
         for (int r = 0; r < leaves; r++) {
             StringBuilder line = new StringBuilder(" ".repeat(leftPad));
             for (int c = 0; c < WIDTH; c++) {
