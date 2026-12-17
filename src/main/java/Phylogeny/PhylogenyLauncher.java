@@ -1,6 +1,6 @@
 package Phylogeny;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.SLC.SLCNode;
 
 import java.util.List;

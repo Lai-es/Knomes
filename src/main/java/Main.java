@@ -1,5 +1,6 @@
 import Phylogeny.PhylogenyLauncher;
-import Input.Input;
+import IO.Input;
+import IO.Output;
 
 import java.io.IOException;
 
@@ -13,8 +14,17 @@ public class Main {
     public static void main(String[] args) throws IOException {
         var taxa = Input.readFasta("./example.fasta");
 
-        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(taxa, false, UPGMA, false);
-        System.out.println(tree.asciiTrees());
-        System.out.println(tree.newicks());
+        String outputFolder = "output";
+        if (outputFolder.endsWith("/")) {
+            outputFolder = outputFolder.substring(0, outputFolder.length()-1);
+        }
+
+        Output.createOutputDir(outputFolder);
+        String phylipLocation = outputFolder + "/distances.phylip";
+
+        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(phylipLocation, taxa, false, SLC, false);
+
+        //write the output to the specified folder
+        Output.writeOutput(outputFolder, tree);
     }
 }

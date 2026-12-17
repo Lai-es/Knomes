@@ -1,8 +1,7 @@
 package Phylogeny;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;// so the newick tree has no german commas as decimal seperators
