@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class SLCTest {
 
-    private static final double EPS = 1e-9;
+    // distances are stored as float, so 1e-9 is below the rounding error of values like 0.02
+    private static final double EPS = 1e-6;
 
     // ---------- helpers ----------
 
@@ -63,7 +64,7 @@ class SLCTest {
     /** Builds the full tree, cuts it, and returns the clusters as sets of labels. */
     private static Set<Set<String>> cluster(double[][] matrix, List<FastaRecord> labels) {
         SLC slc = new SLC(0.05);
-        SLCNode root = (SLCNode) slc.buildTree(matrix, labels);
+        SLCNode root = (SLCNode) slc.buildTree(TestMatrices.of(matrix), labels);
         Set<Set<String>> partition = new HashSet<>();
         for (SLCNode c : slc.getClusters(root)) {
             partition.add(leafLabels(c, null));
@@ -87,7 +88,7 @@ class SLCTest {
                 {0.0, 0.2, 0.5},
                 {0.2, 0.0, 0.4},
                 {0.5, 0.4, 0.0}};
-        SLCNode root = (SLCNode) new SLC(0.05).buildTree(m, taxa("A", "B", "C"));
+        SLCNode root = (SLCNode) new SLC(0.05).buildTree(TestMatrices.of(m), taxa("A", "B", "C"));
         assertEquals(set("A", "B", "C"), leafLabels(root, null));
     }
 
@@ -97,7 +98,7 @@ class SLCTest {
                 {0.0, 0.02, 0.04},
                 {0.02, 0.0, 0.04},
                 {0.04, 0.04, 0.0}};
-        SLCNode root = (SLCNode) new SLC(0.05).buildTree(m, taxa("A", "B", "C"));
+        SLCNode root = (SLCNode) new SLC(0.05).buildTree(TestMatrices.of(m), taxa("A", "B", "C"));
 
         Map<String, Double> depths = new HashMap<>();
         leafDepths(root, null, 0.0, depths);
@@ -195,7 +196,7 @@ class SLCTest {
                 {0.5, 0.5, 0.03, 0.0, 0.9},
                 {0.9, 0.9, 0.9, 0.9, 0.0}};
         SLC slc = new SLC(0.05);
-        SLCNode root = (SLCNode) slc.buildTree(m, taxa("A", "B", "C", "D", "E"));
+        SLCNode root = (SLCNode) slc.buildTree(TestMatrices.of(m), taxa("A", "B", "C", "D", "E"));
 
         List<String> allLeaves = new ArrayList<>();
         for (SLCNode c : slc.getClusters(root)) {
@@ -214,7 +215,7 @@ class SLCTest {
                 {0.02, 0.0, 0.5},
                 {0.5, 0.5, 0.0}};
         SLC slc = new SLC(0.05);
-        SLCNode root = (SLCNode) slc.buildTree(m, taxa("A", "B", "C"));
+        SLCNode root = (SLCNode) slc.buildTree(TestMatrices.of(m), taxa("A", "B", "C"));
 
         for (SLCNode c : slc.getClusters(root)) {
             Set<String> reachable = leafLabels(c, null);
@@ -232,7 +233,7 @@ class SLCTest {
     /** Builds the tree, cuts it (this detaches the clusters) and writes one Newick string per cluster. */
     private static List<String> newicks(double[][] matrix, List<FastaRecord> labels) {
         SLC slc = new SLC(0.05);
-        SLCNode root = (SLCNode) slc.buildTree(matrix, labels);
+        SLCNode root = (SLCNode) slc.buildTree(TestMatrices.of(matrix), labels);
         List<String> result = new ArrayList<>();
         for (SLCNode c : slc.getClusters(root)) {
             result.add(AgglomerativeTreeBuilder.writeNewick(c));

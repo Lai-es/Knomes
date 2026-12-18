@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import Phylogeny.DistanceMatrix.MinMatrixResult;
+import Phylogeny.DistanceMatrix.FlatMatrix;
 
 import static Phylogeny.DistanceMatrix.reduceMatrix;
 import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
@@ -39,11 +40,11 @@ public class SLC extends AgglomerativeTreeBuilder {
     private final double distanceThreshold;
 
     @Override
-    public Node buildTree(double[][] matrix, List<FastaRecord> taxa) {
+    public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
         List<SLCNode> clusters = initializeClusters(taxa, SLCNode::new);
 
-        double[][] workingMatrix = matrix;
+        FlatMatrix workingMatrix = matrix;
 
         while (clusters.size() > 1) {
             // 1. Find the pair (i, j), i < j, with the minimum distance
@@ -59,10 +60,10 @@ public class SLC extends AgglomerativeTreeBuilder {
 
             // 3. Compute the distances from the new cluster to all remaining clusters k:
             //    d(new,k) = min(d(k, i), d(k, j))   <-- single linkage
-            double[] mergedDistances = new double[workingMatrix.length-2];
-            for (int i = 0, counter = 0; i < workingMatrix.length; i++) {
+            double[] mergedDistances = new double[workingMatrix.size()-2];
+            for (int i = 0, counter = 0; i < workingMatrix.size(); i++) {
                 if (i == minI || i == minJ) continue;
-                mergedDistances[counter] = Math.min(workingMatrix[i][minI], workingMatrix[i][minJ]);
+                mergedDistances[counter] = Math.min(workingMatrix.get(i, minI), workingMatrix.get(i, minJ));
                 counter++;
             }
 
@@ -88,7 +89,7 @@ public class SLC extends AgglomerativeTreeBuilder {
     }
 
     private void collectClusters(SLCNode node, SLCNode parent, List<SLCNode> result, Map<SLCNode, SLCNode> parentOf) {
-        if (node.isLeaf() || node.getHeight() <= distanceThreshold / 2.0) {
+        if (node.isLeaf() || node.getHeight() <= (float) distanceThreshold / 2.0) {
             result.add(node);
             if (parent != null) {
                 parentOf.put(node, parent); // remember where to cut later

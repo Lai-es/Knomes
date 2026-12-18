@@ -5,6 +5,7 @@ import java.util.List;
 
 import Input.FastaRecord;
 import Phylogeny.DistanceMatrix.MinMatrixResult;
+import Phylogeny.DistanceMatrix.FlatMatrix;
 
 import static Phylogeny.DistanceMatrix.reduceMatrix;
 import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
@@ -40,11 +41,11 @@ public class UPGMA extends AgglomerativeTreeBuilder {
     }
 
     @Override
-    public Node buildTree(double[][] matrix, List<FastaRecord> taxa) {
+    public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
         List<UPGMANode> clusters = initializeClusters(taxa, UPGMANode::new);
 
-        double[][] workingMatrix = matrix;
+        FlatMatrix workingMatrix = matrix;
 
         while (clusters.size() > 1) {
             // 1. Find the pair (i, j), i < j, with the minimum distance
@@ -60,10 +61,10 @@ public class UPGMA extends AgglomerativeTreeBuilder {
 
             // 3. Compute the distances from the new cluster to all remaining clusters k:
             //    d(new,k) = (size_a * d(i,k) + size_b * d(j,k)) / (size_a + size_b)
-            double[] mergedDistances = new double[workingMatrix.length-2];
-            for (int i = 0, counter = 0; i < workingMatrix.length; i++) {
+            double[] mergedDistances = new double[workingMatrix.size()-2];
+            for (int i = 0, counter = 0; i < workingMatrix.size(); i++) {
                 if (i == minI || i == minJ) continue;
-                mergedDistances[counter] = (a.getSize()*workingMatrix[minI][i] + b.getSize()*workingMatrix[minJ][i])/(a.getSize() + b.getSize());
+                mergedDistances[counter] = (a.getSize()*workingMatrix.get(minI, i) + b.getSize()*workingMatrix.get(minJ, i))/(a.getSize() + b.getSize());
                 counter++;
             }
 

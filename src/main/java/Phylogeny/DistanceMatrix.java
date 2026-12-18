@@ -1,13 +1,11 @@
 package Phylogeny;
 
 import Input.FastaRecord;
-import Kmers.Kmers;
 import Sketching.MashDistance;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.text.DecimalFormat;
 import java.util.List;
 
@@ -17,23 +15,71 @@ import java.util.List;
  */
 public class DistanceMatrix {
 
+    /** Stores only the lower triangle of the distance matrix as floats
+     * @author Elias Riedling
+     */
+    public static class FlatMatrix {
+        private final int n;
+        private final float[] data;
+
+        public FlatMatrix(int n) {
+            long size = (long) n * (n - 1) / 2;
+            if (size > Integer.MAX_VALUE - 8) {
+                throw new IllegalArgumentException(
+                        "Input consists of too many genes: " + n + ", could not allocate enough memory");
+            }
+            this.n = n;
+            this.data = new float[(int) size];
+        }
+
+        public int size() {
+            return n;
+        }
+
+        /** Maps the pair (i, j) to a position in the flat array (lower triangle, i != j) */
+        private int index(int i, int j) {
+            if (i < j) {
+                int tmp = i;
+                i = j;
+                j = tmp;
+            }
+            return (int) ((long) i * (i - 1) / 2 + j);
+        }
+
+        /** gets the value of the matrix of the cell (i, j) */
+        public double get(int i, int j) {
+            if (i == j) {
+                return 0.0;
+            }
+            return data[index(i, j)];
+        }
+
+        /** sets the value of the matrix of the cell (i, j) */
+        public void set(int i, int j, double value) {
+            if (i == j) {
+                return; // diagonal is always 0
+            }
+            data[index(i, j)] = (float) value;
+        }
+    }
+
     /** Writes a distance matrix in PHYLIP-format to disk at the specified location
      * @param location      the file location where the PHYLIP matrix should be saved
      * @param matrix        the calculated distance matrix
      * @param taxa          parsed taxa to get the names
      * @param lowerTriangle if the PHYLIP-matrix should only use a lower triangle
      */
-    public static void writePHYLIP(String location, double[][] matrix, List<FastaRecord> taxa, boolean lowerTriangle) {
-        if (matrix.length != taxa.size()) throw new IllegalArgumentException("Tried supplying a distance matrix and taxa-list of unequal length");
+    public static void writePHYLIP(String location, FlatMatrix matrix, List<FastaRecord> taxa, boolean lowerTriangle) {
+        if (matrix.size() != taxa.size()) throw new IllegalArgumentException("PHYLIP: Tried supplying a distance matrix and taxa-list of unequal length");
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(location))) {
-            writer.write(String.valueOf(matrix.length)); //first line: number taxa, nothing else
+            writer.write(String.valueOf(matrix.size())); //first line: number taxa, nothing else
             for (int i = 0; i < taxa.size(); i++) {
                 StringBuilder line = new StringBuilder();
                 String name = String.format("%-10s", taxa.get(i).getName()).substring(0, 10); //truncate to the first ten characters and pad to the right
                 line.append(name);
                 //write distances to other taxa (same row in matrix)
-                for (int j = 0; j < (lowerTriangle ? i : matrix[i].length); j++) { //ternary to check how many columns should be written
-                    line.append(" ").append(roundTo5SignificantDigits(matrix[i][j]));
+                for (int j = 0; j < (lowerTriangle ? i : matrix.size()); j++) { //ternary to check how many columns should be written
+                    line.append(" ").append(roundTo5SignificantDigits(matrix.get(i, j)));
                 }
                 writer.newLine();
                 writer.write(line.toString());
@@ -44,18 +90,17 @@ public class DistanceMatrix {
         }
     }
 
-    public static double[][] calculateDistanceMatrix(List<FastaRecord> taxa) {
+    public static FlatMatrix calculateDistanceMatrix(List<FastaRecord> taxa) {
         int numberTaxa = taxa.size();
-        double[][] matrix = new double[numberTaxa][numberTaxa];
+        FlatMatrix matrix = new FlatMatrix(taxa.size());
 
         // fill the distance matrix
         for (int row = 0; row < numberTaxa; row++) {
             for (int col = 0; col < numberTaxa; col++) {
-                if (row == col || matrix[row][col] > 0) continue; //distances between same taxa are 0 or already filled lower triangle
+                if (row == col || matrix.get(row, col) > 0) continue; //distances between same taxa are 0 or already filled lower triangle
 
                 double distance = MashDistance.compare(taxa.get(row).getSequence(), taxa.get(col).getSequence()).distance(); //wire it into the mash distance calculation
-                matrix[row][col] = distance;
-                matrix[col][row] = distance;
+                matrix.set(row, col, distance);
             }
         }
 
@@ -78,25 +123,24 @@ public class DistanceMatrix {
      * @param appendage      data with the same length as the reduced matrix to append as the last row and column
      * @return the permutated matrix
      */
-    public static double[][] reduceMatrix(double[][] originalMatrix, int indexToRemove1, int indexToRemove2, double[] appendage) {
-        int dims = originalMatrix.length;
+    public static FlatMatrix reduceMatrix(FlatMatrix originalMatrix, int indexToRemove1, int indexToRemove2, double[] appendage) {
+        int dims = originalMatrix.size();
 
         // Create new matrix with reduced dimensions
-        double[][] result = new double[dims - 1][dims - 1];
-        int lastResultIndex = result.length-1;
+        FlatMatrix result = new FlatMatrix(dims-1);
+        int lastResultIndex = result.size()-1;
 
         //copy the elements from the old matrix, skipping rows and columns which should be removed
         for (int i = 0, row = 0; i < dims; i++) {
             if (i == indexToRemove1 || i == indexToRemove2) continue;
-            for (int j = 0, col = 0; j < dims; j++) {
+            for (int j = 0, col = 0; j < i; j++) {
                 if (j == indexToRemove1 || j == indexToRemove2) continue;
-                result[row][col] = originalMatrix[i][j];
+                result.set(row, col, originalMatrix.get(i, j));
                 col++;
             }
-            result[row][lastResultIndex] = appendage[row];
+            result.set(row, lastResultIndex, appendage[row]);
             row++;
         }
-        System.arraycopy(appendage, 0, result[lastResultIndex], 0, appendage.length);
 
         return result;
     }
@@ -104,13 +148,13 @@ public class DistanceMatrix {
     public record MinMatrixResult(int minI, int minJ, double minDist) {}
 
     /** Searches the upper triangle of a symmetric matrix to get the indices and value of the smallest value */
-    public static MinMatrixResult searchDistanceMatrix(double[][] workingMatrix) {
+    public static MinMatrixResult searchDistanceMatrix(FlatMatrix workingMatrix) {
         int minI = -1, minJ = -1;
         double minDist = Double.POSITIVE_INFINITY;
-        for (int i = 0; i < workingMatrix.length; i++) {
-            for (int j = i+1; j < workingMatrix[i].length; j++) {//scan only the upper triangle
-                if (workingMatrix[i][j] < minDist) {
-                    minDist = workingMatrix[i][j];
+        for (int i = 0; i < workingMatrix.size(); i++) {
+            for (int j = i+1; j < workingMatrix.size(); j++) {//scan only the upper triangle
+                if (workingMatrix.get(i, j) < minDist) {
+                    minDist = workingMatrix.get(i, j);
                     minI = i;
                     minJ = j;
                 }

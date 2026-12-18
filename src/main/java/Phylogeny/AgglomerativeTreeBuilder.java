@@ -1,8 +1,8 @@
 package Phylogeny;
 
 import Input.FastaRecord;
+import Phylogeny.DistanceMatrix.FlatMatrix;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;// so the newick tree has no german commas as decimal seperators
@@ -22,7 +22,7 @@ public abstract class AgglomerativeTreeBuilder {
      * @return       UPGMA and SLC: root node <br>
      *               NJ: root node if specified, else middle node <br>
      */
-    public abstract Node buildTree(double[][] matrix, List<FastaRecord> taxa);
+    public abstract Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa);
 
     /** Initializes a list of active clusters, same order as the input list
      * @param taxa List of taxa, which are to initialized

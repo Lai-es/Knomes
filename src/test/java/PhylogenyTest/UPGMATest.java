@@ -59,15 +59,11 @@ class UPGMATest {
         return leaf.getEdges().get(0).getTarget();
     }
 
-    private static double[][] deepCopy(double[][] m) {
-        return Arrays.stream(m).map(double[]::clone).toArray(double[][]::new);
-    }
-
     // ---------- tests ----------
 
     @Test
     void singleTaxonReturnsTheLeaf() {
-        Node root = upgma.buildTree(new double[][]{{0}}, taxa("a"));
+        Node root = upgma.buildTree(TestMatrices.of(new double[][]{{0}}), taxa("a"));
 
         assertEquals("a", root.getLabel());
         assertTrue(root.isLeaf());
@@ -80,7 +76,7 @@ class UPGMATest {
                 {4, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("a", "b"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("a", "b"));
 
         assertEquals(2.0, ((UPGMA.UPGMANode) root).getHeight(), EPS);
         Map<String, Double> depths = depthsOf(root);
@@ -97,7 +93,7 @@ class UPGMATest {
                 {4, 4, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("a", "b", "c"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("a", "b", "c"));
         Map<String, Node> leaves = leavesOf(root);
         Map<String, Double> depths = depthsOf(root);
 
@@ -119,7 +115,7 @@ class UPGMATest {
                 {6, 6, 4, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("a", "b", "c", "d"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("a", "b", "c", "d"));
         Map<String, Node> leaves = leavesOf(root);
 
         assertEquals(3.0, ((UPGMA.UPGMANode) root).getHeight(), EPS);
@@ -141,7 +137,7 @@ class UPGMATest {
                 {6, 8, 10, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("a", "b", "c", "d"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("a", "b", "c", "d"));
         Map<String, Node> leaves = leavesOf(root);
 
         assertEquals(4.0, ((UPGMA.UPGMANode) root).getHeight(), EPS);
@@ -164,7 +160,7 @@ class UPGMATest {
                 {6, 8, 10, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("a", "b", "c", "d"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("a", "b", "c", "d"));
         Map<String, Double> depths = depthsOf(root);
 
         assertEquals(4, depths.size());
@@ -185,7 +181,7 @@ class UPGMATest {
         };
         List<FastaRecord> records = taxa("a", "b", "c", "d", "e");
 
-        Node root = upgma.buildTree(m, records);
+        Node root = upgma.buildTree(TestMatrices.of(m), records);
 
         assertEquals(Set.of("a", "b", "c", "d", "e"), leavesOf(root).keySet());
         assertEquals(5, depthsOf(root).size());
@@ -199,11 +195,12 @@ class UPGMATest {
                 {4, 6, 0, 10},
                 {6, 8, 10, 0}
         };
-        double[][] before = deepCopy(m);
+        var flat = TestMatrices.of(m);
+        double[][] before = TestMatrices.toArray(flat);
 
-        upgma.buildTree(m, taxa("a", "b", "c", "d"));
+        upgma.buildTree(flat, taxa("a", "b", "c", "d"));
 
-        assertTrue(Arrays.deepEquals(before, m));
+        assertTrue(Arrays.deepEquals(before, TestMatrices.toArray(flat)));
     }
 
     @Test
@@ -215,7 +212,7 @@ class UPGMATest {
                 {4, 2, 0}
         };
 
-        Node root = upgma.buildTree(m, taxa("c", "a", "b"));
+        Node root = upgma.buildTree(TestMatrices.of(m), taxa("c", "a", "b"));
         Map<String, Node> leaves = leavesOf(root);
 
         assertSame(parentOf(leaves.get("a")), parentOf(leaves.get("b")));

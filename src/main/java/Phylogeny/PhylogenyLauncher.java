@@ -2,6 +2,7 @@ package Phylogeny;
 
 import Input.FastaRecord;
 import Phylogeny.SLC.SLCNode;
+import Phylogeny.DistanceMatrix.FlatMatrix;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +44,7 @@ public class PhylogenyLauncher {
         Optional<Tree> trivial = handleTrivialCases(taxa);
         if (trivial.isPresent()) return trivial.get();
 
-        double[][] distanceMatrix = DistanceMatrix.calculateDistanceMatrix(taxa);
+        DistanceMatrix.FlatMatrix distanceMatrix = DistanceMatrix.calculateDistanceMatrix(taxa);
         return computePhylogenyFromMatrix(saveLocation, taxa, distanceMatrix, lowerTriangle, method, rootNJ);
     }
 
@@ -73,12 +74,12 @@ public class PhylogenyLauncher {
      * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
      */
     public static Tree computePhylogenyFromMatrix(String saveLocation, List<FastaRecord> taxa,
-                                                  double[][] distanceMatrix, boolean lowerTriangle,
+                                                  FlatMatrix distanceMatrix, boolean lowerTriangle,
                                                   Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
         Optional<Tree> trivial = handleTrivialCases(taxa);
         if (trivial.isPresent()) return trivial.get();
-        if (taxa.size() != distanceMatrix.length) throw new IllegalArgumentException("Internal error: Phylogeny: taxa list and distance matrix have to be equal size");
+        if (taxa.size() != distanceMatrix.size()) throw new IllegalArgumentException("Internal error: Phylogeny: taxa list and distance matrix have to be equal size");
 
         DistanceMatrix.writePHYLIP(saveLocation, distanceMatrix, taxa, lowerTriangle);
 
@@ -108,7 +109,7 @@ public class PhylogenyLauncher {
     }
 
     /** NJ and UPGMA: build one tree, write its Newick, draw it. */
-    private static Tree buildSingleTree(AgglomerativeTreeBuilder tree, double[][] distanceMatrix, List<FastaRecord> taxa) {
+    private static Tree buildSingleTree(AgglomerativeTreeBuilder tree, FlatMatrix distanceMatrix, List<FastaRecord> taxa) {
         Node root = tree.buildTree(distanceMatrix, taxa);
         String newick = AgglomerativeTreeBuilder.writeNewick(root);
         String ascii = TreeDrawer.draw(root);
@@ -116,7 +117,7 @@ public class PhylogenyLauncher {
     }
 
     /** SLC: one Newick line and one drawing per cluster. */
-    private static Tree buildClusters(double[][] distanceMatrix, List<FastaRecord> taxa) {
+    private static Tree buildClusters(FlatMatrix distanceMatrix, List<FastaRecord> taxa) {
         SLC slc = new SLC(SLC_THRESHOLD);
         Node root = slc.buildTree(distanceMatrix, taxa);
         List<SLCNode> clusters = slc.getClusters((SLCNode) root);

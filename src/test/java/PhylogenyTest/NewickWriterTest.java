@@ -148,7 +148,7 @@ class NewickWriterTest {
 
     private String buildRootedNewick() {
         NJ nj = new NJ(true); // true -> rooted tree
-        Node root = nj.buildTree(matrix, taxa);
+        Node root = nj.buildTree(TestMatrices.of(matrix), taxa);
         return AgglomerativeTreeBuilder.writeNewick(root);
     }
 

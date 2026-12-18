@@ -53,7 +53,7 @@ class NJTest {
     }
 
     private static Node build(boolean rooted, double[][] m, List<FastaRecord> names) {
-        return new NJ(rooted).buildTree(m, names);
+        return new NJ(rooted).buildTree(TestMatrices.of(m), names);
     }
 
     /** Finds every labeled node (= leaf) reachable from the start node. */
@@ -106,10 +106,6 @@ class NJTest {
 
     private static double leafEdge(Node leaf) {
         return leaf.getEdges().get(0).getLength();
-    }
-
-    private static double[][] deepCopy(double[][] m) {
-        return Arrays.stream(m).map(double[]::clone).toArray(double[][]::new);
     }
 
     // ---------- trivial sizes ----------
@@ -325,13 +321,12 @@ class NJTest {
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void inputMatrixIsNotModified(boolean rooted) {
-        double[][] before = deepCopy(FOUR);
+        var flat = TestMatrices.of(FOUR);
+        double[][] before = TestMatrices.toArray(flat);
 
-        build(rooted, deepCopy(FOUR), taxa("a", "b", "c", "d"));
-        double[][] passed = deepCopy(FOUR);
-        build(rooted, passed, taxa("a", "b", "c", "d"));
+        new NJ(rooted).buildTree(flat, taxa("a", "b", "c", "d"));
 
-        assertTrue(Arrays.deepEquals(before, passed));
+        assertTrue(Arrays.deepEquals(before, TestMatrices.toArray(flat)));
     }
 
     @Test
