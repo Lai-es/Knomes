@@ -24,7 +24,7 @@ public class DistanceMatrix {
 
         public FlatMatrix(int n) {
             long size = (long) n * (n - 1) / 2;
-            if (size > Integer.MAX_VALUE - 8) {
+            if (size > Integer.MAX_VALUE - 8) { //-8 to save some room for the JVM headers
                 throw new IllegalArgumentException(
                         "Input consists of too many genes: " + n + ", could not allocate enough memory");
             }
@@ -85,8 +85,8 @@ public class DistanceMatrix {
                 writer.write(line.toString());
             }
         } catch (IOException e) {
-            //maybe implement a catch so a half-writted file is not left behind later...
-            e.printStackTrace();
+            //maybe implement a catch so a half-written file is not left behind later...
+            System.out.println("Error occurred when writing the PHYLIP-matrix to disk");
         }
     }
 

@@ -101,7 +101,7 @@ public class PhylogenyLauncher {
 
     /** Single place for the empty / single-taxon guards. */
     private static Optional<Tree> handleTrivialCases(List<FastaRecord> taxa) {
-        if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
+        if (taxa.isEmpty()) throw new IllegalArgumentException("Phylogeny: There has to be at least one taxon present");
         if (taxa.size() == 1) {
             return Optional.of(new Tree(taxa.getFirst().getName() + ";", taxa.getFirst().getName()));
         }
