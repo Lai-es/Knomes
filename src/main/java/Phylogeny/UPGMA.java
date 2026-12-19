@@ -1,6 +1,5 @@
 package Phylogeny;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import Input.FastaRecord;
@@ -71,7 +70,7 @@ public class UPGMA extends AgglomerativeTreeBuilder {
             // 4. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
             workingMatrix = reduceMatrix(workingMatrix, minI, minJ, mergedDistances);
-            updateClusters(clusters, minJ, minI, merged);
+            updateClusters(clusters, minJ, minI, merged, taxa.size(), 2);
         }
 
         return clusters.getFirst();

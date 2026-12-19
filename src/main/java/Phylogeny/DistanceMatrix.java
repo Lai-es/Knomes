@@ -93,6 +93,7 @@ public class DistanceMatrix {
     public static FlatMatrix calculateDistanceMatrix(List<FastaRecord> taxa) {
         int numberTaxa = taxa.size();
         FlatMatrix matrix = new FlatMatrix(taxa.size());
+        System.out.println("Calculating the mash-distances for the " + numberTaxa + " inputs...");
 
         // fill the distance matrix
         for (int row = 0; row < numberTaxa; row++) {

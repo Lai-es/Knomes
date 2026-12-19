@@ -93,7 +93,7 @@ public class PhylogenyLauncher {
                 yield buildSingleTree(new UPGMA(), distanceMatrix, taxa);
             }
             case SLC -> {
-                System.out.println("Clustering the taxa with single-linkage at a " + SLC_THRESHOLD + " distance threshold...");
+                System.out.println("Clustering the inputs with single-linkage at a " + SLC_THRESHOLD + " distance threshold...");
                 yield buildClusters(distanceMatrix, taxa);
             }
         };

@@ -70,7 +70,7 @@ public class SLC extends AgglomerativeTreeBuilder {
             // 4. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
             workingMatrix = reduceMatrix(workingMatrix, minI, minJ, mergedDistances);
-            updateClusters(clusters, minJ, minI, merged);
+            updateClusters(clusters, minJ, minI, merged, taxa.size(), 2);
         }
 
         return clusters.getFirst();

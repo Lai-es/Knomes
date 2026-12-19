@@ -37,16 +37,29 @@ public abstract class AgglomerativeTreeBuilder {
         return clusters;
     }
 
-    /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one
-     * @param clusters list of active clusters
-     * @param J        index of cluster to be removed
-     * @param I        index of cluster to be removed
-     * @param merged   merged node
+    private static int lastPercentPrinted = 0; //for remembering how much of the merges are done
+
+    /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one.
+     *  Additionally, prints out the progress of the clustering step every 10% done
+     * @param clusters   list of active clusters
+     * @param J          index of cluster to be removed
+     * @param I          index of cluster to be removed
+     * @param merged     merged node
+     * @param numberTaxa the number of taxa to be merged in total
+     * @param lastK      smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
      */
-    public static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged) {
+    public static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged, int numberTaxa, int lastK) {
         clusters.remove(Math.max(J, I)); // the bigger index has to be removed first, to not disturb the other index
         clusters.remove(Math.min(J, I));
         clusters.add(merged);
+
+        // print out progress
+        int progressPercent = calculateProgressPercent(numberTaxa, clusters.size(), lastK);
+        int decile = progressPercent / 10;
+        if (decile > lastPercentPrinted) {
+            lastPercentPrinted = decile;
+            System.out.println("\tMerging... " + (decile * 10) + "%");
+        }
     }
 
     /** write newick format recursively by visiting each node, call the recursive function*/
@@ -105,5 +118,26 @@ public abstract class AgglomerativeTreeBuilder {
         if (branchLength != null) {
             sb.append(':').append(String.format(Locale.US, "%.4f", branchLength));
         }
+    }
+
+    /**
+     * Progress in percent (0-100), weighted by the work per step.
+     * One step with k active clusters costs about k², since the matrix scan is O(k²).
+     *
+     * @param n            initial number of clusters (taxa)
+     * @param clustersLeft active clusters after the step that just finished
+     * @param lastK        smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
+     */
+    static int calculateProgressPercent(int n, int clustersLeft, int lastK) {
+        // sum of k(k-1)/2 for k = 1..m  =  (m-1)m(m+1)/6
+        java.util.function.LongUnaryOperator work = m -> (m - 1) * m * (m + 1) / 6;
+
+        long total = work.applyAsLong(n) - work.applyAsLong(lastK - 1);
+        if (total <= 0) {
+            return 100;
+        }
+        long done = work.applyAsLong(n) - work.applyAsLong(clustersLeft);
+
+        return (int) Math.min(100, 100.0 * done / total);
     }
 }

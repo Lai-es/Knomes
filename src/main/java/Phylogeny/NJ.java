@@ -88,7 +88,7 @@ public class NJ extends AgglomerativeTreeBuilder {
             // 5. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
             distanceMatrix = reduceMatrix(distanceMatrix, minI, minJ, mergedDistances);
-            updateClusters(clusters, minJ, minI, merged);
+            updateClusters(clusters, minJ, minI, merged, taxa.size(), 3);
         }
         // Join the last two clusters and root the tree if wanted
         Node.connect(clusters.getFirst(), clusters.getLast(), distanceMatrix.get(0, 1));
