@@ -20,7 +20,7 @@ public class Main {
         }
 
         Output.createOutputDir(outputFolder);
-        String phylipLocation = outputFolder + "/distances.phylip";
+        String phylipLocation = outputFolder + "/distances.phy";
 
         PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(phylipLocation, taxa, false, SLC, false);
 

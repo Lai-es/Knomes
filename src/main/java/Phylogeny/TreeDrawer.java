@@ -4,14 +4,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** Draws a horizontally centered tree for up to 24 taxa
+/** Draws a horizontally centered tree for up to 100 taxa
  * @author Anthropic Claude Sonnet 5.5
  */
 public class TreeDrawer {
 
-    //standard terminal dimensions: 80x24 chars
-    private static final int WIDTH = 80;
-    private static final int HEIGHT = 24;
+    private static final int WIDTH = 150;
+    private static final int HEIGHT = 100;
     private static final int MAX_STEP = 8; // max columns per tree level
 
     // Connection flags of a grid cell
@@ -30,7 +29,6 @@ public class TreeDrawer {
     private static int colStep;      // columns per depth level
     private static int leafCol;      // column where every leaf's line ends; labels start one column after it
     private static int nextLeaf;     // index of the next leaf to place
-    private static int maxCol;       // rightmost column that was drawn on
 
     /** Draws the tree below {@code root} as a centered tree and returns it as a string */
     public static String draw(Node root) {
@@ -39,36 +37,37 @@ public class TreeDrawer {
         collectStats(root, null, 0, stats);
         int leaves = stats[0], maxDepth = stats[1], maxLabel = stats[2];
 
-        if (leaves > HEIGHT || leaves <= 1) {
-            return "Tree has " + leaves + " leaves, but only " + HEIGHT + " rows are available for drawing";
+        if (leaves > HEIGHT) {
+            return "Tree has " + leaves + " leaves, but only " + HEIGHT + " rows are available for drawing, skipping drawing";
+        }
+        if (maxDepth >= WIDTH) {
+            return "Tree is " + maxDepth + " levels deep, but only " + WIDTH + " columns are available for the branches, skipping drawing";
         }
 
-        colStep = (maxDepth == 0) ? 1 : Math.clamp((WIDTH - 1 - maxLabel) / maxDepth, 1, MAX_STEP);
+        // WIDTH only limits the branches, labels are added on top
+        colStep = (maxDepth == 0) ? 1 : Math.clamp((WIDTH - 1) / maxDepth, 1, MAX_STEP);
         leafCol = maxDepth * colStep;
+        int totalWidth = leafCol + 1 + maxLabel;
 
-        links = new int[leaves][WIDTH];
-        labels = new char[leaves][WIDTH];
+        links = new int[leaves][totalWidth];
+        labels = new char[leaves][totalWidth];
         for (char[] row : labels) Arrays.fill(row, ' ');
 
         // Pass 2: draw
         nextLeaf = 0;
-        maxCol = 0;
         place(root, null, 0);
 
-        // Horizontal centering only
-        int leftPad = (WIDTH - (maxCol + 1)) / 2;
-
         StringBuilder sb = new StringBuilder();
-        sb.append("Phylogenetic tree on the ").append(leaves).append(" input sequences:\n\n");
+        sb.append("Phylogenetic tree on the cluster of size ").append(leaves).append(":\n\n");
         for (int r = 0; r < leaves; r++) {
-            StringBuilder line = new StringBuilder(" ".repeat(leftPad));
-            for (int c = 0; c < WIDTH; c++) {
+            StringBuilder line = new StringBuilder();
+            for (int c = 0; c < totalWidth; c++) {
                 line.append(labels[r][c] != ' ' ? labels[r][c] : GLYPHS[links[r][c]]);
             }
             sb.append(line.toString().stripTrailing());
             if (r < leaves - 1) sb.append('\n');
         }
-        return sb.toString();
+        return sb.append("\n").toString();
     }
 
     /** Draws the subtree and returns the row where this node attaches. */
@@ -79,11 +78,8 @@ public class TreeDrawer {
         if (kids.isEmpty()) {
             int row = nextLeaf++;
             String label = labelOf(node);
-            int start = leafCol + 1;
-            int avail = Math.max(0, WIDTH - start);
-            if (label.length() > avail) label = label.substring(0, avail);
             for (int i = 0; i < label.length(); i++) {
-                putLabel(row, start + i, label.charAt(i));
+                putLabel(row, leafCol + 1 + i, label.charAt(i));
             }
             return row;
         }
@@ -116,15 +112,13 @@ public class TreeDrawer {
 
     /** Adds connection flags to a cell (OR, so draw order doesn't matter). */
     private static void link(int row, int col, int bits) {
-        if (bits == 0 || row < 0 || row >= links.length || col < 0 || col >= WIDTH) return;
+        if (bits == 0 || row < 0 || row >= links.length || col < 0 || col >= links[row].length) return;
         links[row][col] |= bits;
-        maxCol = Math.max(maxCol, col);
     }
 
     private static void putLabel(int row, int col, char ch) {
-        if (row < 0 || row >= labels.length || col < 0 || col >= WIDTH) return;
+        if (row < 0 || row >= labels.length || col < 0 || col >= labels[row].length) return;
         labels[row][col] = ch;
-        if (ch != ' ') maxCol = Math.max(maxCol, col);
     }
 
     private static void collectStats(Node node, Node parent, int depth, int[] s) {

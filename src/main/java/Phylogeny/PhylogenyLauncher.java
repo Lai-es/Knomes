@@ -4,7 +4,6 @@ import IO.FastaRecord;
 import Phylogeny.SLC.SLCNode;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.StringJoiner;
 
 /** Builds an all-vs-all distance matrix with the mash distances in PHYLIP-format
@@ -40,8 +39,7 @@ public class PhylogenyLauncher {
     public static Tree computePhylogeny(String saveLocation, List<FastaRecord> taxa,
                                         boolean lowerTriangle, Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
-        Optional<Tree> trivial = handleTrivialCases(taxa);
-        if (trivial.isPresent()) return trivial.get();
+        if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
 
         double[][] distanceMatrix = DistanceMatrix.calculateDistanceMatrix(taxa);
         return computePhylogenyFromMatrix(saveLocation, taxa, distanceMatrix, lowerTriangle, method, rootNJ);
@@ -76,8 +74,7 @@ public class PhylogenyLauncher {
                                                   double[][] distanceMatrix, boolean lowerTriangle,
                                                   Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
-        Optional<Tree> trivial = handleTrivialCases(taxa);
-        if (trivial.isPresent()) return trivial.get();
+        if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
         if (taxa.size() != distanceMatrix.length) throw new IllegalArgumentException("Internal error: Phylogeny: taxa list and distance matrix have to be equal size");
 
         DistanceMatrix.writePHYLIP(saveLocation, distanceMatrix, taxa, lowerTriangle);
@@ -98,18 +95,10 @@ public class PhylogenyLauncher {
         };
     }
 
-    /** Single place for the empty / single-taxon guards. */
-    private static Optional<Tree> handleTrivialCases(List<FastaRecord> taxa) {
-        if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
-        if (taxa.size() == 1) {
-            return Optional.of(new Tree(taxa.getFirst().getName() + ";", taxa.getFirst().getName()));
-        }
-        return Optional.empty();
-    }
-
     /** NJ and UPGMA: build one tree, write its Newick, draw it. */
     private static Tree buildSingleTree(AgglomerativeTreeBuilder tree, double[][] distanceMatrix, List<FastaRecord> taxa) {
         Node root = tree.buildTree(distanceMatrix, taxa);
+        System.out.println("Writing the Newick-format and drawing the tree...");
         String newick = AgglomerativeTreeBuilder.writeNewick(root);
         String ascii = TreeDrawer.draw(root);
         return new Tree(newick, ascii);
@@ -121,6 +110,7 @@ public class PhylogenyLauncher {
         Node root = slc.buildTree(distanceMatrix, taxa);
         List<SLCNode> clusters = slc.getClusters((SLCNode) root);
 
+        System.out.println("Writing the Newick-format and drawing the tree(s)...");
         StringJoiner newick = new StringJoiner("\n");
         StringBuilder asciiTrees = new StringBuilder();
         for (SLCNode cluster : clusters) {
