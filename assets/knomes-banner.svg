@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" width="400" height="130">
+    <title>Knomes</title>
+    <style>
+        text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 16px;
+        fill: #1f2328;
+        white-space: pre;
+        }
+        @media (prefers-color-scheme: dark) {
+        text { fill: #e6edf3; }
+        }
+    </style>
+    <g xml:space="preserve">
+    <text x="10" y="22">  _  __</text>
+        <text x="10" y="42"> | |/ /</text>
+        <text x="10" y="62"> | ' / _ __   ___  _ __ ___   ___  ___ </text>
+        <text x="10" y="82"> |  &lt; | '_ \ / _ \| '_ ` _ \ / _ \/ __|</text>
+        <text x="10" y="102"> | . \| | | | (_) | | | | | |  __/\__ \</text>
+        <text x="10" y="122"> |_|\_\_| |_|\___/|_| |_| |_|\___||___/</text>
+  </g>
+</svg>
