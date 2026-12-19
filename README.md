@@ -1,8 +1,16 @@
-# Knomes
+<div align="center">
+
+<h1><img src="assets/knomes-banner.svg" alt="Knomes" width="400"></h1>
+
+<em><b>K</b>-mers based tool for comparing ge<b>nomes</b> in Java</em>[^banner]
+
+</div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Class diagram/workflow of the genome analysis pipeline, built with [mermaid](https://mermaid.js.org/):
+## Class diagram
+
+Workflow of the genome analysis pipeline, built with [mermaid](https://mermaid.js.org/):
 
 ```mermaid
 ---
@@ -49,3 +57,5 @@ classDiagram
     SketchBuilder ..> Kmers : encodes k-mers with
     SketchBuilder ..> KmerHasher : hashes k-mers with
 ```
+
+[^banner]: Banner generated with [patorjk.com's Text to ASCII Art Generator](https://patorjk.com/software/taag/).
