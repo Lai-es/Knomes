@@ -15,12 +15,19 @@ import java.util.List;
  */
 public class DistanceMatrix {
 
-    /** Stores only the lower triangle of the distance matrix as floats
+    /** Stores only the lower triangle of the distance matrix as floats.
+     * Additionally keeps a row-minimum cache over the upper triangle (columns j > i) of each row i,
+     * which is built lazily on the first search and carried over by {@link #reduceMatrix}.
      * @author Elias Riedling
      */
     public static class FlatMatrix {
         private final int n;
         private final float[] data;
+
+        /** rowMinDist[i] = smallest value in row i among columns j > i (+infinity if there is none) */
+        private float[] rowMinDist;
+        /** rowMinJ[i] = column of that smallest value (the first one on ties), -1 if there is none */
+        private int[] rowMinJ;
 
         public FlatMatrix(int n) {
             long size = (long) n * (n - 1) / 2;
@@ -54,12 +61,82 @@ public class DistanceMatrix {
             return data[index(i, j)];
         }
 
-        /** sets the value of the matrix of the cell (i, j) */
+        /** sets the value of the matrix of the cell (i, j); invalidates the row-minimum cache */
         public void set(int i, int j, double value) {
             if (i == j) {
                 return; // diagonal is always 0
             }
             data[index(i, j)] = (float) value;
+
+            // any direct modification makes the cache untrustworthy
+            rowMinDist = null;
+            rowMinJ = null;
+        }
+
+        // ---------------- row-minimum cache ----------------
+
+        /** Recomputes the cache entry of a single row by scanning its upper triangle (O(n)) */
+        private void computeRowMin(int i) {
+            float best = Float.POSITIVE_INFINITY;
+            int bestJ = -1;
+            for (int j = i + 1; j < n; j++) {
+                float v = data[index(i, j)];
+                if (v < best) {
+                    best = v;
+                    bestJ = j;
+                }
+            }
+            rowMinDist[i] = best;
+            rowMinJ[i] = bestJ;
+        }
+
+        /** Builds the cache from scratch if it does not exist yet (O(n^2), only needed once) */
+        private void ensureCache() {
+            if (rowMinDist != null) return;
+            rowMinDist = new float[n];
+            rowMinJ = new int[n];
+            for (int i = 0; i < n; i++) {
+                computeRowMin(i);
+            }
+        }
+
+        /** Derives this matrix's cache from the cache of the matrix it was reduced from.
+         * Must be called after all values of this matrix have been filled in.
+         * Layout of the reduced matrix: kept rows in their original order, new cluster as last row/column.
+         */
+        private void inheritCache(FlatMatrix old, int removed1, int removed2) {
+            int lo = Math.min(removed1, removed2);
+            int hi = Math.max(removed1, removed2);
+            int last = n - 1; // index of the appended row/column
+
+            rowMinDist = new float[n];
+            rowMinJ = new int[n];
+
+            int row = 0; // row index in the new matrix
+            for (int i = 0; i < old.n; i++) {
+                if (i == lo || i == hi) continue;
+
+                int oldJ = old.rowMinJ[i];
+                if (oldJ >= 0 && oldJ != lo && oldJ != hi) {
+                    // cached minimum is still in the matrix: it stays the minimum of the kept columns
+                    rowMinDist[row] = old.rowMinDist[i];
+                    rowMinJ[row] = oldJ - (oldJ > hi ? 2 : (oldJ > lo ? 1 : 0)); // shift for removed columns
+                    // the new column is the only one that can beat it (strict < keeps the first-minimum rule)
+                    float appended = (float) get(row, last);
+                    if (appended < rowMinDist[row]) {
+                        rowMinDist[row] = appended;
+                        rowMinJ[row] = last;
+                    }
+                } else {
+                    // the cached minimum was one of the merged clusters (or the row had none): rescan this row
+                    computeRowMin(row);
+                }
+                row++;
+            }
+
+            // the appended row is the last one and has no upper-triangle entries
+            rowMinDist[last] = Float.POSITIVE_INFINITY;
+            rowMinJ[last] = -1;
         }
     }
 
@@ -116,7 +193,8 @@ public class DistanceMatrix {
     }
 
     /** reduces and permutates a symmetric distance matrix, deleting two specified row and column indices and
-     * appending one new row/column at the end
+     * appending one new row/column at the end. If the input matrix already has a row-minimum cache
+     * (i.e. {@link #searchDistanceMatrix} was called on it), the cache is carried over to the result.
      *
      * @param originalMatrix the input matrix
      * @param indexToRemove1 first row/column index to remove
@@ -143,24 +221,33 @@ public class DistanceMatrix {
             row++;
         }
 
+        // all values are in place: derive the row-minimum cache (must come after the set() calls, which reset it)
+        if (originalMatrix.rowMinDist != null) {
+            result.inheritCache(originalMatrix, indexToRemove1, indexToRemove2);
+        }
+
         return result;
     }
 
     public record MinMatrixResult(int minI, int minJ, double minDist) {}
 
-    /** Searches the upper triangle of a symmetric matrix to get the indices and value of the smallest value */
+    /** Gets the indices and value of the smallest value in the upper triangle of a symmetric matrix.
+     * Uses the row-minimum cache, so a call only scans one value per row (O(n)) instead of the whole triangle (O(n^2)).
+     */
     public static MinMatrixResult searchDistanceMatrix(FlatMatrix workingMatrix) {
-        int minI = -1, minJ = -1;
+        workingMatrix.ensureCache(); // full scan only on the first call, afterwards reduceMatrix keeps it up to date
+
+        int minI = -1;
         double minDist = Double.POSITIVE_INFINITY;
         for (int i = 0; i < workingMatrix.size(); i++) {
-            for (int j = i+1; j < workingMatrix.size(); j++) {//scan only the upper triangle
-                if (workingMatrix.get(i, j) < minDist) {
-                    minDist = workingMatrix.get(i, j);
-                    minI = i;
-                    minJ = j;
-                }
+            if (workingMatrix.rowMinDist[i] < minDist) {
+                minDist = workingMatrix.rowMinDist[i];
+                minI = i;
             }
         }
-        return new MinMatrixResult(minI, minJ, minDist);
+        if (minI == -1) {
+            return new MinMatrixResult(-1, -1, Double.POSITIVE_INFINITY);
+        }
+        return new MinMatrixResult(minI, workingMatrix.rowMinJ[minI], minDist);
     }
 }
