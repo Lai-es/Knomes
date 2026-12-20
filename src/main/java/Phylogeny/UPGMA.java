@@ -1,9 +1,8 @@
 package Phylogeny;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.DistanceMatrix.MinMatrixResult;
 
 import static Phylogeny.DistanceMatrix.reduceMatrix;

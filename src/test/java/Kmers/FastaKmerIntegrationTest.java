@@ -1,7 +1,7 @@
 package Kmers;
 
-import Input.Input;
-import Input.FastaRecord;
+import IO.Input;
+import IO.FastaRecord;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

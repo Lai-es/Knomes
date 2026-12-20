@@ -1,6 +1,6 @@
 package Sketching;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Kmers.Kmers;
 
 import java.util.List;

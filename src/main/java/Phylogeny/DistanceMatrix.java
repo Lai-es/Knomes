@@ -1,13 +1,11 @@
 package Phylogeny;
 
-import Input.FastaRecord;
-import Kmers.Kmers;
+import IO.FastaRecord;
 import Sketching.MashDistance;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.text.DecimalFormat;
 import java.util.List;
 

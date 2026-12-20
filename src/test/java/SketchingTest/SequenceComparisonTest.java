@@ -1,7 +1,7 @@
 package SketchingTest;
 
-import Input.FastaRecord;
-import Input.Input;
+import IO.FastaRecord;
+import IO.Input;
 import Sketching.*;
 
 import org.junit.jupiter.api.Test;

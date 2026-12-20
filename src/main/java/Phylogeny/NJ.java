@@ -1,6 +1,6 @@
 package Phylogeny;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 
 import java.util.ArrayList;
 import java.util.List;
