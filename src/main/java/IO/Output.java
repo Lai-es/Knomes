@@ -24,8 +24,8 @@ public class Output {
         List<String> newick = Arrays.asList(tree.newicks().split("\n"));
         List<String> ascii = Arrays.asList(tree.asciiTrees().split("\n"));
 
-        Path pathNewick = Path.of(folderLocation+"/tree.nwk");
-        Path pathAscii = Path.of(folderLocation+"/tree_drawn.txt");
+        Path pathNewick = Path.of(folderLocation+"tree.nwk");
+        Path pathAscii = Path.of(folderLocation+"tree_drawn.txt");
 
         //write to file
         Files.write(pathNewick, newick);

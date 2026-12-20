@@ -28,7 +28,7 @@ public class PhylogenyLauncher {
 
     /** Computes the phylogenetic tree from the sequence data
      *
-     * @param saveLocation  the location where the PHYLIP matrix should be saved
+     * @param saveFolder    the folder where the PHYLIP matrix should be saved
      * @param taxa          the list of taxa, including names and sequences for the distance computation
      * @param lowerTriangle whether to only write the lower triangle of the PHYLIP matrix
      * @param method        which phylogenetic method to use
@@ -36,32 +36,18 @@ public class PhylogenyLauncher {
      *
      * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
      */
-    public static Tree computePhylogeny(String saveLocation, List<FastaRecord> taxa,
+    public static Tree computePhylogeny(String saveFolder, List<FastaRecord> taxa,
                                         boolean lowerTriangle, Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
         if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
 
         double[][] distanceMatrix = DistanceMatrix.calculateDistanceMatrix(taxa);
-        return computePhylogenyFromMatrix(saveLocation, taxa, distanceMatrix, lowerTriangle, method, rootNJ);
-    }
-
-    /** Computes the phylogenetic tree from the sequence data, saves the distance matrix in the current directory
-     *
-     * @param taxa          the list of taxa, including names and sequences for the distance computation
-     * @param lowerTriangle whether to only write the lower triangle of the PHYLIP matrix
-     * @param method        which phylogenetic method to use
-     * @param rootNJ        when the tree is built with NJ: whether to root the tree
-     *
-     * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
-     */
-    public static Tree computePhylogeny(List<FastaRecord> taxa,
-                                        boolean lowerTriangle, Method method, boolean rootNJ) {
-        return computePhylogeny("./distance_matrix.phy", taxa, lowerTriangle, method, rootNJ);
+        return computePhylogenyFromMatrix(saveFolder, taxa, distanceMatrix, lowerTriangle, method, rootNJ);
     }
 
     /** Computes the phylogenetic tree from a precomputed distance matrix
      *
-     * @param saveLocation   the location where the PHYLIP matrix should be saved
+     * @param saveFolder     the folder where the PHYLIP matrix should be saved
      * @param taxa           the list of taxa, including names
      * @param distanceMatrix the pre-computed distance matrix. Order and length of distances HAS to match {@code taxa}
      * @param lowerTriangle  whether to only write the lower triangle of the PHYLIP matrix
@@ -70,14 +56,14 @@ public class PhylogenyLauncher {
      *
      * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
      */
-    public static Tree computePhylogenyFromMatrix(String saveLocation, List<FastaRecord> taxa,
+    public static Tree computePhylogenyFromMatrix(String saveFolder, List<FastaRecord> taxa,
                                                   double[][] distanceMatrix, boolean lowerTriangle,
                                                   Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
         if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
         if (taxa.size() != distanceMatrix.length) throw new IllegalArgumentException("Internal error: Phylogeny: taxa list and distance matrix have to be equal size");
 
-        DistanceMatrix.writePHYLIP(saveLocation, distanceMatrix, taxa, lowerTriangle);
+        DistanceMatrix.writePHYLIP(saveFolder + "distances.phy", distanceMatrix, taxa, lowerTriangle);
 
         return switch (method) {
             case NJ -> {

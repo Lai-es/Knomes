@@ -15,14 +15,13 @@ public class Main {
         var taxa = Input.readFasta("./example.fasta");
 
         String outputFolder = "output";
-        if (outputFolder.endsWith("/")) {
-            outputFolder = outputFolder.substring(0, outputFolder.length()-1);
+        if (!outputFolder.endsWith("/")) { //ensure output folder always ends with a /, required by output
+            outputFolder = outputFolder + "/";
         }
 
         Output.createOutputDir(outputFolder);
-        String phylipLocation = outputFolder + "/distances.phy";
 
-        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(phylipLocation, taxa, false, SLC, false);
+        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(outputFolder, taxa, false, SLC, false);
 
         //write the output to the specified folder
         Output.writeOutput(outputFolder, tree);
