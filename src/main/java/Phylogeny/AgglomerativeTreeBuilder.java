@@ -37,7 +37,9 @@ public abstract class AgglomerativeTreeBuilder {
         return clusters;
     }
 
-    private static int lastPercentPrinted = 0; //for remembering how much of the merges are done
+    private static int lastPercentPrinted; //for remembering how much of the merges are done
+    private static long startNanos; //start time of the tree-builing
+    private static long lastPrintNanos; //timestamp of the last 10%-step
 
     /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one.
      *  Additionally, prints out the progress of the clustering step every 10% done
@@ -53,12 +55,19 @@ public abstract class AgglomerativeTreeBuilder {
         clusters.remove(Math.min(J, I));
         clusters.add(merged);
 
-        // print out progress
+        // print out progress (end of each merge step)
         int progressPercent = calculateProgressPercent(numberTaxa, clusters.size(), lastK);
         int decile = progressPercent / 10;
         if (decile > lastPercentPrinted) {
             lastPercentPrinted = decile;
-            System.out.println("\tMerging... " + (decile * 10) + "%");
+            long now = System.nanoTime();
+            if (decile >= 10) {
+                System.out.println("\tFinished " + formatDuration(now - startNanos));
+            } else {
+                System.out.println("\tMerging... " + (decile * 10) + "% "
+                        + formatDuration(now - lastPrintNanos));
+            }
+            lastPrintNanos = now;
         }
     }
 
@@ -128,9 +137,10 @@ public abstract class AgglomerativeTreeBuilder {
      * @param clustersLeft active clusters after the step that just finished
      * @param lastK        smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
      */
-    static int calculateProgressPercent(int n, int clustersLeft, int lastK) {
-        // sum of k(k-1)/2 for k = 1..m  =  (m-1)m(m+1)/6
-        java.util.function.LongUnaryOperator work = m -> (m - 1) * m * (m + 1) / 6;
+    private static int calculateProgressPercent(int n, int clustersLeft, int lastK) {
+        java.util.function.LongUnaryOperator work = lastK == 2
+                ? m -> m * (m + 1) / 2              // sum of k for k = 1..m, linear space search for UPGMA/SLC
+                : m -> (m - 1) * m * (m + 1) / 6;   // sum of k(k-1)/2 for k = 1..m, upper triangle space search NJ
 
         long total = work.applyAsLong(n) - work.applyAsLong(lastK - 1);
         if (total <= 0) {
@@ -139,5 +149,27 @@ public abstract class AgglomerativeTreeBuilder {
         long done = work.applyAsLong(n) - work.applyAsLong(clustersLeft);
 
         return (int) Math.min(100, 100.0 * done / total);
+    }
+
+    /** Formats a time in nanoseconds to a string */
+    public static String formatDuration(long nanos) {
+        long totalMs = nanos / 1_000_000;
+        long min = totalMs / 60_000;
+        long sec = (totalMs / 1000) % 60;
+        long ms = totalMs % 1000;
+
+        if (min > 0) {
+            return "[" + min + " min, " + sec + " sec, " + ms + " ms]";
+        }
+        if (sec > 0) {
+            return "[" + sec + " sec, " + ms + " ms]";
+        }
+        return "[" + ms + " ms]";
+    }
+
+    protected void startTimers() {
+        lastPercentPrinted = 0;
+        startNanos = System.nanoTime();
+        lastPrintNanos = startNanos;
     }
 }

@@ -46,6 +46,8 @@ public class SLC extends AgglomerativeTreeBuilder {
 
         FlatMatrix workingMatrix = matrix;
 
+        super.startTimers();//start timers for the merges
+
         while (clusters.size() > 1) {
             // 1. Find the pair (i, j), i < j, with the minimum distance
             MinMatrixResult smallestEntry = searchDistanceMatrix(workingMatrix);

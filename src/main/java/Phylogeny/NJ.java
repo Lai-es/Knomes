@@ -43,6 +43,8 @@ public class NJ extends AgglomerativeTreeBuilder {
 
         FlatMatrix distanceMatrix = matrix;
 
+        super.startTimers();//start timers for the merges
+
         while (clusters.size() > 2) {
             // 1. Calculate the r-values for every taxon: r(i) = sum_a D(a,i)/(clusterSize-2)
             ArrayList<Double> rValues = new ArrayList<>(clusters.size());
