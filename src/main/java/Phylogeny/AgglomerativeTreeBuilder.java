@@ -20,7 +20,7 @@ public abstract class AgglomerativeTreeBuilder {
      * @param matrix distance matrix of the taxa
      * @param taxa   list of taxa of which to compute the tree
      * @return       UPGMA and SLC: root node <br>
-     *               NJ: root node if specified, else middle node <br>
+     *               NJ and BioNJ: root node if specified, else middle node <br>
      */
     public abstract Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa);
 

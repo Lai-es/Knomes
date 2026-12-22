@@ -10,6 +10,9 @@ import static Phylogeny.DistanceMatrix.reduceMatrix;
 import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
 
 /** Implementation of the Unweighted Pair Group method with Arithmetic mean
+ * <p>
+ * Sokal, Michener (1958). "A statistical method for evaluating systematic relationships".
+ * University of Kansas Science Bulletin. 38: 1409–1438.
  * @author Elias Riedling
  */
 public class UPGMA extends AgglomerativeTreeBuilder {

@@ -9,6 +9,9 @@ import static Phylogeny.DistanceMatrix.reduceMatrix;
 import Phylogeny.DistanceMatrix.FlatMatrix;
 
 /** Implementation of the Neighbor-Joining algorithm with midpoint-rooting
+ * <p>
+ *  N Saitou, M Nei, The neighbor-joining method: a new method for reconstructing phylogenetic trees.,
+ *  Molecular Biology and Evolution, Volume 4, Issue 4, Jul 1987, Pages 406–425, <a href="https://doi.org/10.1093/oxfordjournals.molbev.a040454">...</a>
  * @author Elias Riedling
  */
 public class NJ extends AgglomerativeTreeBuilder {
@@ -79,13 +82,8 @@ public class NJ extends AgglomerativeTreeBuilder {
             double lengthToI = minDistance/2 + (rValues.get(minI)-rValues.get(minJ))/2;
             NJNode merged = new NJNode(a, b, lengthToI, minDistance-lengthToI);
 
-            // 4. Update the distances to u: D(x, u) = (D(x, i)+D(x, j)-D(i, j))/2
-            double[] mergedDistances = new double[distanceMatrix.size()-2];
-            for (int i = 0, counter = 0; i < distanceMatrix.size(); i++) {
-                if (i == minI || i == minJ) continue;
-                mergedDistances[counter] = (distanceMatrix.get(i, minI)+distanceMatrix.get(i, minJ)-minDistance)/2;
-                counter++;
-            }
+            // 4. Update the distances of every node to the new node "merged"
+            double[] mergedDistances = computeMergedDistances(distanceMatrix, minI, minJ, lengthToI, minDistance - lengthToI);
 
             // 5. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
@@ -97,5 +95,18 @@ public class NJ extends AgglomerativeTreeBuilder {
         if (this.shouldRootTree) {
             return MidpointRooting.midpointRoot(clusters.getFirst());
         } else return clusters.getLast();
+    }
+
+    /** Computes the distances from the new node u to all remaining clusters. */
+    protected double[] computeMergedDistances(FlatMatrix distances, int minI, int minJ, double lengthToI, double lengthToJ) {
+        double minDistance = distances.get(minI, minJ);
+        double[] merged = new double[distances.size() - 2];
+
+        //Update the distances to new node u: D(x, u) = (D(x, i)+D(x, j)-D(i, j))/2
+        for (int x = 0, k = 0; x < distances.size(); x++) {
+            if (x == minI || x == minJ) continue;
+            merged[k++] = (distances.get(x, minI) + distances.get(x, minJ) - minDistance) / 2;
+        }
+        return merged;
     }
 }

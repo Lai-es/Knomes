@@ -73,6 +73,13 @@ public class DistanceMatrix {
             rowMinJ = null;
         }
 
+        /** returns a deep copy of the input matrix */
+        public static FlatMatrix deepCopy(FlatMatrix matrix) {
+            FlatMatrix result = new FlatMatrix(matrix.n);
+            System.arraycopy(matrix.data, 0, result.data, 0, matrix.data.length);
+            return result;
+        }
+
         // ---------------- row-minimum cache ----------------
 
         /** Recomputes the cache entry of a single row by scanning its upper triangle (O(n)) */

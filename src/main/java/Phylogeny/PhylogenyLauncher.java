@@ -18,7 +18,7 @@ public class PhylogenyLauncher {
 
     /** The type of tree-building algorithm to be used
      */
-    public enum Method { UPGMA, NJ, SLC }
+    public enum Method { UPGMA, NJ, SLC, BIONJ }
 
     /** Stores the newick-format and the ascii of the computed tree
      * @param newicks newick-format of the tree(s).
@@ -87,6 +87,10 @@ public class PhylogenyLauncher {
             case NJ -> {
                 System.out.println("Building the " + (rootNJ ? "rooted" : "unrooted") + " phylogenetic tree with NJ...");
                 yield buildSingleTree(new NJ(rootNJ), distanceMatrix, taxa);
+            }
+            case BIONJ -> {
+                System.out.println("Building the " + (rootNJ ? "rooted" : "unrooted") + " phylogenetic tree with BioNJ...");
+                yield buildSingleTree(new BioNJ(rootNJ), distanceMatrix, taxa);
             }
             case UPGMA -> {
                 System.out.println("Building the rooted phylogenetic tree with UPGMA...");
