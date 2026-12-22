@@ -169,6 +169,19 @@ class SLCTest {
     }
 
     @Test
+    void getClusters_handlesDeepTreesIteratively() {
+        int depth = 12_000;
+        SLCNode root = new SLCNode("leaf0");
+        for (int i = 1; i <= depth; i++) {
+            root = new SLCNode(root, new SLCNode("leaf" + i), 1.0);
+        }
+
+        List<SLCNode> clusters = new SLC(0.0).getClusters(root);
+
+        assertEquals(depth + 1, clusters.size());
+    }
+
+    @Test
     void resultIsIndependentOfInputOrder() {
         double[][] m1 = {
                 {0.0, 0.02, 0.5, 0.5},

@@ -44,8 +44,12 @@ public class UPGMA extends AgglomerativeTreeBuilder {
 
     @Override
     public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
+        long startTime = System.nanoTime();
+        System.out.print("\tInitializing Clusters... ");
         // Active clusters, same order as the rows/columns of the working matrix
         List<UPGMANode> clusters = initializeClusters(taxa, UPGMANode::new);
+
+        System.out.println(formatDuration(System.nanoTime() - startTime));
 
         FlatMatrix workingMatrix = matrix;
 

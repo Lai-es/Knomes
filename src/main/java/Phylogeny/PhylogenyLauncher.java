@@ -7,6 +7,8 @@ import Phylogeny.DistanceMatrix.FlatMatrix;
 import java.util.List;
 import java.util.StringJoiner;
 
+import static Phylogeny.AgglomerativeTreeBuilder.formatDuration;
+
 /** Builds an all-vs-all distance matrix with the mash distances in PHYLIP-format
  * and builds a phylogenetic tree with UPGMA or NJ
  * <p>
@@ -90,9 +92,15 @@ public class PhylogenyLauncher {
     /** NJ and UPGMA: build one tree, write its Newick, draw it. */
     private static Tree buildSingleTree(AgglomerativeTreeBuilder tree, FlatMatrix distanceMatrix, List<FastaRecord> taxa) {
         Node root = tree.buildTree(distanceMatrix, taxa);
-        System.out.println("Writing the Newick-format and drawing the tree...");
+
+        long startTime = System.nanoTime();
+        System.out.print("Writing the Newick-format and drawing the tree...");
+
         String newick = AgglomerativeTreeBuilder.writeNewick(root);
         String ascii = TreeDrawer.draw(root);
+
+        System.out.println(formatDuration(System.nanoTime() - startTime));
+
         return new Tree(newick, ascii);
     }
 
@@ -102,13 +110,16 @@ public class PhylogenyLauncher {
         Node root = slc.buildTree(distanceMatrix, taxa);
         List<SLCNode> clusters = slc.getClusters((SLCNode) root);
 
-        System.out.println("Writing the Newick-format and drawing the tree(s)...");
+        long startTime = System.nanoTime();
+        System.out.print("Writing the Newick-format and drawing the tree(s)...");
+
         StringJoiner newick = new StringJoiner("\n");
         StringBuilder asciiTrees = new StringBuilder();
         for (SLCNode cluster : clusters) {
             newick.add(AgglomerativeTreeBuilder.writeNewick(cluster));
             asciiTrees.append(TreeDrawer.draw(cluster));
         }
+        System.out.println(formatDuration(System.nanoTime() - startTime));
         return new Tree(newick.toString(), asciiTrees.toString());
     }
 }
