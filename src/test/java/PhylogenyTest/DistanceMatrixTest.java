@@ -48,7 +48,7 @@ class DistanceMatrixTest {
 
     private List<String> writeAndRead(boolean lowerTriangle) throws IOException {
         Path file = tempDir.resolve("out.phy");
-        DistanceMatrix.writePHYLIP(file.toString(), matrix, taxa, lowerTriangle);
+        DistanceMatrix.writePHYLIP(file.toString(), TestMatrices.of(matrix), taxa, lowerTriangle);
         return Files.readAllLines(file);
     }
 
@@ -76,7 +76,7 @@ class DistanceMatrixTest {
     void shortNamesArePaddedToTenCharacters() throws IOException {
         List<FastaRecord> shortTaxa = records("A", "B", "C");
         Path file = tempDir.resolve("short.phy");
-        DistanceMatrix.writePHYLIP(file.toString(), matrix, shortTaxa, false);
+        DistanceMatrix.writePHYLIP(file.toString(), TestMatrices.of(matrix), shortTaxa, false);
 
         List<String> lines = Files.readAllLines(file);
         assertTrue(lines.get(1).startsWith("A         ")); // "A" + 9 spaces
@@ -109,7 +109,7 @@ class DistanceMatrixTest {
         double[][] m = {{0.0, 0.123456789}, {0.123456789, 0.0}};
         List<FastaRecord> t = records("Taxon_one_x", "Taxon_two_x");
         Path file = tempDir.resolve("round.phy");
-        DistanceMatrix.writePHYLIP(file.toString(), m, t, false);
+        DistanceMatrix.writePHYLIP(file.toString(), TestMatrices.of(m), t, false);
 
         String row = Files.readAllLines(file).get(1);
         assertTrue(row.contains("0.1235"), row);

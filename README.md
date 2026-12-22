@@ -29,6 +29,7 @@ classDiagram
     class AgglomerativeTreeBuilder
     class UPGMA
     class NJ
+    class BioNJ
     class SLC
     class MidpointRooting
     class TreeDrawer
@@ -36,8 +37,6 @@ classDiagram
     class SketchBuilder
     class KmerHasher
     class Kmers
-
-    <<abstract>> AgglomerativeTreeBuilder
 
     Main ..> Output : writes computations to folder with
     Main ..> Input : reads FASTA with
@@ -47,10 +46,12 @@ classDiagram
     PhylogenyLauncher ..> AgglomerativeTreeBuilder : builds trees with
     PhylogenyLauncher ..> TreeDrawer : draws trees with
 
-    AgglomerativeTreeBuilder <|-- UPGMA : extends
-    AgglomerativeTreeBuilder <|-- NJ : extends
-    AgglomerativeTreeBuilder <|-- SLC : extends
+    AgglomerativeTreeBuilder <|-- UPGMA : method of
+    AgglomerativeTreeBuilder <|-- NJ : method of
+    AgglomerativeTreeBuilder <|-- BioNJ : method of
+    AgglomerativeTreeBuilder <|-- SLC : method of
     NJ ..> MidpointRooting : roots with
+    BioNJ ..> MidpointRooting : roots with
 
     DistanceMatrix ..> MashDistance : gets distances from
     MashDistance ..> SketchBuilder : sketches with

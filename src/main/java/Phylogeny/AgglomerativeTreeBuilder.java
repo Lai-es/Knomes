@@ -1,5 +1,6 @@
 package Phylogeny;
 
+import Phylogeny.DistanceMatrix.FlatMatrix;
 import IO.FastaRecord;
 
 import java.util.LinkedList;
@@ -19,9 +20,9 @@ public abstract class AgglomerativeTreeBuilder {
      * @param matrix distance matrix of the taxa
      * @param taxa   list of taxa of which to compute the tree
      * @return       UPGMA and SLC: root node <br>
-     *               NJ: root node if specified, else middle node <br>
+     *               NJ and BioNJ: root node if specified, else middle node <br>
      */
-    public abstract Node buildTree(double[][] matrix, List<FastaRecord> taxa);
+    public abstract Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa);
 
     /** Initializes a list of active clusters, same order as the input list
      * @param taxa List of taxa, which are to initialized
@@ -36,16 +37,42 @@ public abstract class AgglomerativeTreeBuilder {
         return clusters;
     }
 
-    /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one
-     * @param clusters list of active clusters
-     * @param J        index of cluster to be removed
-     * @param I        index of cluster to be removed
-     * @param merged   merged node
+    private static int lastPercentPrinted; //for remembering how much of the merges are done
+    private static long startNanos; //start time of the tree-builing
+    private static long lastPrintNanos; //timestamp of the last 10%-step
+
+    /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one.
+     * @param clusters   list of active clusters
+     * @param J          index of cluster to be removed
+     * @param I          index of cluster to be removed
+     * @param merged     merged node
+     * @param numberTaxa the number of taxa to be merged in total
+     * @param lastK      smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
      */
-    public static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged) {
+    protected static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged, int numberTaxa, int lastK) {
         clusters.remove(Math.max(J, I)); // the bigger index has to be removed first, to not disturb the other index
         clusters.remove(Math.min(J, I));
         clusters.add(merged);
+
+        printProgressPercent(clusters.size(), numberTaxa, lastK);
+    }
+
+    /** Prints out the progress of the clustering step every 10% done after each iteration of the clustering-loop */
+    protected static void printProgressPercent(int clusterSize, int initialSize, int lastK) {
+        // print out progress (end of each merge step)
+        int progressPercent = calculateProgressPercent(initialSize, clusterSize, lastK);
+        int decile = progressPercent / 10;
+        if (decile > lastPercentPrinted) {
+            lastPercentPrinted = decile;
+            long now = System.nanoTime();
+            if (decile >= 10) {
+                System.out.println("\tFinished, totalling " + formatDuration(now - startNanos));
+            } else {
+                System.out.println("\tMerging... " + (decile * 10) + "% "
+                        + formatDuration(now - lastPrintNanos));
+            }
+            lastPrintNanos = now;
+        }
     }
 
     /** write newick format recursively by visiting each node, call the recursive function*/
@@ -104,5 +131,58 @@ public abstract class AgglomerativeTreeBuilder {
         if (branchLength != null) {
             sb.append(':').append(String.format(Locale.US, "%.4f", branchLength));
         }
+    }
+
+    /**
+     * Progress in percent (0-100), weighted by the work per step.
+     * NJ: a step with k clusters costs about k² (matrix scan).
+     * UPGMA: about k (row-minimum cache, typical case).
+     * SLINK: iteration i costs about i, so the expensive steps come last.
+     *
+     * @param n     total number of taxa
+     * @param step  NJ/UPGMA: clusters left after the step; SLINK: index i of the finished iteration
+     * @param lastK 3 = NJ, 2 = UPGMA, 1 = SLINK
+     */
+    private static int calculateProgressPercent(int n, int step, int lastK) {
+        java.util.function.LongUnaryOperator work = (lastK == 3)
+                ? m -> (m - 1) * m * (m + 1) / 6   // sum of k(k-1)/2 for k = 1..m
+                : m -> m * (m + 1) / 2;            // sum of k for k = 1..m
+
+        boolean isSlink = (lastK == 1);
+
+        long total = isSlink
+                ? work.applyAsLong(n - 1)
+                : work.applyAsLong(n) - work.applyAsLong(lastK - 1);
+        if (total <= 0) {
+            return 100;
+        }
+
+        long done = isSlink
+                ? work.applyAsLong(step)
+                : work.applyAsLong(n) - work.applyAsLong(step);
+
+        return (int) Math.min(100, 100.0 * done / total);
+    }
+
+    /** Formats a time in nanoseconds to a string */
+    public static String formatDuration(long nanos) {
+        long totalMs = nanos / 1_000_000;
+        long min = totalMs / 60_000;
+        long sec = (totalMs / 1000) % 60;
+        long ms = totalMs % 1000;
+
+        if (min > 0) {
+            return "[" + min + " min, " + sec + " sec, " + ms + " ms]";
+        }
+        if (sec > 0) {
+            return "[" + sec + " sec, " + ms + " ms]";
+        }
+        return "[" + ms + " ms]";
+    }
+
+    protected void startTimers() {
+        lastPercentPrinted = 0;
+        startNanos = System.nanoTime();
+        lastPrintNanos = startNanos;
     }
 }
