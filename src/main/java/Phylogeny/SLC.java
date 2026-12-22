@@ -40,9 +40,12 @@ public class SLC extends AgglomerativeTreeBuilder {
 
     @Override
     public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
+        long startTime = System.nanoTime();
+        System.out.print("\tInitializing Clusters... ");
         int n = taxa.size();
         int[] pi = new int[n];
         double[] lambda = new double[n];
+        System.out.println(formatDuration(System.nanoTime() - startTime));
 
         super.startTimers();
 
@@ -139,27 +142,38 @@ public class SLC extends AgglomerativeTreeBuilder {
         List<SLCNode> clusters = new ArrayList<>();
         Map<SLCNode, SLCNode> parentOf = new LinkedHashMap<>();
 
-        collectClusters(root, null, clusters, parentOf);
+        Deque<SLCNodeParent> stack = new ArrayDeque<>();
+        stack.push(new SLCNodeParent(root, null));
+        while (!stack.isEmpty()) {
+            SLCNodeParent current = stack.pop();
+            SLCNode node = current.node();
+            SLCNode parent = current.parent();
+
+            if (node.isLeaf() || node.getHeight() <= (float) distanceThreshold / 2.0) {
+                clusters.add(node);
+                if (parent != null) {
+                    parentOf.put(node, parent); // remember where to cut later
+                }
+                continue;
+            }
+
+            List<SLCNode> children = new ArrayList<>();
+            for (var edge : node.getEdges()) {
+                SLCNode child = (SLCNode) edge.getTarget();
+                if (child != parent) {
+                    children.add(child);
+                }
+            }
+            for (int i = children.size() - 1; i >= 0; i--) {
+                stack.push(new SLCNodeParent(children.get(i), node));
+            }
+        }
         detach(parentOf); // second pass, so no edge list is modified while iterating
 
         return clusters;
     }
 
-    private void collectClusters(SLCNode node, SLCNode parent, List<SLCNode> result, Map<SLCNode, SLCNode> parentOf) {
-        if (node.isLeaf() || node.getHeight() <= (float) distanceThreshold / 2.0) {
-            result.add(node);
-            if (parent != null) {
-                parentOf.put(node, parent); // remember where to cut later
-            }
-            return;
-        }
-
-        for (var edge : node.getEdges()) {
-            SLCNode child = (SLCNode) edge.getTarget();
-            if (child == parent) continue;
-            collectClusters(child, node, result, parentOf);
-        }
-    }
+    private record SLCNodeParent(SLCNode node, SLCNode parent) {}
 
     /** Removes the edge between each cluster root and its parent, in both directions. */
     private void detach(Map<SLCNode, SLCNode> parentOf) {
