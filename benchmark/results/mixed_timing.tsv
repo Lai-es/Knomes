@@ -1,0 +1,20 @@
+tool	step	k	s	seconds	peak_mb
+mash	sketch	15	100	12.60	53.53
+mash	dist	15	100	1.01	3.30
+mash	sketch	15	1000	12.53	50.99
+mash	dist	15	1000	0.17	4.57
+mash	sketch	15	10000	13.54	52.31
+mash	dist	15	10000	1.46	14.72
+mash	sketch	21	100	12.53	51.71
+mash	dist	21	100	0.04	3.33
+mash	sketch	21	1000	12.75	51.56
+mash	dist	21	1000	0.16	6.29
+mash	sketch	21	10000	13.75	55.73
+mash	dist	21	10000	1.50	27.08
+mash	sketch	31	100	13.85	53.75
+mash	dist	31	100	0.04	3.34
+mash	sketch	31	1000	13.92	56.37
+mash	dist	31	1000	0.17	6.00
+mash	sketch	31	10000	15.03	58.53
+mash	dist	31	10000	1.49	26.99
+fastani	all_vs_all			339.04	2136.84
