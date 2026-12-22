@@ -2,19 +2,18 @@ package Phylogeny;
 
 import Input.FastaRecord;
 import Phylogeny.UPGMA.UPGMANode;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
-import Phylogeny.DistanceMatrix.MinMatrixResult;
+import java.util.*;
+import java.util.stream.IntStream;
+
 import Phylogeny.DistanceMatrix.FlatMatrix;
 
-import static Phylogeny.DistanceMatrix.reduceMatrix;
-import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
 import static Phylogeny.Node.disconnect;
 
-/** Implementation of the Single Linkage Clustering method at a distance threshold
+/** Implementation of the Single Linkage Clustering method at a distance threshold using SLINK
+ * <p>
+ * Sibson R (1973). "SLINK: an optimally efficient algorithm for the single-link cluster method".
+ * The Computer Journal. 16 (1). British Computer Society: 30–34. doi:10.1093/comjnl/16.1.30.
  * @author Elias Riedling
  */
 public class SLC extends AgglomerativeTreeBuilder {
@@ -41,41 +40,97 @@ public class SLC extends AgglomerativeTreeBuilder {
 
     @Override
     public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
-        // Active clusters, same order as the rows/columns of the working matrix
-        List<SLCNode> clusters = initializeClusters(taxa, SLCNode::new);
+        int n = taxa.size();
+        int[] pi = new int[n];
+        double[] lambda = new double[n];
 
-        FlatMatrix workingMatrix = matrix;
+        super.startTimers();
 
-        super.startTimers();//start timers for the merges
+        computePointerRepresentation(matrix, pi, lambda);
+        return buildFromPointers(taxa, pi, lambda);
+    }
 
-        while (clusters.size() > 1) {
-            // 1. Find the pair (i, j), i < j, with the minimum distance
-            MinMatrixResult smallestEntry = searchDistanceMatrix(workingMatrix);
-            int minI = smallestEntry.minI();
-            int minJ = smallestEntry.minJ();
-            double minDist = smallestEntry.minDist();
+    /** Computes the SLINK pointer representation of the single linkage dendrogram.
+     * Points are inserted one at a time, and each insertion updates the
+     * hierarchy of all earlier points.
+     *
+     * @param matrix pairwise distances between the taxa
+     * @param pi     output: pi[j] is the largest index of the cluster that j joins
+     * @param lambda output: lambda[j] is the distance at which j joins that cluster
+     */
+    private void computePointerRepresentation(FlatMatrix matrix, int[] pi, double[] lambda) {
+        int n = pi.length;
+        // m[j]: distance from the new point i to the cluster represented by j
+        double[] m = new double[n];
 
-            // 2. Create the new internal node
-            SLCNode a = clusters.get(minI);
-            SLCNode b = clusters.get(minJ);
-            SLCNode merged = new SLCNode(a, b, minDist);
+        for (int i = 0; i < n; i++) {
+            // The new point starts as its own representative and never merges (yet)
+            pi[i] = i;
+            lambda[i] = Double.POSITIVE_INFINITY;
 
-            // 3. Compute the distances from the new cluster to all remaining clusters k:
-            //    d(new,k) = min(d(k, i), d(k, j))   <-- single linkage
-            double[] mergedDistances = new double[workingMatrix.size()-2];
-            for (int i = 0, counter = 0; i < workingMatrix.size(); i++) {
-                if (i == minI || i == minJ) continue;
-                mergedDistances[counter] = Math.min(workingMatrix.get(i, minI), workingMatrix.get(i, minJ));
-                counter++;
+            // Start with the direct distances from i to all earlier points
+            for (int j = 0; j < i; j++) {
+                m[j] = matrix.dist(i, j);
             }
 
-            // 4. Update the working matrix and the cluster list
-            //    (remove i and j, append merged and its new row/column at the end)
-            workingMatrix = reduceMatrix(workingMatrix, minI, minJ, mergedDistances);
-            updateClusters(clusters, minJ, minI, merged, taxa.size(), 2);
+            // Ascending order: since pi[j] > j, m[j] is final before it is used
+            for (int j = 0; j < i; j++) {
+                if (lambda[j] >= m[j]) {
+                    // i reaches j's cluster before j's old merge:
+                    // hand the old merge height on to the old target,
+                    // then let j join i at the smaller height
+                    m[pi[j]] = Math.min(m[pi[j]], lambda[j]);
+                    lambda[j] = m[j];
+                    pi[j] = i;
+                } else {
+                    // j's old merge stays, but its target may now be closer to i
+                    m[pi[j]] = Math.min(m[pi[j]], m[j]);
+                }
+            }
+
+            // If j's target now merges at or below j's own height,
+            // i is in that cluster too and is its new largest index
+            for (int j = 0; j < i; j++) {
+                if (lambda[j] >= lambda[pi[j]]) {
+                    pi[j] = i;
+                }
+            }
+            printProgressPercent(i, n, 1);
+        }
+    }
+
+    /** Builds the phylogenetic tree from the SLINK pointer representation.
+     * Merges are applied from the smallest to the largest distance, so both
+     * child subtrees are complete before their parent node is created.
+     *
+     * @param taxa   the input taxa, in the same order as the matrix rows
+     * @param pi     pi[j] is the largest index of the cluster that j joins
+     * @param lambda lambda[j] is the distance at which j joins that cluster
+     * @return the root of the tree
+     */
+    private SLCNode buildFromPointers(List<FastaRecord> taxa, int[] pi, double[] lambda) {
+        int n = taxa.size();
+        // nodes.get(x) is the subtree built so far for the cluster whose largest index is x
+        List<SLCNode> nodes = initializeClusters(taxa, SLCNode::new);
+
+        // Indices 0..n-2 by ascending merge distance.
+        // n-1 is left out because it is the largest index overall, so it never joins another one, it is the root
+        int[] order = IntStream.range(0, n - 1)
+                .boxed()
+                .sorted(Comparator.comparingDouble(j -> lambda[j]))
+                .mapToInt(Integer::intValue)
+                .toArray();
+
+        for (int j : order) {
+            // Join j's subtree with the subtree of its target
+            SLCNode merged = new SLCNode(nodes.get(j), nodes.get(pi[j]), lambda[j]);
+
+            // The merged cluster's largest index is pi[j], so store it there
+            nodes.set(pi[j], merged);
         }
 
-        return clusters.getFirst();
+        // Every merge ends up in the cluster of the last index, which is the root
+        return nodes.get(n - 1);
     }
 
     /** Cuts the finished tree at {@code distanceThreshold}, detaches each cluster

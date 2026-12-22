@@ -68,7 +68,7 @@ public class UPGMA extends AgglomerativeTreeBuilder {
             double[] mergedDistances = new double[workingMatrix.size()-2];
             for (int i = 0, counter = 0; i < workingMatrix.size(); i++) {
                 if (i == minI || i == minJ) continue;
-                mergedDistances[counter] = (a.getSize()*workingMatrix.get(minI, i) + b.getSize()*workingMatrix.get(minJ, i))/(a.getSize() + b.getSize());
+                mergedDistances[counter] = (a.getSize()*workingMatrix.dist(minI, i) + b.getSize()*workingMatrix.dist(minJ, i))/(a.getSize() + b.getSize());
                 counter++;
             }
 

@@ -54,7 +54,7 @@ public class DistanceMatrix {
         }
 
         /** gets the value of the matrix of the cell (i, j) */
-        public double get(int i, int j) {
+        public double dist(int i, int j) {
             if (i == j) {
                 return 0.0;
             }
@@ -129,7 +129,7 @@ public class DistanceMatrix {
                     rowMinDist[row] = old.rowMinDist[i];
                     rowMinJ[row] = oldJ - (oldJ > hi ? 2 : (oldJ > lo ? 1 : 0)); // shift for removed columns
                     // the new column is the only one that can beat it (strict < keeps the first-minimum rule)
-                    float appended = (float) get(row, last);
+                    float appended = (float) dist(row, last);
                     if (appended < rowMinDist[row]) {
                         rowMinDist[row] = appended;
                         rowMinJ[row] = last;
@@ -163,7 +163,7 @@ public class DistanceMatrix {
                 line.append(name);
                 //write distances to other taxa (same row in matrix)
                 for (int j = 0; j < (lowerTriangle ? i : matrix.size()); j++) { //ternary to check how many columns should be written
-                    line.append(" ").append(roundTo5SignificantDigits(matrix.get(i, j)));
+                    line.append(" ").append(roundTo5SignificantDigits(matrix.dist(i, j)));
                 }
                 writer.newLine();
                 writer.write(line.toString());
@@ -185,7 +185,7 @@ public class DistanceMatrix {
         // fill the distance matrix
         for (int row = 0; row < numberTaxa; row++) {
             for (int col = 0; col < numberTaxa; col++) {
-                if (row == col || matrix.get(row, col) > 0) continue; //distances between same taxa are 0 or already filled lower triangle
+                if (row == col || matrix.dist(row, col) > 0) continue; //distances between same taxa are 0 or already filled lower triangle
 
                 double distance = MashDistance.compare(taxa.get(row).getSequence(), taxa.get(col).getSequence()).distance(); //wire it into the mash distance calculation
                 matrix.set(row, col, distance);
@@ -225,7 +225,7 @@ public class DistanceMatrix {
             if (i == indexToRemove1 || i == indexToRemove2) continue;
             for (int j = 0, col = 0; j < i; j++) {
                 if (j == indexToRemove1 || j == indexToRemove2) continue;
-                result.set(row, col, originalMatrix.get(i, j));
+                result.set(row, col, originalMatrix.dist(i, j));
                 col++;
             }
             result.set(row, lastResultIndex, appendage[row]);

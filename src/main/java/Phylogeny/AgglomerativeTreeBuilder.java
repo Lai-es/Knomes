@@ -42,7 +42,6 @@ public abstract class AgglomerativeTreeBuilder {
     private static long lastPrintNanos; //timestamp of the last 10%-step
 
     /** Reduces the active cluster list by removing the two pre-merged clusters and adding the merged one.
-     *  Additionally, prints out the progress of the clustering step every 10% done
      * @param clusters   list of active clusters
      * @param J          index of cluster to be removed
      * @param I          index of cluster to be removed
@@ -50,19 +49,24 @@ public abstract class AgglomerativeTreeBuilder {
      * @param numberTaxa the number of taxa to be merged in total
      * @param lastK      smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
      */
-    public static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged, int numberTaxa, int lastK) {
+    protected static <N extends Node> void updateClusters(List<N> clusters, int J, int I, N merged, int numberTaxa, int lastK) {
         clusters.remove(Math.max(J, I)); // the bigger index has to be removed first, to not disturb the other index
         clusters.remove(Math.min(J, I));
         clusters.add(merged);
 
+        printProgressPercent(clusters.size(), numberTaxa, lastK);
+    }
+
+    /** Prints out the progress of the clustering step every 10% done after each iteration of the clustering-loop */
+    protected static void printProgressPercent(int clusterSize, int initialSize, int lastK) {
         // print out progress (end of each merge step)
-        int progressPercent = calculateProgressPercent(numberTaxa, clusters.size(), lastK);
+        int progressPercent = calculateProgressPercent(initialSize, clusterSize, lastK);
         int decile = progressPercent / 10;
         if (decile > lastPercentPrinted) {
             lastPercentPrinted = decile;
             long now = System.nanoTime();
             if (decile >= 10) {
-                System.out.println("\tFinished " + formatDuration(now - startNanos));
+                System.out.println("\tFinished, totalling " + formatDuration(now - startNanos));
             } else {
                 System.out.println("\tMerging... " + (decile * 10) + "% "
                         + formatDuration(now - lastPrintNanos));
@@ -131,22 +135,31 @@ public abstract class AgglomerativeTreeBuilder {
 
     /**
      * Progress in percent (0-100), weighted by the work per step.
-     * One step with k active clusters costs about k², since the matrix scan is O(k²).
+     * NJ: a step with k clusters costs about k² (matrix scan).
+     * UPGMA: about k (row-minimum cache, typical case).
+     * SLINK: iteration i costs about i, so the expensive steps come last.
      *
-     * @param n            initial number of clusters (taxa)
-     * @param clustersLeft active clusters after the step that just finished
-     * @param lastK        smallest cluster count at which a step still runs: 3 for NJ, 2 for UPGMA and SLC
+     * @param n     total number of taxa
+     * @param step  NJ/UPGMA: clusters left after the step; SLINK: index i of the finished iteration
+     * @param lastK 3 = NJ, 2 = UPGMA, 1 = SLINK
      */
-    private static int calculateProgressPercent(int n, int clustersLeft, int lastK) {
-        java.util.function.LongUnaryOperator work = lastK == 2
-                ? m -> m * (m + 1) / 2              // sum of k for k = 1..m, linear space search for UPGMA/SLC
-                : m -> (m - 1) * m * (m + 1) / 6;   // sum of k(k-1)/2 for k = 1..m, upper triangle space search NJ
+    private static int calculateProgressPercent(int n, int step, int lastK) {
+        java.util.function.LongUnaryOperator work = (lastK == 3)
+                ? m -> (m - 1) * m * (m + 1) / 6   // sum of k(k-1)/2 for k = 1..m
+                : m -> m * (m + 1) / 2;            // sum of k for k = 1..m
 
-        long total = work.applyAsLong(n) - work.applyAsLong(lastK - 1);
+        boolean isSlink = (lastK == 1);
+
+        long total = isSlink
+                ? work.applyAsLong(n - 1)
+                : work.applyAsLong(n) - work.applyAsLong(lastK - 1);
         if (total <= 0) {
             return 100;
         }
-        long done = work.applyAsLong(n) - work.applyAsLong(clustersLeft);
+
+        long done = isSlink
+                ? work.applyAsLong(step)
+                : work.applyAsLong(n) - work.applyAsLong(step);
 
         return (int) Math.min(100, 100.0 * done / total);
     }

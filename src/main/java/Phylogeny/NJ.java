@@ -54,7 +54,7 @@ public class NJ extends AgglomerativeTreeBuilder {
             for (int i = 0; i < clusters.size(); i++) {
                 double rowSum = 0;
                 for (int j = 0; j < clusters.size(); j++) {
-                    rowSum += distanceMatrix.get(i, j);
+                    rowSum += distanceMatrix.dist(i, j);
                 }
                 rValues.add(i, rowSum/(clusters.size()-2));
             }
@@ -64,7 +64,7 @@ public class NJ extends AgglomerativeTreeBuilder {
             double minDist = Double.POSITIVE_INFINITY;
             for (int i = 0; i < distanceMatrix.size(); i++) {
                 for (int j = i+1; j < distanceMatrix.size(); j++) {//scan only the upper triangle
-                    double dist = distanceMatrix.get(i, j) - (rValues.get(i)+rValues.get(j));
+                    double dist = distanceMatrix.dist(i, j) - (rValues.get(i)+rValues.get(j));
                     if (dist < minDist) {
                         minDist = dist;
                         minI = i;
@@ -78,7 +78,7 @@ public class NJ extends AgglomerativeTreeBuilder {
             // Distance to j: L(j, u) = D(i, j) - L(i, u)
             NJNode a = clusters.get(minI);
             NJNode b = clusters.get(minJ);
-            double minDistance = distanceMatrix.get(minI, minJ);
+            double minDistance = distanceMatrix.dist(minI, minJ);
             double lengthToI = minDistance/2 + (rValues.get(minI)-rValues.get(minJ))/2;
             NJNode merged = new NJNode(a, b, lengthToI, minDistance-lengthToI);
 
@@ -91,7 +91,7 @@ public class NJ extends AgglomerativeTreeBuilder {
             updateClusters(clusters, minJ, minI, merged, taxa.size(), 3);
         }
         // Join the last two clusters and root the tree if wanted
-        Node.connect(clusters.getFirst(), clusters.getLast(), distanceMatrix.get(0, 1));
+        Node.connect(clusters.getFirst(), clusters.getLast(), distanceMatrix.dist(0, 1));
         if (this.shouldRootTree) {
             return MidpointRooting.midpointRoot(clusters.getFirst());
         } else return clusters.getLast();
@@ -99,13 +99,13 @@ public class NJ extends AgglomerativeTreeBuilder {
 
     /** Computes the distances from the new node u to all remaining clusters. */
     protected double[] computeMergedDistances(FlatMatrix distances, int minI, int minJ, double lengthToI, double lengthToJ) {
-        double minDistance = distances.get(minI, minJ);
+        double minDistance = distances.dist(minI, minJ);
         double[] merged = new double[distances.size() - 2];
 
         //Update the distances to new node u: D(x, u) = (D(x, i)+D(x, j)-D(i, j))/2
         for (int x = 0, k = 0; x < distances.size(); x++) {
             if (x == minI || x == minJ) continue;
-            merged[k++] = (distances.get(x, minI) + distances.get(x, minJ) - minDistance) / 2;
+            merged[k++] = (distances.dist(x, minI) + distances.dist(x, minJ) - minDistance) / 2;
         }
         return merged;
     }

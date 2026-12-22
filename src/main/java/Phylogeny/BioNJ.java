@@ -38,8 +38,8 @@ public class BioNJ extends NJ {
 
         for (int x = 0, k = 0; x < distances.size(); x++) {
             if (x == minI || x == minJ) continue;
-            mergedDistances[k] = ((distances.get(x, minI) - lengthToI) * lambda) + ((distances.get(x, minJ) - lengthToJ) * (1-lambda));
-            mergedVariances[k] = (variances.get(minI, x) * lambda) + (variances.get(minJ, x) * (1-lambda)) - (lambda * (1-lambda) * variances.get(minI, minJ));
+            mergedDistances[k] = ((distances.dist(x, minI) - lengthToI) * lambda) + ((distances.dist(x, minJ) - lengthToJ) * (1-lambda));
+            mergedVariances[k] = (variances.dist(minI, x) * lambda) + (variances.dist(minJ, x) * (1-lambda)) - (lambda * (1-lambda) * variances.dist(minI, minJ));
             k++;
         }
 
@@ -49,15 +49,15 @@ public class BioNJ extends NJ {
 
     /** Weight of cluster i versus cluster j, in [0, 1]. */
     private double computeLambda(int i, int j) {
-        if (variances.get(i, j) == 0) return 0.5;
+        if (variances.dist(i, j) == 0) return 0.5;
 
         // sum V(j,x) - V(i,x) over all x except i and j
         double sum = 0;
         for (int x = 0; x < variances.size(); x++) {
             if (x == i || x == j) continue;
-            sum += variances.get(j, x) - variances.get(i, x);
+            sum += variances.dist(j, x) - variances.dist(i, x);
         }
-        sum /= (2 * (variances.size()-2) * variances.get(i, j));
+        sum /= (2 * (variances.size()-2) * variances.dist(i, j));
         sum += 0.5;
 
         return Math.clamp(sum, 0, 1);
