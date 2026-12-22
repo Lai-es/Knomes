@@ -24,16 +24,32 @@ curl -fsSL https://github.com/Lai-es/Knomes/releases/latest/download/install.sh 
 irm https://github.com/Lai-es/Knomes/releases/latest/download/install.ps1 | iex
 ```
 
-Open a new terminal and run:
+**Manual installation**
+
+Download `knomes.zip` from the [latest release](https://github.com/Lai-es/Knomes/releases/latest),
+unzip it and add the `knomes` folder to your `PATH`.
+
+After installation, open a new terminal and run:
 
 ```sh
 knomes <args>
 ```
 
-**Manual installation**
+## Removal
 
-Download `knomes.zip` from the [latest release](https://github.com/Lai-es/Knomes/releases/latest),
-unzip it and add the `knomes` folder to your `PATH`.
+**Linux and macOS**
+
+```sh
+curl -fsSL https://github.com/Lai-es/Knomes/releases/latest/download/uninstall.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://github.com/Lai-es/Knomes/releases/latest/download/uninstall.ps1 | iex
+```
+
+This will remove any trace of the downloaded package from your Computer.
 
 ## Class diagram
 

@@ -1,3 +1,7 @@
+# output folder for test runs
+output/
+
+# gradle
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
