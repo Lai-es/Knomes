@@ -25,6 +25,7 @@ application {
 }
 
 tasks.jar {
+    archiveFileName = "knomes.jar"
     manifest {
         attributes["Main-Class"] = application.mainClass
     }
@@ -33,4 +34,8 @@ tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     // Avoid conflicts with signed dependency JARs
     exclude("META-INF/*.RSA", "META-INF/*.SF")
+}
+
+tasks.withType<JavaCompile> {
+    options.release = 21
 }

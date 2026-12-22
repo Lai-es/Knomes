@@ -1,0 +1,22 @@
+#!/bin/sh
+# Launcher for Linux, macOS and Git Bash. Expects knomes.jar next to this script.
+
+# Resolve symlinks so the jar is found next to the real file
+src=$0
+while [ -h "$src" ]; do
+    dir=$(cd -P "$(dirname "$src")" && pwd)
+    src=$(readlink "$src")
+    case $src in
+        /*) ;;
+        *) src=$dir/$src ;;
+    esac
+done
+dir=$(cd -P "$(dirname "$src")" && pwd)
+
+java=${JAVA_HOME:+$JAVA_HOME/bin/}java
+if ! command -v "$java" >/dev/null 2>&1; then
+    echo "knomes: Java 21 or newer is required" >&2
+    exit 1
+fi
+
+exec "$java" -jar "$dir/knomes.jar" "$@"
