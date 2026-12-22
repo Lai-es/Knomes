@@ -1,6 +1,6 @@
 package Phylogeny;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Sketching.MashDistance;
 
 import java.io.BufferedWriter;

@@ -2,7 +2,7 @@ package Phylogeny;
 
 import java.util.List;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.DistanceMatrix.MinMatrixResult;
 import Phylogeny.DistanceMatrix.FlatMatrix;
 

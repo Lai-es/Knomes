@@ -1,6 +1,6 @@
 package PhylogenyTest;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.NJ;
 import Phylogeny.Node;
 import Phylogeny.AgglomerativeTreeBuilder;

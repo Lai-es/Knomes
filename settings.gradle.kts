@@ -1,1 +1,1 @@
-rootProject.name = "genome-comparison"
+rootProject.name = "Knomes"

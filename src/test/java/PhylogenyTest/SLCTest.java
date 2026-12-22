@@ -1,6 +1,6 @@
 package PhylogenyTest;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.AgglomerativeTreeBuilder;
 import Phylogeny.SLC;
 import org.junit.jupiter.api.Test;

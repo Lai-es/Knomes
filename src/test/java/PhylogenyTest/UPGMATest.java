@@ -1,6 +1,6 @@
 package PhylogenyTest;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.Node;
 import Phylogeny.UPGMA;
 import org.junit.jupiter.api.Test;

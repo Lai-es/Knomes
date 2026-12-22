@@ -1,6 +1,6 @@
 package PhylogenyTest;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.DistanceMatrix;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
