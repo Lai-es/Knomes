@@ -8,6 +8,33 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+## Installation/Update
+
+Knomes needs **Java 21+** (check with `java -version`).
+
+**Linux and macOS**
+
+```sh
+curl -fsSL https://github.com/Lai-es/Knomes/releases/latest/download/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://github.com/Lai-es/Knomes/releases/latest/download/install.ps1 | iex
+```
+
+Open a new terminal and run:
+
+```sh
+knomes <args>
+```
+
+**Manual installation**
+
+Download `knomes.zip` from the [latest release](https://github.com/Lai-es/Knomes/releases/latest),
+unzip it and add the `knomes` folder to your `PATH`.
+
 ## Class diagram
 
 Workflow of the genome analysis pipeline, built with [mermaid](https://mermaid.js.org/):
