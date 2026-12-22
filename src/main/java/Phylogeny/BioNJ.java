@@ -1,6 +1,6 @@
 package Phylogeny;
 
-import Input.FastaRecord;
+import IO.FastaRecord;
 import Phylogeny.DistanceMatrix.FlatMatrix;
 
 import java.util.List;
