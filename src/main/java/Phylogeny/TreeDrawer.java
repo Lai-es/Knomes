@@ -1,7 +1,9 @@
 package Phylogeny;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Deque;
 import java.util.List;
 
 /** Draws a horizontally centered tree for up to 100 taxa
@@ -34,7 +36,7 @@ public class TreeDrawer {
     public static String draw(Node root) {
         // Pass 1: leaves, max depth, longest leaf label
         int[] stats = new int[3];
-        collectStats(root, null, 0, stats);
+        collectStats(root, stats);
         int leaves = stats[0], maxDepth = stats[1], maxLabel = stats[2];
 
         if (leaves > HEIGHT) {
@@ -55,7 +57,7 @@ public class TreeDrawer {
 
         // Pass 2: draw
         nextLeaf = 0;
-        place(root, null, 0);
+        place(root);
 
         StringBuilder sb = new StringBuilder();
         sb.append("Phylogenetic tree on the cluster of size ").append(leaves).append(":\n\n");
@@ -71,43 +73,79 @@ public class TreeDrawer {
     }
 
     /** Draws the subtree and returns the row where this node attaches. */
-    private static int place(Node node, Node parent, int depth) {
-        int col = depth * colStep;
-        List<Node> kids = children(node, parent);
+    private static int place(Node node) {
+        Deque<PlacementFrame> stack = new ArrayDeque<>();
+        stack.push(new PlacementFrame(node, null, 0));
+        int rootRow = -1;
 
-        if (kids.isEmpty()) {
-            int row = nextLeaf++;
-            String label = labelOf(node);
-            for (int i = 0; i < label.length(); i++) {
-                putLabel(row, leafCol + 1 + i, label.charAt(i));
+        while (!stack.isEmpty()) {
+            PlacementFrame frame = stack.peek();
+            if (frame.children.isEmpty()) {
+                int row = nextLeaf++;
+                String label = labelOf(frame.node);
+                for (int i = 0; i < label.length(); i++) {
+                    putLabel(row, leafCol + 1 + i, label.charAt(i));
+                }
+                finishPlacement(stack, row);
+                if (stack.isEmpty()) {
+                    rootRow = row;
+                }
+            } else if (frame.nextChild < frame.children.size()) {
+                Node child = frame.children.get(frame.nextChild++);
+                stack.push(new PlacementFrame(child, frame.node, frame.depth + 1));
+            } else {
+                int first = frame.rows[0], last = frame.rows[frame.rows.length - 1];
+                for (int r = first; r <= last; r++) {
+                    int bits = 0;
+                    if (r > first) bits |= UP;
+                    if (r < last) bits |= DOWN;
+                    link(r, frame.col, bits);
+                }
+
+                for (int i = 0; i < frame.children.size(); i++) {
+                    boolean childIsLeaf = children(frame.children.get(i), frame.node).isEmpty();
+                    int stop = childIsLeaf ? leafCol : frame.col + colStep;
+                    link(frame.rows[i], frame.col, RIGHT);
+                    for (int c = frame.col + 1; c < stop; c++) {
+                        link(frame.rows[i], c, LEFT | RIGHT);
+                    }
+                    if (!childIsLeaf) {
+                        link(frame.rows[i], stop, LEFT);
+                    }
+                }
+                int row = (first + last) / 2;
+                finishPlacement(stack, row);
+                if (stack.isEmpty()) {
+                    rootRow = row;
+                }
             }
-            return row;
         }
+        return rootRow;
+    }
 
-        int[] rows = new int[kids.size()];
-        for (int i = 0; i < kids.size(); i++) {
-            rows[i] = place(kids.get(i), node, depth + 1);
+    private static void finishPlacement(Deque<PlacementFrame> stack, int row) {
+        stack.pop();
+        if (!stack.isEmpty()) {
+            PlacementFrame parent = stack.peek();
+            parent.rows[parent.nextChild - 1] = row;
         }
+    }
 
-        // Vertical bar at this node's column, from the first to the last child row
-        int first = rows[0], last = rows[rows.length - 1];
-        for (int r = first; r <= last; r++) {
-            int bits = 0;
-            if (r > first) bits |= UP;
-            if (r < last) bits |= DOWN;
-            link(r, col, bits);
+    private static class PlacementFrame {
+        private final Node node;
+        private final int depth;
+        private final int col;
+        private final List<Node> children;
+        private final int[] rows;
+        private int nextChild;
+
+        private PlacementFrame(Node node, Node parent, int depth) {
+            this.node = node;
+            this.depth = depth;
+            this.col = depth * colStep;
+            this.children = children(node, parent);
+            this.rows = new int[children.size()];
         }
-
-        // Branch to each child, on the child's own row
-        for (int i = 0; i < kids.size(); i++) {
-            boolean kidIsLeaf = children(kids.get(i), node).isEmpty();
-            int stop = kidIsLeaf ? leafCol : col + colStep; // exclusive end of the line
-            link(rows[i], col, RIGHT);
-            for (int c = col + 1; c < stop; c++) link(rows[i], c, LEFT | RIGHT);
-            if (!kidIsLeaf) link(rows[i], stop, LEFT); // joins the child's own vertical bar
-        }
-
-        return (first + last) / 2;
     }
 
     /** Adds connection flags to a cell (OR, so draw order doesn't matter). */
@@ -121,16 +159,26 @@ public class TreeDrawer {
         labels[row][col] = ch;
     }
 
-    private static void collectStats(Node node, Node parent, int depth, int[] s) {
-        s[1] = Math.max(s[1], depth);
-        List<Node> kids = children(node, parent);
-        if (kids.isEmpty()) {
-            s[0]++;
-            s[2] = Math.max(s[2], labelOf(node).length());
-            return;
+    private static void collectStats(Node root, int[] stats) {
+        Deque<NodeDepth> stack = new ArrayDeque<>();
+        stack.push(new NodeDepth(root, null, 0));
+        while (!stack.isEmpty()) {
+            NodeDepth current = stack.pop();
+            Node node = current.node();
+            stats[1] = Math.max(stats[1], current.depth());
+            List<Node> kids = children(node, current.parent());
+            if (kids.isEmpty()) {
+                stats[0]++;
+                stats[2] = Math.max(stats[2], labelOf(node).length());
+                continue;
+            }
+            for (int i = kids.size() - 1; i >= 0; i--) {
+                stack.push(new NodeDepth(kids.get(i), node, current.depth() + 1));
+            }
         }
-        for (Node k : kids) collectStats(k, node, depth + 1, s);
     }
+
+    private record NodeDepth(Node node, Node parent, int depth) {}
 
     /** Neighbours except the one we came from (the edges are undirected). */
     private static List<Node> children(Node node, Node parent) {

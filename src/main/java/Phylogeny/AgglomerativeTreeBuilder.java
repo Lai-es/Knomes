@@ -3,6 +3,9 @@ package Phylogeny;
 import Phylogeny.DistanceMatrix.FlatMatrix;
 import IO.FastaRecord;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;// so the newick tree has no german commas as decimal seperators
@@ -20,7 +23,7 @@ public abstract class AgglomerativeTreeBuilder {
      * @param matrix distance matrix of the taxa
      * @param taxa   list of taxa of which to compute the tree
      * @return       UPGMA and SLC: root node <br>
-     *               NJ and BioNJ: root node if specified, else middle node <br>
+     *               NJ and BioNJ: root node if specified, else middle node
      */
     public abstract Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa);
 
@@ -66,7 +69,7 @@ public abstract class AgglomerativeTreeBuilder {
             lastPercentPrinted = decile;
             long now = System.nanoTime();
             if (decile >= 10) {
-                System.out.println("\tFinished, totalling " + formatDuration(now - startNanos));
+                System.out.println("\tFinished merging, totalling " + formatDuration(now - startNanos));
             } else {
                 System.out.println("\tMerging... " + (decile * 10) + "% "
                         + formatDuration(now - lastPrintNanos));
@@ -75,11 +78,11 @@ public abstract class AgglomerativeTreeBuilder {
         }
     }
 
-    /** write newick format recursively by visiting each node, call the recursive function*/
+    /** Writes Newick format by visiting each node iteratively. */
     public static String writeNewick(Node root) {
         StringBuilder sb = new StringBuilder();
         if (root != null) {
-            writeNode(root, null, null, sb);
+            writeNode(root, sb);
         }
         sb.append(';');
         return sb.toString();
@@ -88,48 +91,54 @@ public abstract class AgglomerativeTreeBuilder {
     /**
      * Appends the Newick representation of the subtree rooted at node to the Stringbuilder.
      *
-     * @param node         the node to write
-     * @param cameFrom     the node we arrived from (null for the root); the edge back to it is skipped,
-     *                     since edges are stored in both directions
-     * @param branchLength length of the edge from `cameFrom` to `node` (null for the root, which has no branch length)
-     * @param sb           the output buffer
+     * @param node the node to write
+     * @param sb   the output buffer
      */
-    private static void writeNode(Node node, Node cameFrom, Double branchLength, StringBuilder sb) {
-        boolean first = true;        // true until the first child is written: decides between '(' and ','
-        boolean hasChildren = false; // false for leaves: decides whether a closing ')' is needed
+    private static void writeNode(Node node, StringBuilder sb) {
+        Deque<NewickFrame> stack = new ArrayDeque<>();
+        stack.push(new NewickFrame(node, null, null));
 
-        // 1. write all children (every neighbor except the one we came from)
-        for (Node.Edge edge : node.getEdges()) {
-            if (edge.getTarget() == cameFrom) {
-                continue; // this edge points back to the parent, so it's not a child
+        while (!stack.isEmpty()) {
+            NewickFrame frame = stack.peek();
+            if (frame.edges.hasNext()) {
+                Node.Edge edge = frame.edges.next();
+                if (edge.getTarget() == frame.cameFrom) {
+                    continue;
+                }
+
+                sb.append(frame.firstChild ? '(' : ',');
+                frame.firstChild = false;
+                frame.hasChildren = true;
+                stack.push(new NewickFrame(edge.getTarget(), frame.node, edge.getLength()));
+                continue;
             }
 
-            // The first child opens the group with '(', every further child is separated by ','
-            sb.append(first ? '(' : ',');
-            first = false;
-            hasChildren = true;
-
-            // Recurse into the child: this node becomes its cameFrom,
-            // and the edge length becomes the child's branch length
-            writeNode(edge.getTarget(), node, edge.getLength(), sb);
+            stack.pop();
+            if (frame.hasChildren) {
+                sb.append(')');
+            }
+            if (frame.node.getLabel() != null) {
+                sb.append(frame.node.getLabel());
+            }
+            if (frame.branchLength != null) {
+                sb.append(':').append(String.format(Locale.US, "%.4f", frame.branchLength));
+            }
         }
+    }
 
-        // 2. close the child group (only if there was one)
-        if (hasChildren) {
-            sb.append(')');
-        }
+    private static class NewickFrame {
+        private final Node node;
+        private final Node cameFrom;
+        private final Double branchLength;
+        private final Iterator<Node.Edge> edges;
+        private boolean firstChild = true;
+        private boolean hasChildren;
 
-        // 3. write the label, which comes after the children in Newick.
-        // Internal nodes have a null label and are not written
-        if (node.getLabel() != null) {
-            sb.append(node.getLabel());
-        }
-
-        // 4. write the branch length to the parent as ":length".
-        // Locale.US forces a decimal point instead of a decimal comma.
-        // The root has no parent, so branchLength is null and nothing is written.
-        if (branchLength != null) {
-            sb.append(':').append(String.format(Locale.US, "%.4f", branchLength));
+        private NewickFrame(Node node, Node cameFrom, Double branchLength) {
+            this.node = node;
+            this.cameFrom = cameFrom;
+            this.branchLength = branchLength;
+            this.edges = node.getEdges().iterator();
         }
     }
 

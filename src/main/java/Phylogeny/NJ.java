@@ -41,8 +41,12 @@ public class NJ extends AgglomerativeTreeBuilder {
     public Node buildTree(FlatMatrix matrix, List<FastaRecord> taxa) {
         if (taxa.size() == 1) return new Node(taxa.getFirst().getName());
 
+        long startTime = System.nanoTime();
+        System.out.print("\tInitializing Clusters... ");
         // Active clusters, same order as the rows/columns of the working matrix
         List<NJNode> clusters = initializeClusters(taxa, NJNode::new);
+
+        System.out.println(formatDuration(System.nanoTime() - startTime));
 
         FlatMatrix distanceMatrix = matrix;
 

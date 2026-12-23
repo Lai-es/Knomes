@@ -12,7 +12,8 @@ import static Phylogeny.PhylogenyLauncher.Method.*;
  */
 public class Main {
     public static void main(String[] args) throws IOException {
-        var taxa = Input.readFasta("./example.fasta");
+        var taxa = Input.readFasta("example.fasta.gz");
+        PhylogenyLauncher.Method method = UPGMA;
 
         String outputFolder = "output";
         if (!outputFolder.endsWith("/")) { //ensure output folder always ends with a /, required by output
@@ -21,7 +22,7 @@ public class Main {
 
         Output.createOutputDir(outputFolder);
 
-        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(outputFolder, taxa, false, SLC, false);
+        PhylogenyLauncher.Tree tree = PhylogenyLauncher.computePhylogeny(outputFolder, taxa, false, method, false);
 
         //write the output to the specified folder
         Output.writeOutput(outputFolder, tree);
