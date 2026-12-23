@@ -31,7 +31,7 @@ jobs:
           cp build/libs/knomes.jar scripts/knomes scripts/knomes.bat stage/knomes/
           chmod +x stage/knomes/knomes
           (cd stage && zip -r ../dist/knomes.zip knomes)
-          cp stage/knomes/* install.sh install.ps1 dist/
+          cp stage/knomes/* install.sh install.ps1 uninstall.sh uninstall.ps1 dist/
 
       - name: Publish GitHub release
         env:

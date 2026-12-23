@@ -15,7 +15,7 @@ import java.util.List;
  */
 public class DistanceMatrix {
 
-    /** Stores only the lower triangle of the distance matrix as floats.
+    /** Stores only the lower triangle of the distance matrix as floats for at most 65_536 taxa.
      * Additionally keeps a row-minimum cache over the upper triangle (columns j > i) of each row i,
      * which is built lazily on the first search and carried over by {@link #reduceMatrix}.
      * @author Elias Riedling
