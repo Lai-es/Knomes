@@ -69,7 +69,7 @@ public class TreeDrawer {
             sb.append(line.toString().stripTrailing());
             if (r < leaves - 1) sb.append('\n');
         }
-        return sb.append("\n").toString();
+        return sb.append("\n\n").toString();
     }
 
     /** Draws the subtree and returns the row where this node attaches. */

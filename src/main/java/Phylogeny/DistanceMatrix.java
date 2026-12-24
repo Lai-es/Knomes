@@ -6,7 +6,10 @@ import Sketching.MashDistance;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Provides functionality to calculate a distance matrix between taxa, save the result in PHYLIP format,
@@ -29,6 +32,7 @@ public class DistanceMatrix {
         /** rowMinJ[i] = column of that smallest value (the first one on ties), -1 if there is none */
         private int[] rowMinJ;
 
+        /** initializes the matrix for {@code n} taxa */
         public FlatMatrix(int n) {
             long size = (long) n * (n - 1) / 2;
             if (size > Integer.MAX_VALUE - 8) { //-8 to save some room for the JVM headers
@@ -145,6 +149,81 @@ public class DistanceMatrix {
             rowMinDist[last] = Float.POSITIVE_INFINITY;
             rowMinJ[last] = -1;
         }
+    }
+
+    /** A parsed PHYLIP matrix and its taxon names. */
+    public record ParsedPHYLIP(FlatMatrix matrix, List<String> names) {
+        public ParsedPHYLIP {
+            names = List.copyOf(names);
+        }
+    }
+
+    /** Reads a the lower triangle of a PHYLIP distance matrix and its taxon names.
+     * @param location the file location of the PHYLIP matrix
+     * @return the parsed matrix and names
+     * @throws IOException if the file cannot be read
+     * @throws IllegalArgumentException if the file is not a lower-triangular PHYLIP distance matrix
+     */
+    public static ParsedPHYLIP parsePHYLIP(String location) throws IOException {
+        System.out.println("Parsing the provided PHYLIP matrix at " + location + "...");
+
+        List<String> lines = Files.readAllLines(Path.of(location));
+        if (lines.isEmpty()) {
+            throw new IllegalArgumentException("PHYLIP: File is empty");
+        }
+
+        int taxaCount;
+        try {
+            taxaCount = Integer.parseInt(lines.get(0).trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("PHYLIP: First line must contain the number of taxa", e);
+        }
+        if (taxaCount < 1) {
+            throw new IllegalArgumentException("PHYLIP: Number of taxa must be positive");
+        }
+
+        int end = lines.size();
+        while (end > 1 && lines.get(end - 1).trim().isEmpty()) {
+            end--;
+        }
+        if (end != taxaCount + 1) {
+            throw new IllegalArgumentException("PHYLIP: Expected " + taxaCount + " taxa rows, found " + (end - 1));
+        }
+
+        FlatMatrix matrix = new FlatMatrix(taxaCount);
+        List<String> names = new ArrayList<>(taxaCount);
+        for (int i = 0; i < taxaCount; i++) {
+            String line = lines.get(i + 1);
+            if (line.length() < 10) {
+                throw new IllegalArgumentException("PHYLIP: Invalid taxon name on row " + (i + 1));
+            }
+            String name = line.substring(0, 10).trim();
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("PHYLIP: Invalid taxon name on row " + (i + 1));
+            }
+            names.add(name);
+
+            String valuesText = line.substring(10).trim();
+
+            if (i > 1 && valuesText.isEmpty()) throw new IllegalArgumentException("PHYLIP: Row " + (i+1) + " is empty");
+
+            String[] values = valuesText.split("\\s+");
+
+            for (int j = 0; j < i; j++) {
+                double distance;
+                try {
+                    distance = Double.parseDouble(values[j]);
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException(
+                            "PHYLIP: Invalid distance on row " + (i + 1) + ": " + values[j], e);
+                }
+                if (!Double.isFinite(distance) || distance < 0) {
+                    throw new IllegalArgumentException("PHYLIP: Distances must be finite and non-negative");
+                }
+                matrix.set(i, j, distance);
+            }
+        }
+        return new ParsedPHYLIP(matrix, names);
     }
 
     /** Writes a distance matrix in PHYLIP-format to disk at the specified location
