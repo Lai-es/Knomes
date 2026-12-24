@@ -5,6 +5,7 @@ import Phylogeny.SLC.SLCNode;
 import Phylogeny.DistanceMatrix.FlatMatrix;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.StringJoiner;
 
 import static Phylogeny.AgglomerativeTreeBuilder.formatDuration;
@@ -114,7 +115,11 @@ public class PhylogenyLauncher {
         System.out.print("Writing the Newick-format and drawing the tree(s)...");
 
         StringJoiner newick = new StringJoiner("\n");
-        StringBuilder asciiTrees = new StringBuilder();
+        double averageTaxaPerCluster = (double) taxa.size() / clusters.size();
+        StringBuilder asciiTrees = new StringBuilder()
+                .append("Clusters in total: ").append(clusters.size()).append("\n")
+                .append("Average number of taxa per cluster: ")
+                .append(String.format(Locale.US, "%.2f", averageTaxaPerCluster)).append("\n\n");
         for (SLCNode cluster : clusters) {
             newick.add(AgglomerativeTreeBuilder.writeNewick(cluster));
             asciiTrees.append(TreeDrawer.draw(cluster));

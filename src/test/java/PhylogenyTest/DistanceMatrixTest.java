@@ -115,4 +115,25 @@ class DistanceMatrixTest {
         assertTrue(row.contains("0.1235"), row);
         assertFalse(row.contains("0.12356"), row);
     }
+
+    @Test
+    void parsesLowerTriangleAndTaxonNames() throws IOException {
+        Path file = tempDir.resolve("lower.phy");
+        DistanceMatrix.writePHYLIP(file.toString(), TestMatrices.of(matrix), taxa, true);
+
+        DistanceMatrix.ParsedPHYLIP parsed = DistanceMatrix.parsePHYLIP(file.toString());
+        assertEquals(taxa.size(), parsed.matrix().size());
+        for (int i = 0; i < taxa.size(); i++) {
+            assertEquals(taxa.get(i).getName().substring(0, 10), parsed.names().get(i));
+            for (int j = 0; j < taxa.size(); j++) {
+                assertEquals(matrix[i][j], parsed.matrix().dist(i, j), DELTA);
+            }
+        }
+    }
+
+    @Test
+    void missingFileRaisesIOException() {
+        assertThrows(IOException.class,
+                () -> DistanceMatrix.parsePHYLIP(tempDir.resolve("missing.phy").toString()));
+    }
 }
