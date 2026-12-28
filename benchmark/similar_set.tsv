@@ -1,0 +1,101 @@
+accession	species	genus	taxid
+GCF_000005845.2	Escherichia coli	Escherichia	511145
+GCF_000006945.2	Salmonella enterica	Salmonella	99287
+GCF_000008865.2	Escherichia coli	Escherichia	386585
+GCF_000011745.1	Candidatus Blochmanniella pennsylvanica	Candidatus Blochmanniella	291272
+GCF_000018045.1	Citrobacter koseri	Citrobacter	290338
+GCF_000093065.1	Candidatus Riesia pediculicola	Candidatus Riesia	515618
+GCF_000164865.1	[Enterobacter] lignolyticus	Pluralibacter	701347
+GCF_000185985.2	Candidatus Blochmanniella vafra	Candidatus Blochmanniella	859654
+GCF_000224675.1	Enterobacter soli	Enterobacter	885040
+GCF_000240185.1	Klebsiella pneumoniae	Klebsiella	1125630
+GCF_000252995.1	Salmonella bongori	Salmonella	218493
+GCF_000262305.1	Shimwellia blattae	Shimwellia	630626
+GCF_000287335.1	secondary endosymbiont of Ctenarytaina eucalypti		1199245
+GCF_000287355.1	secondary endosymbiont of Heteropsylla cubana		134287
+GCF_000300455.3	Kosakonia sacchari	Kosakonia	1235834
+GCF_000364725.1	Candidatus Moranella endobia	Candidatus Moranella	1234603
+GCF_000828515.1	Candidatus Ishikawella capsulata	Candidatus Ishikawella	476281
+GCF_000828815.1	Candidatus Tachikawaea gelatinosa	Candidatus Tachikawaea	1410383
+GCF_000973505.1	Blochmannia endosymbiont of Polyrhachis (Hedomyrma) turneri	Candidatus Blochmanniella	1505596
+GCF_000973545.1	Blochmannia endosymbiont of Camponotus (Colobopsis) obliquus	Candidatus Blochmanniella	1505597
+GCF_001022135.1	Phytobacter ursingii	Phytobacter	1972431
+GCF_001242845.1	Candidatus Westeberhardia cardiocondylae	Candidatus Westeberhardia	1594731
+GCF_001277175.1	Cronobacter universalis	Cronobacter	1074000
+GCF_001277195.1	Cronobacter muytjensii	Cronobacter	1159613
+GCF_001277215.2	Cronobacter malonaticus	Cronobacter	1159491
+GCF_001277235.1	Cronobacter dublinensis	Cronobacter	1159554
+GCF_001277255.1	Cronobacter condimenti	Cronobacter	1073999
+GCF_001729805.1	Enterobacter roggenkampii	Enterobacter	1812935
+GCF_001984825.2	Enterobacter chengduensis	Enterobacter	2494701
+GCF_002393445.1	Cedecea neteri	Cedecea	158822
+GCF_002950395.1	Shigella sonnei	Shigella	624
+GCF_003019925.1	Pluralibacter gergoviae	Pluralibacter	61647
+GCF_003261575.2	Klebsiella huaxiensis	Klebsiella	2153354
+GCF_003935895.2	Scandinavium goeteborgense	Scandinavium	1851514
+GCF_004684345.1	Citrobacter tructae	Citrobacter	2562449
+GCF_005671395.1	Jejuibacter calystegiae	Jejuibacter	2579935
+GCF_006711645.1	Klebsiella electrica	Klebsiella	1259973
+GCF_007035805.1	Enterobacter asburiae	Enterobacter	61645
+GCF_008330085.1	Kosakonia radicincitans	Kosakonia	283686
+GCF_008364625.2	Enterobacter dykesii	Enterobacter	2797506
+GCF_008693645.1	Citrobacter werkmanii	Citrobacter	67827
+GCF_009036245.1	Enterobacter sichuanensis	Enterobacter	2071710
+GCF_009176645.1	Enterobacter oligotrophicus	Enterobacter	2478464
+GCF_009363135.1	Kosakonia arachidis	Kosakonia	551989
+GCF_009648935.1	Citrobacter braakii	Citrobacter	57706
+GCF_009649915.1	Kluyvera intermedia	Kluyvera	61648
+GCF_009827135.1	Blochmannia endosymbiont of Camponotus nipponensis	Candidatus Blochmanniella	2681986
+GCF_012029655.1	Klebsiella terrigena	Klebsiella	577
+GCF_012562765.1	Enterobacteriaceae endosymbiont of Plateumaris pusilla		2675795
+GCF_012571345.1	Enterobacteriaceae endosymbiont of Macroplea mutica		2675791
+GCF_014857065.1	Blochmannia endosymbiont of Colobopsis nipponica	Candidatus Blochmanniella	2681987
+GCF_015167415.1	Kosakonia pseudosacchari	Kosakonia	1646340
+GCF_016027855.1	Atlantibacter hermannii	Atlantibacter	565
+GCF_019047785.1	Enterobacter cancerogenus	Enterobacter	69218
+GCF_019048125.1	Klebsiella aerogenes	Klebsiella	548
+GCF_019048245.1	Enterobacter hormaechei	Enterobacter	158836
+GCF_019923565.1	Candidatus Schneideria nysicola	Candidatus Schneideria	1081631
+GCF_020099335.1	Citrobacter amalonaticus	Citrobacter	35703
+GCF_020526085.1	Klebsiella africana	Klebsiella	2489010
+GCF_020541245.1	Candidatus Annandia pinicola	Candidatus Annandia	1345117
+GCF_020541265.1	Candidatus Profftia lariciata	Candidatus Profftia	1987921
+GCF_021172065.1	Pseudocitrobacter corydidari	Pseudocitrobacter	2891570
+GCF_022014715.1	Enterobacter mori	Enterobacter	539813
+GCF_023023125.1	Enterobacter kobei	Enterobacter	208224
+GCF_023374935.1	Citrobacter portucalensis	Citrobacter	1639133
+GCF_023585685.1	Blochmannia endosymbiont of Camponotus sp. C-003	Candidatus Blochmanniella	2945588
+GCF_023585725.1	Candidatus Blochmanniella camponoti	Candidatus Blochmanniella	108080
+GCF_023585785.1	Blochmannia endosymbiont of Camponotus modoc	Candidatus Blochmanniella	2945587
+GCF_023585865.1	Blochmannia endosymbiont of Camponotus sp. C-046	Candidatus Blochmanniella	2945589
+GCF_024224615.1	Atlantibacter subterraneus	Atlantibacter	255519
+GCF_025758125.1	Kosakonia cowanii	Kosakonia	208223
+GCF_027886705.1	Kosakonia oryzendophytica	Kosakonia	1005665
+GCF_028622335.1	Escherichia albertii	Escherichia	208962
+GCF_029962465.1	Escherichia marmotae	Escherichia	1499973
+GCF_030053895.1	Trabulsiella odontotermitis	Trabulsiella	379893
+GCF_030505655.1	Klebsiella ornithinolytica	Klebsiella	54291
+GCF_030704225.1	Kosakonia styphnolobii	Kosakonia	3064532
+GCF_031432975.1	Buttiauxella selenatireducens	Buttiauxella	3073902
+GCF_035835995.1	Enterobacter wuhouensis	Enterobacter	2529381
+GCF_037482245.1	Citrobacter europaeus	Citrobacter	1914243
+GCF_038449125.1	Kosakonia calanthes	Kosakonia	3139408
+GCF_039718975.1	Enterobacter chuandaensis	Enterobacter	2497875
+GCF_040834095.1	Enterobacter vonholyi	Enterobacter	2797505
+GCF_041320245.1	Citrobacter meridianamericanus	Citrobacter	2894201
+GCF_041464075.1	Lelliottia nimipressuralis	Lelliottia	69220
+GCF_043972695.1	Enterobacter quasiroggenkampii	Enterobacter	2497436
+GCF_044095835.1	Cedecea davisae	Cedecea	158484
+GCF_048568405.1	Enterobacter intestinihominis	Enterobacter	3133180
+GCF_051307045.1	Dryocola mayonis	Dryocola	3133271
+GCF_053570825.1	Siccibacter turicensis	Siccibacter	357233
+GCF_054165705.1	Kosakonia beeri	Kosakonia	3458729
+GCF_059935335.1	Blochmannia endosymbiont of Camponotus quercicola	Candidatus Blochmanniella	700215
+GCF_900048045.1	Candidatus Mikella endobia	Candidatus Mikella	1778264
+GCF_900090215.1	secondary endosymbiont of Trabutina mannipara		1835721
+GCF_900635955.1	Cedecea lapagei	Cedecea	158823
+GCF_900636985.1	Klebsiella oxytoca	Klebsiella	571
+GCF_904848675.1	Candidatus Profftia tarda	Candidatus Profftia	1177216
+GCF_964019775.1	Candidatus Williamhamiltonella endosymbiont of Tuberolachnus salignus	Candidatus Williamhamiltonella	3077954
+GCF_964020115.1	Candidatus Regiella endosymbiont of Tuberolachnus salignus	Candidatus Regiella	3077956
+GCF_964275155.1	Candidatus Curculioniphilus buchneri	Candidatus Curculioniphilus	1191162
