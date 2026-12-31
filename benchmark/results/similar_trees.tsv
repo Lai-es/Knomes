@@ -1,0 +1,11 @@
+method	species_monophyletic	species_tested	genera_monophyletic	genera_tested	rf_to_fastani
+fastani	17	18	10	12	0.0000
+mash_k15_s100	17	18	5	12	0.4694
+mash_k15_s1000	17	18	10	12	0.2347
+mash_k15_s10000	17	18	10	12	0.1531
+mash_k21_s100	17	18	7	12	0.4184
+mash_k21_s1000	17	18	9	12	0.2143
+mash_k21_s10000	17	18	10	12	0.1327
+mash_k31_s100	17	18	4	12	0.4592
+mash_k31_s1000	17	18	9	12	0.3061
+mash_k31_s10000	17	18	9	12	0.1837
