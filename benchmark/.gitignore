@@ -2,3 +2,4 @@ data/
 *.zip
 *.fna
 *.msh
+__pycache__/

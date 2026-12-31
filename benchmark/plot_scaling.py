@@ -19,6 +19,7 @@ from evaluate import read_time
 
 LABELS = {"mash_sketch": "Mash sketch (1 thread)", "mash_dist": "Mash all-vs-all distances (1 thread)",
           "mash_total": "Mash total", "fastani": "fastANI all-vs-all (4 threads)"}
+COLORS = {"mash_sketch": "tab:blue", "mash_dist": "tab:orange", "mash_total": "tab:green", "fastani": "tab:red"}
 
 
 def main(name):
@@ -44,9 +45,9 @@ def main(name):
     for tool in ["mash_sketch", "mash_dist", "mash_total", "fastani"]:
         part = summary[summary["tool"] == tool]
         style = "--" if tool in ("mash_sketch", "mash_dist") else "-"
-        ax_t.plot(part["genomes"], part["seconds"], style, marker="o", label=LABELS[tool])
+        ax_t.plot(part["genomes"], part["seconds"], style, marker="o", color=COLORS[tool], label=LABELS[tool])
         if tool != "mash_total":
-            ax_m.plot(part["genomes"], part["peak_mb"], style, marker="o", label=LABELS[tool])
+            ax_m.plot(part["genomes"], part["peak_mb"], style, marker="o", color=COLORS[tool], label=LABELS[tool])
     for ax, label in [(ax_t, "Wall-clock time (s, median of runs)"), (ax_m, "Peak memory (MB)")]:
         ax.set_xscale("log")
         ax.set_yscale("log")
@@ -56,6 +57,7 @@ def main(name):
         ax.set_ylabel(label)
         ax.grid(True, which="both", alpha=0.3)
     ax_t.legend(fontsize=8)
+    ax_m.legend(fontsize=8)
     fig.suptitle(f"Time and memory vs. number of genomes, {name} set (Mash k=21, s=1000)")
     fig.tight_layout()
     Path("plots").mkdir(exist_ok=True)
