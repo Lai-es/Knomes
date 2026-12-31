@@ -1,0 +1,69 @@
+>>>>>>>>>>>>>>>>>>
+Reference = [/Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000969265.1/GCF_000969265.1_ASM96926v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000969235.1/GCF_000969235.1_ASM96923v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_006094375.1/GCF_006094375.1_ASM609437v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000626615.2/GCF_000626615.2_ASM62661v3_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001577285.1/GCF_001577285.1_ASM157728v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001255215.1/GCF_001255215.1_S_pneumo_A66_v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000364385.3/GCF_000364385.3_ASM36438v3_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001636055.1/GCF_001636055.1_ASM163605v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000743015.1/GCF_000743015.1_ASM74301v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001989555.1/GCF_001989555.1_ASM198955v1_genomic.fna]
+Query = [/Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000969265.1/GCF_000969265.1_ASM96926v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000969235.1/GCF_000969235.1_ASM96923v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_006094375.1/GCF_006094375.1_ASM609437v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000626615.2/GCF_000626615.2_ASM62661v3_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001577285.1/GCF_001577285.1_ASM157728v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001255215.1/GCF_001255215.1_S_pneumo_A66_v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000364385.3/GCF_000364385.3_ASM36438v3_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001636055.1/GCF_001636055.1_ASM163605v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_000743015.1/GCF_000743015.1_ASM74301v1_genomic.fna, /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_001989555.1/GCF_001989555.1_ASM198955v1_genomic.fna]
+Kmer size = 16
+Fragment length = 3000
+Threads = 4
+ANI output file = /dev/null
+Sanity Check  = 0
+>>>>>>>>>>>>>>>>>>
+INFO [thread 0], skch::main, Count of threads executing parallel_for : 4
+INFO [thread 0], skch::Sketch::build, window size for minimizer sampling  = 24
+INFO [thread 0], skch::Sketch::build, minimizers picked from reference = 811426
+INFO [thread 0], skch::Sketch::index, unique minimizers = 781713
+INFO [thread 0], skch::Sketch::computeFreqHist, Frequency histogram of minimizers = (1, 768845) ... (75, 1)
+INFO [thread 0], skch::Sketch::computeFreqHist, consider all minimizers during lookup.
+INFO [thread 0], skch::main, Time spent sketching the reference : 1.33932 sec
+INFO [thread 0], skch::main, Start Map 1
+INFO [thread 0], skch::main, Time spent mapping fragments in query #1 : 1.54761 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000266494 sec
+INFO [thread 0], skch::main, Start Map 2
+INFO [thread 0], skch::main, Time spent mapping fragments in query #2 : 1.57923 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00027754 sec
+INFO [thread 0], skch::main, Start Map 3
+INFO [thread 0], skch::main, Time spent mapping fragments in query #3 : 0.357489 sec
+INFO [thread 0], skch::main, Time spent post mapping : 3.0901e-05 sec
+INFO [thread 0], skch::main, Start Map 4
+INFO [thread 0], skch::main, Time spent mapping fragments in query #4 : 0.39149 sec
+INFO [thread 0], skch::main, Time spent post mapping : 3.554e-05 sec
+INFO [thread 0], skch::main, Start Map 5
+INFO [thread 0], skch::main, Time spent mapping fragments in query #5 : 1.53157 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000349636 sec
+INFO [thread 0], skch::main, Start Map 6
+INFO [thread 0], skch::main, Time spent mapping fragments in query #6 : 0.263749 sec
+INFO [thread 0], skch::main, Time spent post mapping : 2.5515e-05 sec
+INFO [thread 0], skch::main, Start Map 7
+INFO [thread 2], skch::main, ready to exit the loop
+INFO [thread 3], skch::main, ready to exit the loop
+INFO [thread 0], skch::main, Time spent mapping fragments in query #7 : 0.731984 sec
+INFO [thread 0], skch::main, Time spent post mapping : 4.1072e-05 sec
+INFO [thread 0], skch::main, Start Map 8
+INFO [thread 0], skch::main, Time spent mapping fragments in query #8 : 0.49377 sec
+INFO [thread 0], skch::main, Time spent post mapping : 2.6237e-05 sec
+INFO [thread 0], skch::main, Start Map 9
+INFO [thread 0], skch::main, Time spent mapping fragments in query #9 : 0.364221 sec
+INFO [thread 0], skch::main, Time spent post mapping : 7.0364e-05 sec
+INFO [thread 0], skch::main, Start Map 10
+INFO [thread 0], skch::main, Time spent mapping fragments in query #10 : 0.258702 sec
+INFO [thread 0], skch::main, Time spent post mapping : 1.8927e-05 sec
+INFO [thread 0], skch::main, ready to exit the loop
+INFO [thread 1], skch::main, ready to exit the loop
+INFO, skch::main, parallel_for execution finished
+        9.54 real        33.46 user         0.44 sys
+           283918336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              104449  page reclaims
+                  92  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                4582  involuntary context switches
+        119483907700  instructions retired
+        114998269243  cycles elapsed
+           257003520  peak memory footprint

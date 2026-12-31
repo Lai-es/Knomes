@@ -1,0 +1,17 @@
+tool	genomes	seconds	peak_mb	runs
+fastani	10	9.540	283.918	1
+fastani	25	41.590	795.144	1
+fastani	50	105.580	1284.014	1
+fastani	100	331.970	2065.039	1
+mash_dist	10	0.010	2.826	3
+mash_dist	25	0.020	3.326	3
+mash_dist	50	0.050	4.325	3
+mash_dist	100	0.160	6.250	3
+mash_sketch	10	1.310	50.663	3
+mash_sketch	25	3.480	58.524	3
+mash_sketch	50	6.460	65.425	3
+mash_sketch	100	12.570	63.521	3
+mash_total	10	1.320	50.663	3
+mash_total	25	3.500	58.524	3
+mash_total	50	6.510	65.425	3
+mash_total	100	12.730	63.521	3
