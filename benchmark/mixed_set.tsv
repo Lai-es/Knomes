@@ -1,101 +1,101 @@
-accession	species	genus	taxid
-GCF_000763245.3	Pseudomonas aeruginosa	Pseudomonas	287
-GCF_000816985.1	Pseudomonas aeruginosa	Pseudomonas	287
-GCF_000829255.1	Pseudomonas aeruginosa	Pseudomonas	287
-GCF_000829275.1	Pseudomonas aeruginosa	Pseudomonas	287
-GCF_000829885.1	Pseudomonas aeruginosa	Pseudomonas	287
-GCF_000691565.1	Pseudomonas putida	Pseudomonas	303
-GCF_001630725.2	Pseudomonas putida	Pseudomonas	303
-GCF_001636055.1	Pseudomonas putida	Pseudomonas	303
-GCF_001886975.1	Pseudomonas putida	Pseudomonas	303
-GCF_002025705.1	Pseudomonas putida	Pseudomonas	303
-GCF_000782835.1	Bacillus subtilis	Bacillus	1423
-GCF_000789295.1	Bacillus subtilis	Bacillus	1423
-GCF_000952895.1	Bacillus subtilis	Bacillus	1423
-GCF_000953615.1	Bacillus subtilis	Bacillus	1423
-GCF_001015095.1	Bacillus subtilis	Bacillus	1423
-GCF_000635895.2	Bacillus cereus	Bacillus	1396
-GCF_000832765.1	Bacillus cereus	Bacillus	1396
-GCF_000835185.1	Bacillus cereus	Bacillus	1396
-GCF_000978375.1	Bacillus cereus	Bacillus	1396
-GCF_001277915.1	Bacillus cereus	Bacillus	1396
-GCF_000418345.1	Staphylococcus aureus	Staphylococcus	1280
-GCF_000597965.1	Staphylococcus aureus	Staphylococcus	1280
-GCF_000626615.2	Staphylococcus aureus	Staphylococcus	1280
-GCF_000695215.1	Staphylococcus aureus	Staphylococcus	1280
-GCF_000695875.1	Staphylococcus aureus	Staphylococcus	1280
-GCF_006094375.1	Staphylococcus epidermidis	Staphylococcus	1282
-GCF_000759555.1	Staphylococcus epidermidis	Staphylococcus	1282
-GCF_001956655.1	Staphylococcus epidermidis	Staphylococcus	1282
-GCF_002085695.1	Staphylococcus epidermidis	Staphylococcus	1282
-GCF_002215535.1	Staphylococcus epidermidis	Staphylococcus	1282
-GCF_001457635.1	Streptococcus pneumoniae	Streptococcus	1313
-GCF_001095405.2	Streptococcus pneumoniae	Streptococcus	1313
-GCF_001255215.1	Streptococcus pneumoniae	Streptococcus	1313
-GCF_001896045.1	Streptococcus pneumoniae	Streptococcus	1313
-GCF_001896065.1	Streptococcus pneumoniae	Streptococcus	1313
-GCF_900475035.1	Streptococcus pyogenes	Streptococcus	1314
-GCF_000167435.2	Streptococcus pyogenes	Streptococcus	1314
-GCF_000743015.1	Streptococcus pyogenes	Streptococcus	1314
-GCF_000756485.1	Streptococcus pyogenes	Streptococcus	1314
-GCF_000767505.1	Streptococcus pyogenes	Streptococcus	1314
-GCF_000364385.3	Klebsiella pneumoniae	Klebsiella	573
-GCF_000739495.1	Klebsiella pneumoniae	Klebsiella	573
-GCF_000764615.1	Klebsiella pneumoniae	Klebsiella	573
-GCF_000775955.1	Klebsiella pneumoniae	Klebsiella	573
-GCF_000814305.1	Klebsiella pneumoniae	Klebsiella	573
-GCF_900636985.1	Klebsiella oxytoca	Klebsiella	571
-GCF_001022115.1	Klebsiella oxytoca	Klebsiella	571
-GCF_001022295.1	Klebsiella oxytoca	Klebsiella	571
-GCF_001870185.1	Klebsiella oxytoca	Klebsiella	571
-GCF_002984395.1	Klebsiella oxytoca	Klebsiella	571
-GCF_001598635.1	Enterococcus faecalis	Enterococcus	1351
-GCF_001689055.2	Enterococcus faecalis	Enterococcus	1351
-GCF_001989555.1	Enterococcus faecalis	Enterococcus	1351
-GCF_002163735.1	Enterococcus faecalis	Enterococcus	1351
-GCF_002208945.1	Enterococcus faecalis	Enterococcus	1351
-GCF_009734005.1	Enterococcus faecium	Enterococcus	1352
-GCF_001298485.1	Enterococcus faecium	Enterococcus	1352
-GCF_001412695.1	Enterococcus faecium	Enterococcus	1352
-GCF_001518735.1	Enterococcus faecium	Enterococcus	1352
-GCF_001587115.1	Enterococcus faecium	Enterococcus	1352
-GCF_000438585.1	Listeria monocytogenes	Listeria	1639
-GCF_000438605.1	Listeria monocytogenes	Listeria	1639
-GCF_000438625.1	Listeria monocytogenes	Listeria	1639
-GCF_000438645.1	Listeria monocytogenes	Listeria	1639
-GCF_000438665.2	Listeria monocytogenes	Listeria	1639
-GCF_028596125.1	Listeria innocua	Listeria	1642
-GCF_004636605.1	Listeria innocua	Listeria	1642
-GCF_004636665.1	Listeria innocua	Listeria	1642
-GCF_004636745.1	Listeria innocua	Listeria	1642
-GCF_009648575.1	Listeria innocua	Listeria	1642
-GCF_009035845.1	Acinetobacter baumannii	Acinetobacter	470
-GCF_000746605.1	Acinetobacter baumannii	Acinetobacter	470
-GCF_000746645.1	Acinetobacter baumannii	Acinetobacter	470
-GCF_000761175.1	Acinetobacter baumannii	Acinetobacter	470
-GCF_000794125.2	Acinetobacter baumannii	Acinetobacter	470
-GCF_001577285.1	Acinetobacter pittii	Acinetobacter	48296
-GCF_001617545.1	Acinetobacter pittii	Acinetobacter	48296
-GCF_002012285.1	Acinetobacter pittii	Acinetobacter	48296
-GCF_002158945.1	Acinetobacter pittii	Acinetobacter	48296
-GCF_002863745.1	Acinetobacter pittii	Acinetobacter	48296
-GCF_008369605.1	Vibrio cholerae	Vibrio	666
-GCF_000765415.1	Vibrio cholerae	Vibrio	666
-GCF_000788715.2	Vibrio cholerae	Vibrio	666
-GCF_000969235.1	Vibrio cholerae	Vibrio	666
-GCF_000969265.1	Vibrio cholerae	Vibrio	666
-GCF_001188185.2	Vibrio parahaemolyticus	Vibrio	670
-GCF_001244315.1	Vibrio parahaemolyticus	Vibrio	670
-GCF_001304775.1	Vibrio parahaemolyticus	Vibrio	670
-GCF_001433415.1	Vibrio parahaemolyticus	Vibrio	670
-GCF_001558495.2	Vibrio parahaemolyticus	Vibrio	670
-GCF_000759575.2	Campylobacter jejuni	Campylobacter	197
-GCF_001314285.1	Campylobacter jejuni	Campylobacter	197
-GCF_001412295.1	Campylobacter jejuni	Campylobacter	197
-GCF_001457695.1	Campylobacter jejuni	Campylobacter	197
-GCF_001506185.1	Campylobacter jejuni	Campylobacter	197
-GCF_009730395.1	Campylobacter coli	Campylobacter	195
-GCF_000954195.1	Campylobacter coli	Campylobacter	195
-GCF_001417635.1	Campylobacter coli	Campylobacter	195
-GCF_001483845.1	Campylobacter coli	Campylobacter	195
-GCF_001639125.1	Campylobacter coli	Campylobacter	195
+accession	species	genus	taxid	strain
+GCF_000763245.3	Pseudomonas aeruginosa	Pseudomonas	287	CCBH4851
+GCF_000816985.1	Pseudomonas aeruginosa	Pseudomonas	287	F22031
+GCF_000829255.1	Pseudomonas aeruginosa	Pseudomonas	287	NCGM1984
+GCF_000829275.1	Pseudomonas aeruginosa	Pseudomonas	287	NCGM1900
+GCF_000829885.1	Pseudomonas aeruginosa	Pseudomonas	287	FRD1
+GCF_000691565.1	Pseudomonas putida	Pseudomonas	303	DLL-E4
+GCF_001630725.2	Pseudomonas putida	Pseudomonas	303	JQ581
+GCF_001636055.1	Pseudomonas putida	Pseudomonas	303	PC2
+GCF_001886975.1	Pseudomonas putida	Pseudomonas	303	PP112420
+GCF_002025705.1	Pseudomonas putida	Pseudomonas	303	AA7
+GCF_000782835.1	Bacillus subtilis	Bacillus	1423	SG6
+GCF_000789295.1	Bacillus subtilis	Bacillus	1423	PS832
+GCF_000952895.1	Bacillus subtilis	Bacillus	1423	BS34A
+GCF_000953615.1	Bacillus subtilis	Bacillus	1423	BS49
+GCF_001015095.1	Bacillus subtilis	Bacillus	1423	UD1022
+GCF_000635895.2	Bacillus cereus	Bacillus	1396	A1
+GCF_000832765.1	Bacillus cereus	Bacillus	1396	3a
+GCF_000835185.1	Bacillus cereus	Bacillus	1396	S2-8
+GCF_000978375.1	Bacillus cereus	Bacillus	1396	FORC_005
+GCF_001277915.1	Bacillus cereus	Bacillus	1396	NJ-W
+GCF_000418345.1	Staphylococcus aureus	Staphylococcus	1280	Bmb9393
+GCF_000597965.1	Staphylococcus aureus	Staphylococcus	1280	502A
+GCF_000626615.2	Staphylococcus aureus	Staphylococcus	1280	FDAARGOS_5
+GCF_000695215.1	Staphylococcus aureus	Staphylococcus	1280	H-EMRSA-15
+GCF_000695875.1	Staphylococcus aureus	Staphylococcus	1280	UA-S391_USA300
+GCF_006094375.1	Staphylococcus epidermidis	Staphylococcus	1282	ATCC 14990
+GCF_000759555.1	Staphylococcus epidermidis	Staphylococcus	1282	SEI
+GCF_001956655.1	Staphylococcus epidermidis	Staphylococcus	1282	14.1.R1
+GCF_002085695.1	Staphylococcus epidermidis	Staphylococcus	1282	1457
+GCF_002215535.1	Staphylococcus epidermidis	Staphylococcus	1282	AMT
+GCF_001457635.1	Streptococcus pneumoniae	Streptococcus	1313	NCTC7465
+GCF_001095405.2	Streptococcus pneumoniae	Streptococcus	1313	PT8105
+GCF_001255215.1	Streptococcus pneumoniae	Streptococcus	1313	A66
+GCF_001896045.1	Streptococcus pneumoniae	Streptococcus	1313	SP49
+GCF_001896065.1	Streptococcus pneumoniae	Streptococcus	1313	SP61
+GCF_900475035.1	Streptococcus pyogenes	Streptococcus	1314	NCTC12064
+GCF_000167435.2	Streptococcus pyogenes	Streptococcus	1314	M49 591
+GCF_000743015.1	Streptococcus pyogenes	Streptococcus	1314	ATCC 19615
+GCF_000756485.1	Streptococcus pyogenes	Streptococcus	1314	M23ND
+GCF_000767505.1	Streptococcus pyogenes	Streptococcus	1314	7F7
+GCF_000364385.3	Klebsiella pneumoniae	Klebsiella	573	ATCC BAA-2146
+GCF_000739495.1	Klebsiella pneumoniae	Klebsiella	573	carbapenem-resistant blaNDM-1
+GCF_000764615.1	Klebsiella pneumoniae	Klebsiella	573	PMK1
+GCF_000775955.1	Klebsiella pneumoniae	Klebsiella	573	XH209
+GCF_000814305.1	Klebsiella pneumoniae	Klebsiella	573	34618
+GCF_900636985.1	Klebsiella oxytoca	Klebsiella	571	NCTC13727
+GCF_001022115.1	Klebsiella oxytoca	Klebsiella	571	CAV1335
+GCF_001022295.1	Klebsiella oxytoca	Klebsiella	571	CAV1099
+GCF_001870185.1	Klebsiella oxytoca	Klebsiella	571	CAV1015
+GCF_002984395.1	Klebsiella oxytoca	Klebsiella	571	FDAARGOS_335
+GCF_001598635.1	Enterococcus faecalis	Enterococcus	1351	LD33
+GCF_001689055.2	Enterococcus faecalis	Enterococcus	1351	KB1
+GCF_001989555.1	Enterococcus faecalis	Enterococcus	1351	CLB21560
+GCF_002163735.1	Enterococcus faecalis	Enterococcus	1351	sorialis
+GCF_002208945.1	Enterococcus faecalis	Enterococcus	1351	FDAARGOS_338
+GCF_009734005.1	Enterococcus faecium	Enterococcus	1352	SRR24
+GCF_001298485.1	Enterococcus faecium	Enterococcus	1352	64/3
+GCF_001412695.1	Enterococcus faecium	Enterococcus	1352	UW7606x64/3 TC1
+GCF_001518735.1	Enterococcus faecium	Enterococcus	1352	6E6
+GCF_001587115.1	Enterococcus faecium	Enterococcus	1352	UW8175
+GCF_000438585.1	Listeria monocytogenes	Listeria	1639	R2-502
+GCF_000438605.1	Listeria monocytogenes	Listeria	1639	C1-387
+GCF_000438625.1	Listeria monocytogenes	Listeria	1639	J2-064
+GCF_000438645.1	Listeria monocytogenes	Listeria	1639	J2-031
+GCF_000438665.2	Listeria monocytogenes	Listeria	1639	J1-108
+GCF_028596125.1	Listeria innocua	Listeria	1642	ATCC 33090
+GCF_004636605.1	Listeria innocua	Listeria	1642	2010L-1951
+GCF_004636665.1	Listeria innocua	Listeria	1642	F6217
+GCF_004636745.1	Listeria innocua	Listeria	1642	2015L-6726
+GCF_009648575.1	Listeria innocua	Listeria	1642	CFSAN044836
+GCF_009035845.1	Acinetobacter baumannii	Acinetobacter	470	ATCC 19606
+GCF_000746605.1	Acinetobacter baumannii	Acinetobacter	470	AB31
+GCF_000746645.1	Acinetobacter baumannii	Acinetobacter	470	AB30
+GCF_000761175.1	Acinetobacter baumannii	Acinetobacter	470	Strain AbH12O-A2
+GCF_000794125.2	Acinetobacter baumannii	Acinetobacter	470	AB6870155
+GCF_001577285.1	Acinetobacter pittii	Acinetobacter	48296	AP_882
+GCF_001617545.1	Acinetobacter pittii	Acinetobacter	48296	IEC338SC
+GCF_002012285.1	Acinetobacter pittii	Acinetobacter	48296	YMC2010/8/T346
+GCF_002158945.1	Acinetobacter pittii	Acinetobacter	48296	HUMV-6483
+GCF_002863745.1	Acinetobacter pittii	Acinetobacter	48296	XJ88
+GCF_008369605.1	Vibrio cholerae	Vibrio	666	RFB16
+GCF_000765415.1	Vibrio cholerae	Vibrio	666	2012EL-2176
+GCF_000788715.2	Vibrio cholerae	Vibrio	666	2012Env-9
+GCF_000969235.1	Vibrio cholerae	Vibrio	666	1154-74
+GCF_000969265.1	Vibrio cholerae	Vibrio	666	10432-62
+GCF_001188185.2	Vibrio parahaemolyticus	Vibrio	670	FDAARGOS_51
+GCF_001244315.1	Vibrio parahaemolyticus	Vibrio	670	FORC_008
+GCF_001304775.1	Vibrio parahaemolyticus	Vibrio	670	FORC_006
+GCF_001433415.1	Vibrio parahaemolyticus	Vibrio	670	FORC_004
+GCF_001558495.2	Vibrio parahaemolyticus	Vibrio	670	ATCC 17802
+GCF_000759575.2	Campylobacter jejuni	Campylobacter	197	G1
+GCF_001314285.1	Campylobacter jejuni	Campylobacter	197	RM1285
+GCF_001412295.1	Campylobacter jejuni	Campylobacter	197	CJM1cam
+GCF_001457695.1	Campylobacter jejuni	Campylobacter	197	NCTC11351
+GCF_001506185.1	Campylobacter jejuni	Campylobacter	197	CJ677CC519
+GCF_009730395.1	Campylobacter coli	Campylobacter	195	FDAARGOS_735
+GCF_000954195.1	Campylobacter coli	Campylobacter	195	FB1
+GCF_001417635.1	Campylobacter coli	Campylobacter	195	HC2-48
+GCF_001483845.1	Campylobacter coli	Campylobacter	195	OR12
+GCF_001639125.1	Campylobacter coli	Campylobacter	195	YH501

@@ -13,319 +13,319 @@ INFO [thread 0], skch::Sketch::build, minimizers picked from reference = 7007410
 INFO [thread 0], skch::Sketch::index, unique minimizers = 4870248
 INFO [thread 0], skch::Sketch::computeFreqHist, Frequency histogram of minimizers = (1, 3417009) ... (343, 1)
 INFO [thread 0], skch::Sketch::computeFreqHist, consider all minimizers during lookup.
-INFO [thread 0], skch::main, Time spent sketching the reference : 12.4892 sec
+INFO [thread 0], skch::main, Time spent sketching the reference : 14.8842 sec
 INFO [thread 0], skch::main, Start Map 1
-INFO [thread 0], skch::main, Time spent mapping fragments in query #1 : 1.38312 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000417936 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #1 : 2.09131 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000457898 sec
 INFO [thread 0], skch::main, Start Map 2
-INFO [thread 0], skch::main, Time spent mapping fragments in query #2 : 1.90514 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000470779 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #2 : 2.01115 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000697669 sec
 INFO [thread 0], skch::main, Start Map 3
-INFO [thread 0], skch::main, Time spent mapping fragments in query #3 : 2.31755 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000687699 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #3 : 2.44465 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00069989 sec
 INFO [thread 0], skch::main, Start Map 4
-INFO [thread 0], skch::main, Time spent mapping fragments in query #4 : 2.46292 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000701756 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #4 : 2.61312 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00102089 sec
 INFO [thread 0], skch::main, Start Map 5
-INFO [thread 0], skch::main, Time spent mapping fragments in query #5 : 2.17578 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00060191 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #5 : 2.11453 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000626223 sec
 INFO [thread 0], skch::main, Start Map 6
-INFO [thread 0], skch::main, Time spent mapping fragments in query #6 : 1.91036 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000607541 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #6 : 1.95101 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00063751 sec
 INFO [thread 0], skch::main, Start Map 7
-INFO [thread 0], skch::main, Time spent mapping fragments in query #7 : 2.02182 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000645574 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #7 : 2.117 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000801699 sec
 INFO [thread 0], skch::main, Start Map 8
-INFO [thread 0], skch::main, Time spent mapping fragments in query #8 : 2.03222 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000611963 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #8 : 2.06643 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000719501 sec
 INFO [thread 0], skch::main, Start Map 9
-INFO [thread 0], skch::main, Time spent mapping fragments in query #9 : 2.32674 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000699503 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #9 : 2.41507 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000826548 sec
 INFO [thread 0], skch::main, Start Map 10
-INFO [thread 0], skch::main, Time spent mapping fragments in query #10 : 2.41464 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000689639 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #10 : 2.37749 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000557834 sec
 INFO [thread 0], skch::main, Start Map 11
-INFO [thread 0], skch::main, Time spent mapping fragments in query #11 : 3.95154 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000978556 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #11 : 3.60728 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00101453 sec
 INFO [thread 0], skch::main, Start Map 12
-INFO [thread 0], skch::main, Time spent mapping fragments in query #12 : 13.2705 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00200088 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #12 : 12.2654 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.002049 sec
 INFO [thread 0], skch::main, Start Map 13
-INFO [thread 0], skch::main, Time spent mapping fragments in query #13 : 2.4695 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00069725 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #13 : 2.72164 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000697967 sec
 INFO [thread 0], skch::main, Start Map 14
-INFO [thread 0], skch::main, Time spent mapping fragments in query #14 : 2.32675 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00071492 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #14 : 3.5953 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00067849 sec
 INFO [thread 0], skch::main, Start Map 15
-INFO [thread 0], skch::main, Time spent mapping fragments in query #15 : 1.9081 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000460319 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #15 : 2.71161 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00049028 sec
 INFO [thread 0], skch::main, Start Map 16
-INFO [thread 0], skch::main, Time spent mapping fragments in query #16 : 1.4301 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000413598 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #16 : 2.13423 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000426015 sec
 INFO [thread 0], skch::main, Start Map 17
-INFO [thread 0], skch::main, Time spent mapping fragments in query #17 : 2.4077 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000696725 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #17 : 2.88646 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00074841 sec
 INFO [thread 0], skch::main, Start Map 18
-INFO [thread 0], skch::main, Time spent mapping fragments in query #18 : 3.93392 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000894177 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #18 : 3.21907 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000962737 sec
 INFO [thread 0], skch::main, Start Map 19
-INFO [thread 0], skch::main, Time spent mapping fragments in query #19 : 1.61708 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000369166 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #19 : 1.31159 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000367922 sec
 INFO [thread 0], skch::main, Start Map 20
-INFO [thread 0], skch::main, Time spent mapping fragments in query #20 : 1.63449 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000450951 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #20 : 1.56613 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000467598 sec
 INFO [thread 0], skch::main, Start Map 21
-INFO [thread 0], skch::main, Time spent mapping fragments in query #21 : 1.64516 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000445551 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #21 : 1.4142 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00045203 sec
 INFO [thread 0], skch::main, Start Map 22
-INFO [thread 0], skch::main, Time spent mapping fragments in query #22 : 2.34874 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000745516 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #22 : 2.27887 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000686001 sec
 INFO [thread 0], skch::main, Start Map 23
-INFO [thread 0], skch::main, Time spent mapping fragments in query #23 : 3.20152 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000895826 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #23 : 3.03797 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000845042 sec
 INFO [thread 0], skch::main, Start Map 24
-INFO [thread 0], skch::main, Time spent mapping fragments in query #24 : 2.03448 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000477751 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #24 : 2.00561 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000487115 sec
 INFO [thread 0], skch::main, Start Map 25
-INFO [thread 0], skch::main, Time spent mapping fragments in query #25 : 5.71193 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.001588 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #25 : 5.20415 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00146711 sec
 INFO [thread 0], skch::main, Start Map 26
-INFO [thread 0], skch::main, Time spent mapping fragments in query #26 : 1.47932 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000411041 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #26 : 1.39466 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000402131 sec
 INFO [thread 0], skch::main, Start Map 27
-INFO [thread 0], skch::main, Time spent mapping fragments in query #27 : 1.94447 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000427543 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #27 : 1.72571 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000427293 sec
 INFO [thread 0], skch::main, Start Map 28
-INFO [thread 0], skch::main, Time spent mapping fragments in query #28 : 2.45746 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00054848 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #28 : 2.0848 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000540717 sec
 INFO [thread 0], skch::main, Start Map 29
-INFO [thread 0], skch::main, Time spent mapping fragments in query #29 : 6.41331 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00159858 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #29 : 5.14862 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00159285 sec
 INFO [thread 0], skch::main, Start Map 30
-INFO [thread 0], skch::main, Time spent mapping fragments in query #30 : 2.75248 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000688499 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #30 : 2.45049 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000662226 sec
 INFO [thread 0], skch::main, Start Map 31
-INFO [thread 0], skch::main, Time spent mapping fragments in query #31 : 2.74135 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000644535 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #31 : 2.30609 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00066864 sec
 INFO [thread 0], skch::main, Start Map 32
-INFO [thread 0], skch::main, Time spent mapping fragments in query #32 : 2.24567 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000438779 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #32 : 1.85347 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000426751 sec
 INFO [thread 0], skch::main, Start Map 33
-INFO [thread 0], skch::main, Time spent mapping fragments in query #33 : 3.52993 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000977224 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #33 : 3.10712 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00096987 sec
 INFO [thread 0], skch::main, Start Map 34
-INFO [thread 0], skch::main, Time spent mapping fragments in query #34 : 3.02615 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000802136 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #34 : 2.90672 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000779692 sec
 INFO [thread 0], skch::main, Start Map 35
-INFO [thread 0], skch::main, Time spent mapping fragments in query #35 : 2.95052 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000815669 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #35 : 2.88363 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00081272 sec
 INFO [thread 0], skch::main, Start Map 36
-INFO [thread 0], skch::main, Time spent mapping fragments in query #36 : 3.08483 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00082221 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #36 : 3.00636 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00080274 sec
 INFO [thread 0], skch::main, Start Map 37
-INFO [thread 0], skch::main, Time spent mapping fragments in query #37 : 3.54988 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00103652 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #37 : 3.44906 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000962601 sec
 INFO [thread 0], skch::main, Start Map 38
-INFO [thread 0], skch::main, Time spent mapping fragments in query #38 : 3.78175 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000975354 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #38 : 3.46472 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000978498 sec
 INFO [thread 0], skch::main, Start Map 39
-INFO [thread 0], skch::main, Time spent mapping fragments in query #39 : 2.62883 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000678746 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #39 : 2.50052 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000702481 sec
 INFO [thread 0], skch::main, Start Map 40
-INFO [thread 0], skch::main, Time spent mapping fragments in query #40 : 2.65278 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000662831 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #40 : 2.47092 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000678507 sec
 INFO [thread 0], skch::main, Start Map 41
-INFO [thread 0], skch::main, Time spent mapping fragments in query #41 : 1.33556 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000423479 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #41 : 2.28206 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000423933 sec
 INFO [thread 0], skch::main, Start Map 42
-INFO [thread 0], skch::main, Time spent mapping fragments in query #42 : 5.76204 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00149844 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #42 : 8.16055 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00152907 sec
 INFO [thread 0], skch::main, Start Map 43
-INFO [thread 0], skch::main, Time spent mapping fragments in query #43 : 4.97228 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00130793 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #43 : 4.65187 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00134533 sec
 INFO [thread 0], skch::main, Start Map 44
-INFO [thread 0], skch::main, Time spent mapping fragments in query #44 : 3.7869 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00100066 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #44 : 3.89393 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000990593 sec
 INFO [thread 0], skch::main, Start Map 45
-INFO [thread 0], skch::main, Time spent mapping fragments in query #45 : 2.4286 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000644678 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #45 : 2.37396 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000653319 sec
 INFO [thread 0], skch::main, Start Map 46
-INFO [thread 0], skch::main, Time spent mapping fragments in query #46 : 2.13759 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000478429 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #46 : 2.00704 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000477413 sec
 INFO [thread 0], skch::main, Start Map 47
-INFO [thread 0], skch::main, Time spent mapping fragments in query #47 : 2.25076 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000471406 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #47 : 2.03233 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000482321 sec
 INFO [thread 0], skch::main, Start Map 48
-INFO [thread 0], skch::main, Time spent mapping fragments in query #48 : 3.24721 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000627447 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #48 : 2.69462 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000642271 sec
 INFO [thread 0], skch::main, Start Map 49
-INFO [thread 0], skch::main, Time spent mapping fragments in query #49 : 5.50776 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00147307 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #49 : 4.06729 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00153751 sec
 INFO [thread 0], skch::main, Start Map 50
-INFO [thread 0], skch::main, Time spent mapping fragments in query #50 : 4.94889 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00125229 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #50 : 3.91368 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00147147 sec
 INFO [thread 0], skch::main, Start Map 51
-INFO [thread 0], skch::main, Time spent mapping fragments in query #51 : 2.48534 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000456619 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #51 : 2.17119 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000449491 sec
 INFO [thread 0], skch::main, Start Map 52
-INFO [thread 0], skch::main, Time spent mapping fragments in query #52 : 3.35635 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000874606 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #52 : 3.15716 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000923115 sec
 INFO [thread 0], skch::main, Start Map 53
-INFO [thread 0], skch::main, Time spent mapping fragments in query #53 : 4.22784 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00138229 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #53 : 4.16683 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00119946 sec
 INFO [thread 0], skch::main, Start Map 54
-INFO [thread 0], skch::main, Time spent mapping fragments in query #54 : 4.68282 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00146552 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #54 : 4.45842 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00155361 sec
 INFO [thread 0], skch::main, Start Map 55
-INFO [thread 0], skch::main, Time spent mapping fragments in query #55 : 1.31087 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000405835 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #55 : 1.28438 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000402045 sec
 INFO [thread 0], skch::main, Start Map 56
-INFO [thread 0], skch::main, Time spent mapping fragments in query #56 : 1.28209 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000691466 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #56 : 1.23321 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000394509 sec
 INFO [thread 0], skch::main, Start Map 57
-INFO [thread 0], skch::main, Time spent mapping fragments in query #57 : 4.46695 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00126646 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #57 : 4.67056 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00125339 sec
 INFO [thread 0], skch::main, Start Map 58
-INFO [thread 0], skch::main, Time spent mapping fragments in query #58 : 1.29751 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.0004215 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #58 : 1.90061 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000423567 sec
 INFO [thread 0], skch::main, Start Map 59
-INFO [thread 0], skch::main, Time spent mapping fragments in query #59 : 4.32715 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00134228 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #59 : 6.18031 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00156292 sec
 INFO [thread 0], skch::main, Start Map 60
-INFO [thread 0], skch::main, Time spent mapping fragments in query #60 : 2.63145 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000576224 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #60 : 2.63478 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000588287 sec
 INFO [thread 0], skch::main, Start Map 61
-INFO [thread 0], skch::main, Time spent mapping fragments in query #61 : 1.34312 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000421919 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #61 : 1.46057 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000418719 sec
 INFO [thread 0], skch::main, Start Map 62
-INFO [thread 0], skch::main, Time spent mapping fragments in query #62 : 1.47163 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00047915 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #62 : 1.8347 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000487923 sec
 INFO [thread 0], skch::main, Start Map 63
-INFO [thread 0], skch::main, Time spent mapping fragments in query #63 : 1.03818 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000325138 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #63 : 1.00667 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00032242 sec
 INFO [thread 0], skch::main, Start Map 64
-INFO [thread 0], skch::main, Time spent mapping fragments in query #64 : 5.16165 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.001594 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #64 : 4.94114 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.0015758 sec
 INFO [thread 0], skch::main, Start Map 65
-INFO [thread 0], skch::main, Time spent mapping fragments in query #65 : 4.38918 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00156901 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #65 : 4.37688 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00145866 sec
 INFO [thread 0], skch::main, Start Map 66
-INFO [thread 0], skch::main, Time spent mapping fragments in query #66 : 2.36901 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000741533 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #66 : 2.36031 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00073268 sec
 INFO [thread 0], skch::main, Start Map 67
-INFO [thread 0], skch::main, Time spent mapping fragments in query #67 : 4.43093 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00137455 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #67 : 4.42647 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00138098 sec
 INFO [thread 0], skch::main, Start Map 68
-INFO [thread 0], skch::main, Time spent mapping fragments in query #68 : 2.22139 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000776491 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #68 : 2.2254 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000740182 sec
 INFO [thread 0], skch::main, Start Map 69
-INFO [thread 0], skch::main, Time spent mapping fragments in query #69 : 2.30851 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00104691 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #69 : 2.31976 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000707649 sec
 INFO [thread 0], skch::main, Start Map 70
-INFO [thread 0], skch::main, Time spent mapping fragments in query #70 : 8.30832 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00133563 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #70 : 8.35372 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00133071 sec
 INFO [thread 0], skch::main, Start Map 71
-INFO [thread 0], skch::main, Time spent mapping fragments in query #71 : 2.98614 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000777532 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #71 : 3.01257 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000789074 sec
 INFO [thread 0], skch::main, Start Map 72
-INFO [thread 0], skch::main, Time spent mapping fragments in query #72 : 1.29272 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000431349 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #72 : 1.29392 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00043044 sec
 INFO [thread 0], skch::main, Start Map 73
-INFO [thread 0], skch::main, Time spent mapping fragments in query #73 : 2.3092 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000866297 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #73 : 2.3167 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000725962 sec
 INFO [thread 0], skch::main, Start Map 74
-INFO [thread 0], skch::main, Time spent mapping fragments in query #74 : 2.04919 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000495373 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #74 : 2.04349 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000479508 sec
 INFO [thread 0], skch::main, Start Map 75
-INFO [thread 0], skch::main, Time spent mapping fragments in query #75 : 7.3536 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00112488 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #75 : 7.43973 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00108855 sec
 INFO [thread 0], skch::main, Start Map 76
-INFO [thread 0], skch::main, Time spent mapping fragments in query #76 : 2.61238 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000608658 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #76 : 2.58123 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000615773 sec
 INFO [thread 0], skch::main, Start Map 77
-INFO [thread 0], skch::main, Time spent mapping fragments in query #77 : 2.52314 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000602988 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #77 : 4.01316 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000609092 sec
 INFO [thread 0], skch::main, Start Map 78
-INFO [thread 0], skch::main, Time spent mapping fragments in query #78 : 1.55383 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000448637 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #78 : 2.62311 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000489169 sec
 INFO [thread 0], skch::main, Start Map 79
-INFO [thread 0], skch::main, Time spent mapping fragments in query #79 : 2.20869 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000736056 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #79 : 2.91447 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000721885 sec
 INFO [thread 0], skch::main, Start Map 80
-INFO [thread 0], skch::main, Time spent mapping fragments in query #80 : 2.27331 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000711973 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #80 : 2.29451 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000705321 sec
 INFO [thread 0], skch::main, Start Map 81
-INFO [thread 0], skch::main, Time spent mapping fragments in query #81 : 15.245 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00284894 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #81 : 15.2131 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00263612 sec
 INFO [thread 0], skch::main, Start Map 82
-INFO [thread 0], skch::main, Time spent mapping fragments in query #82 : 1.5803 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000529866 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #82 : 1.57637 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000461763 sec
 INFO [thread 0], skch::main, Start Map 83
-INFO [thread 0], skch::main, Time spent mapping fragments in query #83 : 2.3455 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000723543 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #83 : 2.34056 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000746464 sec
 INFO [thread 0], skch::main, Start Map 84
-INFO [thread 0], skch::main, Time spent mapping fragments in query #84 : 2.08103 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000739922 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #84 : 2.15707 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000685725 sec
 INFO [thread 0], skch::main, Start Map 85
-INFO [thread 0], skch::main, Time spent mapping fragments in query #85 : 2.31896 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000701811 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #85 : 2.24144 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000689387 sec
 INFO [thread 0], skch::main, Start Map 86
-INFO [thread 0], skch::main, Time spent mapping fragments in query #86 : 1.54427 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000444205 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #86 : 1.50478 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000449831 sec
 INFO [thread 0], skch::main, Start Map 87
-INFO [thread 0], skch::main, Time spent mapping fragments in query #87 : 2.41339 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000697419 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #87 : 2.32885 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000683743 sec
 INFO [thread 0], skch::main, Start Map 88
-INFO [thread 0], skch::main, Time spent mapping fragments in query #88 : 2.03108 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000460655 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #88 : 1.99163 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000474224 sec
 INFO [thread 0], skch::main, Start Map 89
-INFO [thread 0], skch::main, Time spent mapping fragments in query #89 : 1.96745 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000593326 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #89 : 1.93353 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00100706 sec
 INFO [thread 0], skch::main, Start Map 90
-INFO [thread 0], skch::main, Time spent mapping fragments in query #90 : 2.07123 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000655363 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #90 : 1.99845 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000716541 sec
 INFO [thread 0], skch::main, Start Map 91
-INFO [thread 0], skch::main, Time spent mapping fragments in query #91 : 2.05974 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000743435 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #91 : 1.95825 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000693001 sec
 INFO [thread 0], skch::main, Start Map 92
-INFO [thread 0], skch::main, Time spent mapping fragments in query #92 : 1.65392 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000456087 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #92 : 1.59382 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000454936 sec
 INFO [thread 0], skch::main, Start Map 93
-INFO [thread 0], skch::main, Time spent mapping fragments in query #93 : 5.49881 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00151392 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #93 : 5.19042 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00146465 sec
 INFO [thread 0], skch::main, Start Map 94
-INFO [thread 0], skch::main, Time spent mapping fragments in query #94 : 2.49434 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000697535 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #94 : 2.3097 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000702441 sec
 INFO [thread 0], skch::main, Start Map 95
-INFO [thread 0], skch::main, Time spent mapping fragments in query #95 : 1.96594 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000602594 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #95 : 1.88783 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000591952 sec
 INFO [thread 0], skch::main, Start Map 96
-INFO [thread 0], skch::main, Time spent mapping fragments in query #96 : 1.53024 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000433618 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #96 : 1.29408 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000464559 sec
 INFO [thread 0], skch::main, Start Map 97
-INFO [thread 0], skch::main, Time spent mapping fragments in query #97 : 4.47347 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00141463 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #97 : 6.86748 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00320934 sec
 INFO [thread 0], skch::main, Start Map 98
-INFO [thread 0], skch::main, Time spent mapping fragments in query #98 : 2.08672 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000633829 sec
-INFO [thread 0], skch::main, Start Map 99
 INFO [thread 2], skch::main, ready to exit the loop
-INFO [thread 0], skch::main, Time spent mapping fragments in query #99 : 1.38797 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.000424818 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #98 : 3.19528 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.00073811 sec
+INFO [thread 0], skch::main, Start Map 99
+INFO [thread 0], skch::main, Time spent mapping fragments in query #99 : 1.55329 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000369374 sec
 INFO [thread 0], skch::main, Start Map 100
-INFO [thread 0], skch::main, Time spent mapping fragments in query #100 : 1.68291 sec
-INFO [thread 0], skch::main, Time spent post mapping : 0.00044066 sec
+INFO [thread 0], skch::main, Time spent mapping fragments in query #100 : 1.62961 sec
+INFO [thread 0], skch::main, Time spent post mapping : 0.000329469 sec
 INFO [thread 0], skch::main, ready to exit the loop
 INFO [thread 1], skch::main, ready to exit the loop
 INFO [thread 3], skch::main, ready to exit the loop
 INFO, skch::main, parallel_for execution finished
-      339.04 real      1200.04 user         7.86 sys
-          2136838144  maximum resident set size
+      344.81 real      1206.55 user         7.05 sys
+          2132434944  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             1159742  page reclaims
-                  90  page faults
+             1166063  page reclaims
+                   2  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
@@ -333,7 +333,7 @@ INFO, skch::main, parallel_for execution finished
                    0  messages received
                    0  signals received
                    2  voluntary context switches
-              440449  involuntary context switches
-       3546037478466  instructions retired
-       4099300453744  cycles elapsed
-          1989746688  peak memory footprint
+              216440  involuntary context switches
+       3556687409795  instructions retired
+       4087936924499  cycles elapsed
+          1991360512  peak memory footprint

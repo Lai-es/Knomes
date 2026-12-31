@@ -99,12 +99,12 @@ Sketching /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixe
 Sketching /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_900475035.1/GCF_900475035.1_41965_F01_genomic.fna...
 Sketching /Users/ramireddyleelamohanreddy/Desktop/group_repo/benchmark/data/mixed/ncbi_dataset/data/GCF_900636985.1/GCF_900636985.1_45889_C01_genomic.fna...
 Writing to sketches/mixed_k31_s1000.msh...
-       13.92 real        13.71 user         0.18 sys
-            56369152  maximum resident set size
+       13.87 real        13.67 user         0.18 sys
+            54628352  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               82436  page reclaims
+               83574  page reclaims
                    1  page faults
                    0  swaps
                    0  block input operations
@@ -112,8 +112,8 @@ Writing to sketches/mixed_k31_s1000.msh...
                    0  messages sent
                    0  messages received
                    0  signals received
-                   0  voluntary context switches
-                2204  involuntary context switches
-        145914677653  instructions retired
-         47193233323  cycles elapsed
-            29007872  peak memory footprint
+                   1  voluntary context switches
+                1425  involuntary context switches
+        145916009051  instructions retired
+         47024042629  cycles elapsed
+            26996736  peak memory footprint
